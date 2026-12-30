@@ -45,6 +45,7 @@
       --dur-micro: 140ms;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: clip; margin: 0; padding: 0; }
     body {
@@ -258,7 +259,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: var(--map-ground);
+      background: #f1f5f9;
       border: var(--hairline);
       border-radius: var(--rounded);
       overflow: hidden;
@@ -418,7 +419,7 @@
         </div>
       </div>
       <div style="background:#fff;padding:var(--space-md);border:var(--hairline);border-radius:var(--rounded-lg);">
-        <p style="margin:0;color:var(--on-surface-variant);">Paparan Takwim Induk aktif. Gunakan menu penapis untuk menyemak perincian aktiviti.</p>
+        <p style="margin:0;color:var(--on-surface-variant);">Paparan Takwim Induk aktif. Data aktiviti disegerakkan secara terus dari backend Google Sheets.</p>
       </div>
     </section>
 
@@ -473,7 +474,7 @@
       <div class="admin-card" style="max-width:640px;">
         <h3>Muat Naik / Tetapkan Pautan URL Gambar Awan (Google Drive / CDN)</h3>
         <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
-          Sila masukkan URL gambar awan (seperti pautan Google Drive). Sistem akan menukarnya secara automatik supaya imej dibuka secara terus pada SEMUA peranti &amp; pelayar web!
+          Masukkan URL gambar awan (seperti pautan perkongsian Google Drive). Penukar automatik akan memastikan fail imej anda boleh dimuat turun dan dipaparkan secara terus pada SEMUA peranti &amp; pelayar web!
         </p>
 
         <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
@@ -647,4 +648,3 @@
   </script>
 </body>
 </html>
-
