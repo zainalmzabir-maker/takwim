@@ -1,187 +1,1400 @@
-<!-- VIEW 1: TAKWIM 2027 -->
-<section id="view-takwim" class="view-panel is-active">
-  <div class="section-head">
-    <div>
-      <p class="section-kicker">Takwim Induk Perancangan Persekolahan · Sesi 2027</p>
-      <h2>Takwim Aktiviti &amp; Kalendar Persekolahan</h2>
-    </div>
-    <div style="display:flex;gap:var(--space-xs);">
-      <button type="button" class="btn btn-leaf is-active" id="takwim-mode-cal" onclick="setTakwimViewMode('calendar')">
-        <i data-lucide="calendar"></i><span>Kalendar Bulanan</span>
-      </button>
-      <button type="button" class="btn btn-leaf" id="takwim-mode-table" onclick="setTakwimViewMode('table')">
-        <i data-lucide="table-2"></i><span>Jadual Induk</span>
-      </button>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <title>Takwim 2027 — SMK Kamarul Ariffin (SEMEKAR)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e2e8f0;
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --outline: #b08d57;
+      --outline-variant: #cbd5e1;
+      --primary: #1e293b;
+      --on-primary: #ffffff;
+      --primary-container: #e2e8f0;
+      --on-primary-container: #0f172a;
+      --secondary: #0d9488;
+      --tertiary: #b45309;
+      --error: #be123c;
+      --cat-pengurusan-bg: #e2e8f0;
+      --cat-pengurusan-fg: #1e293b;
+      --cat-kurikulum-bg: #ccfbf1;
+      --cat-kurikulum-fg: #0f766e;
+      --cat-hem-bg: #fef3c7;
+      --cat-hem-fg: #92400e;
+      --cat-koko-bg: #e0f2fe;
+      --cat-koko-fg: #0369a1;
+      --cat-cuti-bg: #ffe4e6;
+      --cat-cuti-fg: #be123c;
+      --font-headline: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+      --shadow-cutout: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  <!-- KPI Summary Strip -->
-  <div class="kpi-grid" id="takwim-kpi-grid"></div>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-  <!-- Filter Bar -->
-  <div class="filter-bar">
-    <div class="field-group">
-      <label class="field-label" for="filter-bulan">Bulan (2027)</label>
-      <select id="filter-bulan" class="select-ctrl" onchange="onTakwimFilterChange()">
-        <option value="SEMUA">Semua Bulan (Jan – Dis)</option>
-        <option value="Januari">Januari 2027</option>
-        <option value="Februari">Februari 2027</option>
-        <option value="Mac">Mac 2027</option>
-        <option value="April">April 2027</option>
-        <option value="Mei">Mei 2027</option>
-        <option value="Jun">Jun 2027</option>
-        <option value="Julai">Julai 2027</option>
-        <option value="Ogos">Ogos 2027</option>
-        <option value="September">September 2027</option>
-        <option value="Oktober">Oktober 2027</option>
-        <option value="November">November 2027</option>
-        <option value="Disember">Disember 2027</option>
-      </select>
-    </div>
-    <div class="field-group">
-      <label class="field-label" for="filter-bidang">Bidang / Penandaan</label>
-      <select id="filter-bidang" class="select-ctrl" onchange="onTakwimFilterChange()">
-        <option value="SEMUA">Semua Bidang &amp; Cuti</option>
-        <option value="pengurusan">Pengurusan</option>
-        <option value="kurikulum">Kurikulum</option>
-        <option value="hem">Hal Ehwal Murid (HEM)</option>
-        <option value="kokurikulum">Kokurikulum</option>
-        <option value="cuti">Cuti Umum &amp; KPM</option>
-      </select>
-    </div>
-    <div class="field-group">
-      <label class="field-label" for="filter-search">Carian Aktiviti</label>
-      <input type="search" id="filter-search" class="input-ctrl" placeholder="Cth: SPM, Merentas Desa..." oninput="onTakwimFilterChange()">
-    </div>
-    <div class="field-group">
-      <button type="button" class="btn btn-secondary" onclick="resetTakwimFilters()">
-        <i data-lucide="rotate-ccw"></i><span>Set Semula Penapis</span>
-      </button>
-    </div>
-  </div>
+    /* Header Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+    .school-crest-wrap {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-xs);
+    }
+    .school-crest-wrap img, .school-crest-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--outline);
+      margin: 0 0 var(--space-xs);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      color: #94a3b8;
+    }
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .admin-pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+    }
+    .admin-pill-status.is-unlocked {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #ffffff;
+    }
 
-  <!-- Calendar View Shell -->
-  <div id="takwim-calendar-container" class="calendar-shell">
-    <div class="calendar-card">
-      <div class="calendar-header">
-        <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(-1)"><i data-lucide="chevron-left"></i><span>Bulan Sebelum</span></button>
-        <h3 id="cal-month-heading" style="font-family:var(--font-headline);font-weight:800;margin:0;">Januari 2027</h3>
-        <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(1)"><span>Bulan Berikut</span><i data-lucide="chevron-right"></i></button>
+    /* Navigation Bar */
+    .portal-nav-bar {
+      background: #ffffff;
+      border-bottom: var(--hairline);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .portal-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover { color: var(--primary); background: var(--surface-container); }
+    .nav-tab.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    /* Layout & Panels */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .view-panel { display: none; }
+    .view-panel.is-active { display: grid; gap: var(--space-lg); }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: #ffffff;
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.15rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      box-shadow: var(--shadow-card);
+    }
+    .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      min-height: 42px;
+      background: #ffffff;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--body-size);
+    }
+
+    /* Calendar Shell */
+    .calendar-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calendar-card {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .weekday-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .cal-cell {
+      min-height: 92px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .cal-cell:hover { background: var(--primary-container); }
+    .cal-cell.is-selected { box-shadow: inset 0 0 0 2px var(--primary); background: #ffffff; }
+    .cal-cell.is-holiday { background: var(--cat-cuti-bg); }
+    .cal-cell.is-empty { background: transparent; border: none; cursor: default; }
+
+    .cal-day-num { font-family: var(--font-headline); font-weight: 800; font-size: 0.95rem; }
+    .cal-week-badge { font-size: 0.65rem; font-weight: 700; color: var(--tertiary); text-transform: uppercase; }
+    .cal-pill-mini {
+      font-size: 0.65rem;
+      padding: 1px 4px;
+      border-radius: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px 6px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+    }
+    .tag-pengurusan { background: var(--cat-pengurusan-bg); color: var(--cat-pengurusan-fg); }
+    .tag-kurikulum { background: var(--cat-kurikulum-bg); color: var(--cat-kurikulum-fg); }
+    .tag-hem { background: var(--cat-hem-bg); color: var(--cat-hem-fg); }
+    .tag-koko { background: var(--cat-koko-bg); color: var(--cat-koko-fg); }
+    .tag-cuti { background: var(--cat-cuti-bg); color: var(--cat-cuti-fg); }
+
+    .cal-detail-panel {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Master Table */
+    .table-wrap {
+      background: #ffffff;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    table.charter-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      text-align: left;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr:hover { background: var(--surface-container); }
+
+    /* Dual Plan Stage & Bezier Line */
+    .dual-plan-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      position: relative;
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .plan-box { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .plan-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--surface-container-high);
+    }
+    .plan-viewport-single {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #f1f5f9;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      user-select: none;
+    }
+    .plan-viewport-single img, .plan-viewport-single svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pin-2d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .pin-2d:hover, .pin-2d.is-active {
+      background: var(--tertiary);
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 0 12px rgba(180, 83, 9, 0.4);
+    }
+
+    .connector-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .bezier-connector-path {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-dasharray: 6 4;
+      animation: dashMove 1s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -20; }
+    }
+    .glowing-dot {
+      fill: var(--tertiary);
+      stroke: #ffffff;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 6px var(--tertiary));
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 42px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: #334155; }
+    .btn-secondary { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-leaf { background: #ffffff; color: var(--on-surface); border: var(--hairline); }
+    .btn-leaf.is-active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem; }
+
+    /* Admin Card */
+    .admin-card {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 900px) {
+      .calendar-shell { grid-template-columns: 1fr; }
+      .dual-plan-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-lockup">
+        <div class="school-crest-wrap" id="header-logo-wrap"></div>
+        <div>
+          <p class="brand-kicker" id="school-kicker-text">Portal Rasmi Perancangan Persekolahan · SEMEKAR</p>
+          <h1>Takwim 2027 — SMK Kamarul Ariffin</h1>
+          <p class="lede" id="school-subtitle-text">Pengurusan, Kurikulum, Hal Ehwal Murid, Kokurikulum &amp; Pelan Kampus Interaktif</p>
+        </div>
       </div>
-      <div class="calendar-weekdays">
-        <div class="weekday-head">Isn</div><div class="weekday-head">Sel</div><div class="weekday-head">Rab</div>
-        <div class="weekday-head">Kha</div><div class="weekday-head">Jum</div><div class="weekday-head">Sab</div>
-        <div class="weekday-head">Ahd</div>
-      </div>
-      <div class="calendar-grid" id="cal-grid-cells"></div>
-    </div>
-    <aside class="cal-detail-panel">
-      <div>
-        <p class="section-kicker">Perincian Tarikh</p>
-        <h3 id="cal-detail-date" style="font-family:var(--font-headline);font-weight:800;margin:0;">Pilih tarikh</h3>
-        <p id="cal-detail-meta" style="color:var(--on-surface-variant);font-size:0.875rem;margin:var(--space-xs) 0 0;"></p>
-      </div>
-      <div id="cal-detail-body"></div>
-    </aside>
-  </div>
-
-  <!-- Master Table View -->
-  <div id="takwim-table-container" style="display:none;">
-    <div class="table-wrap">
-      <table class="charter-table">
-        <thead>
-          <tr>
-            <th>Tarikh</th><th>Hari</th><th>Mg</th><th>Pengurusan</th><th>Kurikulum</th><th>Hal Ehwal Murid</th><th>Kokurikulum</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="takwim-table-body"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- VIEW 2: GRAFIK & HEBAHAN -->
-<section id="view-grafik" class="view-panel">
-  <div class="section-head">
-    <div>
-      <p class="section-kicker">Arkib Visual &amp; Pemakluman Rasmi</p>
-      <h2>Grafik &amp; Hebahan Sekolah 2027</h2>
-    </div>
-  </div>
-  <div id="poster-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:var(--space-lg);"></div>
-</section>
-
-<!-- VIEW 3: PELAN 2D & 3D SERENTAK -->
-<section id="view-pelan" class="view-panel">
-  <div class="section-head">
-    <div>
-      <p class="section-kicker">Peta Interaktif Kampus Korporat</p>
-      <h2>Pelan Sekolah — Paparan 2D &amp; 3D Serentak</h2>
-      <p class="section-sub">Lalukan tetikus (*hover*) pada mana-mana penanda bangunan di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D.</p>
-    </div>
-  </div>
-
-  <div class="dual-plan-container" id="dual-plan-stage">
-    <!-- SVG Bezier Curve Connector Overlay -->
-    <svg class="connector-svg-overlay" id="connector-svg" viewBox="0 0 1000 625" preserveAspectRatio="none"></svg>
-
-    <!-- 2D Plan Box -->
-    <div class="plan-box">
-      <div class="plan-box-title">
-        <span>Pelan 2D (Ortografik)</span>
-        <span style="font-weight:500;color:var(--on-surface-variant);">Penanda &amp; Label Aktif</span>
-      </div>
-      <div class="plan-viewport-single" id="vp-2d">
-        <div id="media-2d" style="width:100%;height:100%;"></div>
-        <div id="pins-2d" style="position:absolute;inset:0;"></div>
+      <div class="header-status">
+        <span class="admin-pill-status" id="header-admin-badge">Paparan Awam</span>
+        <button type="button" class="btn btn-secondary btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="switchMainTab('admin')">
+          <i data-lucide="shield-check"></i>
+          <span>Mod Admin</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- 3D Plan Box -->
-    <div class="plan-box">
-      <div class="plan-box-title">
-        <span>Pelan 3D (Isometrik)</span>
-        <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks)</span>
-      </div>
-      <div class="plan-viewport-single" id="vp-3d">
-        <div id="media-3d" style="width:100%;height:100%;"></div>
+  <!-- Navigation Bar -->
+  <nav class="portal-nav-bar">
+    <div class="portal-nav-inner">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab is-active" id="tab-btn-takwim" onclick="switchMainTab('takwim')">
+          <i data-lucide="calendar-days"></i>
+          <span>Takwim 2027</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-btn-grafik" onclick="switchMainTab('grafik')">
+          <i data-lucide="images"></i>
+          <span>Grafik &amp; Hebahan</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-btn-pelan" onclick="switchMainTab('pelan')">
+          <i data-lucide="map-pinned"></i>
+          <span>Pelan 2D &amp; 3D</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-btn-admin" onclick="switchMainTab('admin')">
+          <i data-lucide="settings-2"></i>
+          <span>Mod Admin</span>
+        </button>
       </div>
     </div>
-  </div>
-</section>
+  </nav>
 
-<!-- VIEW 4: MOD ADMIN -->
-<section id="view-admin" class="view-panel">
-  <div class="section-head">
-    <div>
-      <p class="section-kicker">Pengurusan Kandungan Awan</p>
-      <h2>Mod Admin &amp; Tetapan Pautan Imej Universal</h2>
-    </div>
-  </div>
+  <main class="page-grid">
 
-  <div class="admin-card" style="max-width:640px;">
-    <h3>Muat Naik / Tetapkan Pautan URL Gambar Awan (Google Drive / CDN)</h3>
-    <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
-      Masukkan URL gambar awan (seperti pautan perkongsian Google Drive). Penukar automatik akan memastikan fail imej anda boleh dimuat turun dan dipaparkan secara terus pada SEMUA peranti &amp; pelayar web!
-    </p>
+    <!-- VIEW 1: TAKWIM 2027 -->
+    <section id="view-takwim" class="view-panel is-active">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Takwim Induk Perancangan Persekolahan · Sesi 2027</p>
+          <h2>Takwim Aktiviti &amp; Kalendar Persekolahan</h2>
+        </div>
+        <div style="display:flex;gap:var(--space-xs);">
+          <button type="button" class="btn btn-leaf is-active" id="takwim-mode-cal" onclick="setTakwimViewMode('calendar')">
+            <i data-lucide="calendar"></i><span>Kalendar Bulanan</span>
+          </button>
+          <button type="button" class="btn btn-leaf" id="takwim-mode-table" onclick="setTakwimViewMode('table')">
+            <i data-lucide="table-2"></i><span>Jadual Induk</span>
+          </button>
+        </div>
+      </div>
 
-    <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
-      <div>
-        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Logo Sekolah</label>
-        <input type="url" id="adm-url-logo" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid" id="takwim-kpi-grid"></div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="field-group">
+          <label class="field-label" for="filter-bulan">Bulan (2027)</label>
+          <select id="filter-bulan" class="select-ctrl" onchange="onTakwimFilterChange()">
+            <option value="SEMUA">Semua Bulan (Jan – Dis)</option>
+            <option value="Januari">Januari 2027</option>
+            <option value="Februari">Februari 2027</option>
+            <option value="Mac">Mac 2027</option>
+            <option value="April">April 2027</option>
+            <option value="Mei">Mei 2027</option>
+            <option value="Jun">Jun 2027</option>
+            <option value="Julai">Julai 2027</option>
+            <option value="Ogos">Ogos 2027</option>
+            <option value="September">September 2027</option>
+            <option value="Oktober">Oktober 2027</option>
+            <option value="November">November 2027</option>
+            <option value="Disember">Disember 2027</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-bidang">Bidang / Penandaan</label>
+          <select id="filter-bidang" class="select-ctrl" onchange="onTakwimFilterChange()">
+            <option value="SEMUA">Semua Bidang &amp; Cuti</option>
+            <option value="pengurusan">Pengurusan</option>
+            <option value="kurikulum">Kurikulum</option>
+            <option value="hem">Hal Ehwal Murid (HEM)</option>
+            <option value="kokurikulum">Kokurikulum</option>
+            <option value="cuti">Cuti Umum &amp; KPM</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-search">Carian Aktiviti</label>
+          <input type="search" id="filter-search" class="input-ctrl" placeholder="Cth: SPM, Merentas Desa..." oninput="onTakwimFilterChange()">
+        </div>
+        <div class="field-group">
+          <button type="button" class="btn btn-secondary" onclick="resetTakwimFilters()">
+            <i data-lucide="rotate-ccw"></i><span>Set Semula Penapis</span>
+          </button>
+        </div>
       </div>
-      <div>
-        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 2D</label>
-        <input type="url" id="adm-url-2d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+
+      <!-- Calendar View Shell -->
+      <div id="takwim-calendar-container" class="calendar-shell">
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(-1)"><i data-lucide="chevron-left"></i><span>Bulan Sebelum</span></button>
+            <h3 id="cal-month-heading" style="font-family:var(--font-headline);font-weight:800;margin:0;">Januari 2027</h3>
+            <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(1)"><span>Bulan Berikut</span><i data-lucide="chevron-right"></i></button>
+          </div>
+          <div class="calendar-weekdays">
+            <div class="weekday-head">Isn</div><div class="weekday-head">Sel</div><div class="weekday-head">Rab</div>
+            <div class="weekday-head">Kha</div><div class="weekday-head">Jum</div><div class="weekday-head">Sab</div>
+            <div class="weekday-head">Ahd</div>
+          </div>
+          <div class="calendar-grid" id="cal-grid-cells"></div>
+        </div>
+        <aside class="cal-detail-panel">
+          <div>
+            <p class="section-kicker">Perincian Tarikh</p>
+            <h3 id="cal-detail-date" style="font-family:var(--font-headline);font-weight:800;margin:0;">Pilih tarikh</h3>
+            <p id="cal-detail-meta" style="color:var(--on-surface-variant);font-size:0.875rem;margin:var(--space-xs) 0 0;"></p>
+          </div>
+          <div id="cal-detail-body"></div>
+        </aside>
       </div>
-      <div>
-        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 3D</label>
-        <input type="url" id="adm-url-3d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+
+      <!-- Master Table View -->
+      <div id="takwim-table-container" style="display:none;">
+        <div class="table-wrap">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Tarikh</th><th>Hari</th><th>Mg</th><th>Pengurusan</th><th>Kurikulum</th><th>Hal Ehwal Murid</th><th>Kokurikulum</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="takwim-table-body"></tbody>
+          </table>
+        </div>
       </div>
-      <button type="button" class="btn btn-primary" onclick="saveAdminPlanUrls()">
-        <i data-lucide="save"></i>
-        <span>Simpan Pautan Universal</span>
-      </button>
-    </div>
-  </div>
-</section>
+    </section>
+
+    <!-- VIEW 2: GRAFIK & HEBAHAN -->
+    <section id="view-grafik" class="view-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Arkib Visual &amp; Pemakluman Rasmi</p>
+          <h2>Grafik &amp; Hebahan Sekolah 2027</h2>
+        </div>
+      </div>
+      <div id="poster-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:var(--space-lg);"></div>
+    </section>
+
+    <!-- VIEW 3: PELAN 2D & 3D SERENTAK -->
+    <section id="view-pelan" class="view-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Peta Interaktif Kampus Korporat</p>
+          <h2>Pelan Sekolah — Paparan 2D &amp; 3D Serentak</h2>
+          <p class="section-sub">Lalukan tetikus (*hover*) pada mana-mana penanda bangunan di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D.</p>
+        </div>
+      </div>
+
+      <div class="dual-plan-container" id="dual-plan-stage">
+        <!-- SVG Bezier Curve Connector Overlay -->
+        <svg class="connector-svg-overlay" id="connector-svg" viewBox="0 0 1000 625" preserveAspectRatio="none"></svg>
+
+        <!-- 2D Plan Box -->
+        <div class="plan-box">
+          <div class="plan-box-title">
+            <span>Pelan 2D (Ortografik)</span>
+            <span style="font-weight:500;color:var(--on-surface-variant);">Penanda &amp; Label Aktif</span>
+          </div>
+          <div class="plan-viewport-single" id="vp-2d">
+            <div id="media-2d" style="width:100%;height:100%;"></div>
+            <div id="pins-2d" style="position:absolute;inset:0;"></div>
+          </div>
+        </div>
+
+        <!-- 3D Plan Box -->
+        <div class="plan-box">
+          <div class="plan-box-title">
+            <span>Pelan 3D (Isometrik)</span>
+            <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks)</span>
+          </div>
+          <div class="plan-viewport-single" id="vp-3d">
+            <div id="media-3d" style="width:100%;height:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MOD ADMIN -->
+    <section id="view-admin" class="view-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Pengurusan Kandungan Awan</p>
+          <h2>Mod Admin &amp; Tetapan Pautan Imej Universal</h2>
+        </div>
+      </div>
+
+      <div class="admin-card" style="max-width:640px;">
+        <h3>Muat Naik / Tetapkan Pautan URL Gambar Awan (Google Drive / CDN)</h3>
+        <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
+          Masukkan URL gambar awan (seperti pautan perkongsian Google Drive). Penukar automatik akan memastikan fail imej anda boleh dimuat turun dan dipaparkan secara terus pada SEMUA peranti &amp; pelayar web!
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          <div>
+            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Logo Sekolah</label>
+            <input type="url" id="adm-url-logo" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+          </div>
+          <div>
+            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 2D</label>
+            <input type="url" id="adm-url-2d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+          </div>
+          <div>
+            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 3D</label>
+            <input type="url" id="adm-url-3d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveAdminPlanUrls()">
+            <i data-lucide="save"></i>
+            <span>Simpan Pautan Universal</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* Universal Direct Image Converter */
+    function convertToDirectImageUrl(url) {
+      if (!url) return '';
+      url = url.trim();
+      const driveMatch = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return url;
+    }
+
+    /* COMPLETE TAKWIM 2027 DATA (JAN - DIS) */
+    const DEFAULT_TAKWIM = [
+      // JANUARI 2027
+      { id: 'tk-0101', tarikh: '2027-01-01', hari: 'J', minggu: 'Cuti', bulan: 'Januari', pengurusan: 'Mesyuarat Guru Kali Pertama', kurikulum: '', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0102', tarikh: '2027-01-02', hari: 'S', minggu: 'Cuti', bulan: 'Januari', pengurusan: '', kurikulum: '', hem: 'Pendaftaran Pelajar T1–T5; Pengurusan Kelas', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0104', tarikh: '2027-01-04', hari: 'I', minggu: '1', bulan: 'Januari', pengurusan: '', kurikulum: '', hem: 'Program Selamat Kembali ke Sekolah & Pelancaran Jom ke Sekolah; Orientasi T1', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0105', tarikh: '2027-01-05', hari: 'S', minggu: '1', bulan: 'Januari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Orientasi Tingkatan 1', kokurikulum: 'Mesyuarat Agung Rumah Sukan (RS)', jenis: 'biasa' },
+      { id: 'tk-0106', tarikh: '2027-01-06', hari: 'R', minggu: '1', bulan: 'Januari', pengurusan: '', kurikulum: 'Panitia S&M: Mesyuarat Bil. 1/2027 (Takwim, Agihan Tugas, GPMP); Semakan RPT/DSKP; Edaran Buku Teks', hem: 'Orientasi T4', kokurikulum: 'Latihan Merentas Desa', jenis: 'biasa' },
+      { id: 'tk-0107', tarikh: '2027-01-07', hari: 'K', minggu: '1', bulan: 'Januari', pengurusan: 'Mesyuarat Guru / Kurikulum / HEM / Koko', kurikulum: '', hem: 'Mesyuarat Agihan Buku Teks', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0108', tarikh: '2027-01-08', hari: 'J', minggu: '1', bulan: 'Januari', pengurusan: '', kurikulum: '', hem: 'Gotong Royong Pengurusan Kelas; Penutup Orientasi', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0112', tarikh: '2027-01-12', hari: 'S', minggu: '2', bulan: 'Januari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Latihan Merentas Desa', jenis: 'biasa' },
+      { id: 'tk-0113', tarikh: '2027-01-13', hari: 'R', minggu: '2', bulan: 'Januari', pengurusan: '', kurikulum: 'Panitia S&M: Penetapan TOV & ETR (T1–T5); Taklimat Aliran STEM A (Murid T4 & Ibu Bapa)', hem: 'Orientasi Tingkatan 1', kokurikulum: 'Persiapan Merentas Desa', jenis: 'biasa' },
+      { id: 'tk-0114', tarikh: '2027-01-14', hari: 'K', minggu: '2', bulan: 'Januari', pengurusan: 'Mesyuarat Guru', kurikulum: '', hem: 'Orientasi Tingkatan 4', kokurikulum: 'Kejohanan Merentas Desa Ke-26', jenis: 'peristiwa' },
+      { id: 'tk-0115', tarikh: '2027-01-15', hari: 'J', minggu: '2', bulan: 'Januari', pengurusan: '', kurikulum: '', hem: 'Penutup Orientasi', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0118', tarikh: '2027-01-18', hari: 'I', minggu: '3', bulan: 'Januari', pengurusan: 'Mesyuarat AJK PIBG', kurikulum: '', hem: 'Amalan Sekolah Penyayang; Pelancaran Program Mentor Mentee', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0119', tarikh: '2027-01-19', hari: 'S', minggu: '3', bulan: 'Januari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Program Bebas Denggi', kokurikulum: 'Latihan Sukantara', jenis: 'biasa' },
+      { id: 'tk-0120', tarikh: '2027-01-20', hari: 'R', minggu: '3', bulan: 'Januari', pengurusan: '', kurikulum: 'Panitia S&M: Ujian Diagnostik Sains & Matematik T1–T5; Klinik Matematik & Sains Bermula', hem: '', kokurikulum: 'Latihan Sukantara', jenis: 'biasa' },
+      { id: 'tk-0121', tarikh: '2027-01-21', hari: 'K', minggu: '3', bulan: 'Januari', pengurusan: 'Mesyuarat Guru', kurikulum: 'PBD: Mesyuarat 1 (Dialog Prestasi UASA 2026)', hem: 'Perjumpaan Mentor Mentee / 1', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0122', tarikh: '2027-01-22', hari: 'J', minggu: '3', bulan: 'Januari', pengurusan: 'Cuti Hari Thaipusam', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0126', tarikh: '2027-01-26', hari: 'S', minggu: '4', bulan: 'Januari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Sukantara', jenis: 'biasa' },
+      { id: 'tk-0127', tarikh: '2027-01-27', hari: 'R', minggu: '4', bulan: 'Januari', pengurusan: '', kurikulum: 'Panitia S&M: Pencerapan PdPc Kitaran 1 Bermula; Kemas Kini Inventori Makmal & BBM', hem: 'Program Bebas Denggi & Pelaporan', kokurikulum: 'Sukantara', jenis: 'biasa' },
+      { id: 'tk-0128', tarikh: '2027-01-28', hari: 'K', minggu: '4', bulan: 'Januari', pengurusan: 'Mesyuarat Guru', kurikulum: 'PBD: PLC 1 (Penyediaan RPM)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0129', tarikh: '2027-01-29', hari: 'J', minggu: '4', bulan: 'Januari', pengurusan: '', kurikulum: '', hem: 'Watikah Pelantikan Badan Kepimpinan Sekolah', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0130', tarikh: '2027-01-30', hari: 'S', minggu: '4', bulan: 'Januari', pengurusan: 'Team Building SEMEKAR', kurikulum: '', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0131', tarikh: '2027-01-31', hari: 'A', minggu: '4', bulan: 'Januari', pengurusan: 'Team Building SEMEKAR', kurikulum: '', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+
+      // FEBRUARI 2027
+      { id: 'tk-0202', tarikh: '2027-02-02', hari: 'S', minggu: '5', bulan: 'Februari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Mesyuarat Agung Sukan Permainan (SP)', jenis: 'biasa' },
+      { id: 'tk-0203', tarikh: '2027-02-03', hari: 'R', minggu: '5', bulan: 'Februari', pengurusan: '', kurikulum: 'Panitia S&M: Semakan Buku Latihan Kitaran 1; Bengkel Penyelarasan PBD Panitia', hem: 'Program Bebas Denggi', kokurikulum: 'Mesyuarat Agung Unit Beruniform (UB)', jenis: 'biasa' },
+      { id: 'tk-0204', tarikh: '2027-02-04', hari: 'K', minggu: '5', bulan: 'Februari', pengurusan: 'Mesyuarat Guru', kurikulum: 'PBD: PLC 2 (Merungkai DSKP)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0205', tarikh: '2027-02-05', hari: 'J', minggu: '5', bulan: 'Februari', pengurusan: 'Cuti Tambahan KPM Tahun Baru Cina', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0206', tarikh: '2027-02-06', hari: 'S', minggu: '5', bulan: 'Februari', pengurusan: 'Cuti Tahun Baru Cina', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0209', tarikh: '2027-02-09', hari: 'S', minggu: '6', bulan: 'Februari', pengurusan: 'Cuti Tambahan KPM Sempena Tahun Baru Cina', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0215', tarikh: '2027-02-15', hari: 'I', minggu: '7', bulan: 'Februari', pengurusan: '', kurikulum: '', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0216', tarikh: '2027-02-16', hari: 'S', minggu: '7', bulan: 'Februari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Mesyuarat Agung Kelab Persatuan (KP)', jenis: 'biasa' },
+      { id: 'tk-0217', tarikh: '2027-02-17', hari: 'R', minggu: '7', bulan: 'Februari', pengurusan: '', kurikulum: '', hem: '', kokurikulum: 'Perjumpaan UB 02', jenis: 'biasa' },
+      { id: 'tk-0218', tarikh: '2027-02-18', hari: 'K', minggu: '7', bulan: 'Februari', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 1', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0219', tarikh: '2027-02-19', hari: 'J', minggu: '7', bulan: 'Februari', pengurusan: '', kurikulum: 'Panitia S&M: Bengkel Teknik Menjawab Kertas 2 (T5)', hem: 'Perjumpaan Mentor Mentee / 2', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0223', tarikh: '2027-02-23', hari: 'S', minggu: '8', bulan: 'Februari', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Perjumpaan KP 02', jenis: 'biasa' },
+      { id: 'tk-0224', tarikh: '2027-02-24', hari: 'R', minggu: '8', bulan: 'Februari', pengurusan: '', kurikulum: 'Panitia S&M: Pencerapan PdPc Kitaran 1; PLC Panitia: Perkongsian Amalan Terbaik', hem: 'Program Bebas Denggi & Pelaporan', kokurikulum: 'Perjumpaan UB 03', jenis: 'biasa' },
+      { id: 'tk-0225', tarikh: '2027-02-25', hari: 'K', minggu: '8', bulan: 'Februari', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 1', hem: '', kokurikulum: '', jenis: 'biasa' },
+
+      // MAC 2027
+      { id: 'tk-0301', tarikh: '2027-03-01', hari: 'I', minggu: '9', bulan: 'Mac', pengurusan: '', kurikulum: 'Minggu Sains dan Matematik; Mesyuarat Bidang Bahasa Kali Ke-2', hem: 'Pelancaran Safe Zone: Menangani Buli dan Seksualiti', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0302', tarikh: '2027-03-02', hari: 'S', minggu: '9', bulan: 'Mac', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Minggu Sains dan Matematik', hem: 'Penarafan Pembimbing Rakan Sebaya (PRS)', kokurikulum: 'Perjumpaan KP 03', jenis: 'biasa' },
+      { id: 'tk-0303', tarikh: '2027-03-03', hari: 'R', minggu: '9', bulan: 'Mac', pengurusan: '', kurikulum: 'Minggu Sains dan Matematik; Panitia S&M: Latih Tubi Topikal T5 (Siri 1); Persediaan Hari Pi; Laporan Pencerapan Kitaran 1', hem: 'Program SAFE "Kitakan Sahabat"', kokurikulum: 'Perjumpaan UB 04', jenis: 'biasa' },
+      { id: 'tk-0304', tarikh: '2027-03-04', hari: 'K', minggu: '9', bulan: 'Mac', pengurusan: 'Mesyuarat Guru', kurikulum: 'Minggu Sains dan Matematik; Santapan Bahasa / 2', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0305', tarikh: '2027-03-05', hari: 'J', minggu: '9', bulan: 'Mac', pengurusan: '', kurikulum: 'Minggu Sains dan Matematik', hem: 'Kem Badan Kepimpinan Sekolah', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0310', tarikh: '2027-03-10', hari: 'R', minggu: 'Cuti', bulan: 'Mac', pengurusan: 'Cuti Hari Raya Puasa', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0315', tarikh: '2027-03-15', hari: 'I', minggu: '10', bulan: 'Mac', pengurusan: '', kurikulum: 'Pencerapan Kendiri Guru; Panitia S&M: Sambutan Hari Pi (Kuiz, Hafal Digit)', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0316', tarikh: '2027-03-16', hari: 'S', minggu: '10', bulan: 'Mac', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Latihan Pengosongan Bangunan', kokurikulum: 'Latihan Rumah Sukan', jenis: 'biasa' },
+      { id: 'tk-0317', tarikh: '2027-03-17', hari: 'R', minggu: '10', bulan: 'Mac', pengurusan: '', kurikulum: 'Panitia S&M: PBD Tempoh 1: Kemas Kini Pelaporan', hem: 'Program Bebas Denggi', kokurikulum: 'Latihan Rumah Sukan', jenis: 'biasa' },
+      { id: 'tk-0318', tarikh: '2027-03-18', hari: 'K', minggu: '10', bulan: 'Mac', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 2', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0319', tarikh: '2027-03-19', hari: 'J', minggu: '10', bulan: 'Mac', pengurusan: '', kurikulum: '', hem: 'Perjumpaan Mentor Mentee / 3', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0322', tarikh: '2027-03-22', hari: 'I', minggu: '11', bulan: 'Mac', pengurusan: 'Mesyuarat AJK PIBG', kurikulum: '', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0323', tarikh: '2027-03-23', hari: 'S', minggu: '11', bulan: 'Mac', pengurusan: 'Hari Keputeraan Sultan Johor', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0324', tarikh: '2027-03-24', hari: 'R', minggu: '11', bulan: 'Mac', pengurusan: '', kurikulum: 'Panitia S&M: Klinik SPM Sains & Matematik (Siri 1)', hem: '', kokurikulum: 'Latihan Rumah Sukan', jenis: 'biasa' },
+      { id: 'tk-0325', tarikh: '2027-03-25', hari: 'K', minggu: '11', bulan: 'Mac', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 3; PBD: PLC 4 (4P-Pementoran & Penyelarasan); UASA: Mesyuarat 1', hem: '', kokurikulum: 'Latihan Rumah Sukan', jenis: 'biasa' },
+      { id: 'tk-0326', tarikh: '2027-03-26', hari: 'J', minggu: '11', bulan: 'Mac', pengurusan: '', kurikulum: '', hem: 'Lawatan Jejak Menara Gading (Murid Tingkatan 5) Bersama IPTA', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0330', tarikh: '2027-03-30', hari: 'S', minggu: '12', bulan: 'Mac', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Saringan Minda Sihat / 1 & Pelaporan', kokurikulum: 'Acara Awal', jenis: 'biasa' },
+      { id: 'tk-0331', tarikh: '2027-03-31', hari: 'R', minggu: '12', bulan: 'Mac', pengurusan: '', kurikulum: 'Panitia S&M: Ujian Pengesanan 1 (T5); Analisis Ujian; Kemas Kini Headcount', hem: 'Program Bebas Denggi & Pelaporan', kokurikulum: 'Acara Awal', jenis: 'biasa' },
+
+      // APRIL 2027
+      { id: 'tk-0401', tarikh: '2027-04-01', hari: 'K', minggu: '12', bulan: 'April', pengurusan: 'Mesyuarat Guru', kurikulum: 'Pencerapan Guru 1; EW20 / 3; PBD: PLC 5 (4P - Pementoran & Pengesanan)', hem: 'Saringan Minda Sihat & Pelaporan', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0402', tarikh: '2027-04-02', hari: 'J', minggu: '12', bulan: 'April', pengurusan: 'Mesyuarat Agung PIBG', kurikulum: 'Pencerapan Guru 1', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0405', tarikh: '2027-04-05', hari: 'I', minggu: '13', bulan: 'April', pengurusan: '', kurikulum: 'Pencerapan Guru 1', hem: 'Psikometrik & Pelaporan', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0406', tarikh: '2027-04-06', hari: 'S', minggu: '13', bulan: 'April', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Pencerapan Guru 1', hem: '', kokurikulum: 'Raptai Kejohanan Sukan', jenis: 'biasa' },
+      { id: 'tk-0407', tarikh: '2027-04-07', hari: 'R', minggu: '13', bulan: 'April', pengurusan: 'Mesyuarat AJK PIBG', kurikulum: 'Pencerapan Guru 1', hem: 'Program Bebas Denggi', kokurikulum: 'Persediaan Kejohanan Sukan', jenis: 'biasa' },
+      { id: 'tk-0408', tarikh: '2027-04-08', hari: 'K', minggu: '13', bulan: 'April', pengurusan: 'Mesyuarat Guru', kurikulum: 'Dialog Prestasi SPM 2026; Santapan Bahasa / 4', hem: 'Psikometrik & Pelaporan', kokurikulum: 'Kejohanan Sukan', jenis: 'peristiwa' },
+      { id: 'tk-0409', tarikh: '2027-04-09', hari: 'J', minggu: '13', bulan: 'April', pengurusan: '', kurikulum: 'Panitia S&M: Saringan Olimpiad Matematik & Kuiz Sains Peringkat Sekolah', hem: 'Perjumpaan Mentor Mentee / 4', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0412', tarikh: '2027-04-12', hari: 'I', minggu: '14', bulan: 'April', pengurusan: '', kurikulum: 'Penghantaran Buku Nota/Latihan 1', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0413', tarikh: '2027-04-13', hari: 'S', minggu: '14', bulan: 'April', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Penghantaran Buku Nota/Latihan 1', hem: '', kokurikulum: '1M1S (SP02)', jenis: 'biasa' },
+      { id: 'tk-0414', tarikh: '2027-04-14', hari: 'R', minggu: '14', bulan: 'April', pengurusan: '', kurikulum: 'Penghantaran Buku Nota/Latihan 1; Panitia S&M: Program Bimbingan Fizik/Kimia/Add Math', hem: 'Pengurusan Bencana', kokurikulum: 'Perjumpaan KP 04', jenis: 'biasa' },
+      { id: 'tk-0415', tarikh: '2027-04-15', hari: 'K', minggu: '14', bulan: 'April', pengurusan: 'Mesyuarat Guru', kurikulum: '', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0416', tarikh: '2027-04-16', hari: 'J', minggu: '14', bulan: 'April', pengurusan: '', kurikulum: 'Penghantaran Buku Nota/Latihan 1', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0419', tarikh: '2027-04-19', hari: 'I', minggu: '15', bulan: 'April', pengurusan: '', kurikulum: '', hem: 'Pelancaran Minggu PPDA', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0420', tarikh: '2027-04-20', hari: 'S', minggu: '15', bulan: 'April', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP03)', jenis: 'biasa' },
+      { id: 'tk-0421', tarikh: '2027-04-21', hari: 'R', minggu: '15', bulan: 'April', pengurusan: '', kurikulum: 'Panitia S&M: Ulangkaji Pra-PPT; Semakan Buku Latihan Kitaran 2', hem: 'Aktiviti Minggu PPDA', kokurikulum: 'Perjumpaan UB 05', jenis: 'biasa' },
+      { id: 'tk-0422', tarikh: '2027-04-22', hari: 'K', minggu: '15', bulan: 'April', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 5; Panitia S&M: Hari Bumi: Kempen Kitar Semula & E-Kelestarian', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0423', tarikh: '2027-04-23', hari: 'J', minggu: '15', bulan: 'April', pengurusan: '', kurikulum: '', hem: 'Penutupan Minggu PPDA & Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 1–5', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0424', tarikh: '2027-04-24', hari: 'S', minggu: '15', bulan: 'April', pengurusan: '', kurikulum: 'Perkampungan Bahasa Siri 1', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0425', tarikh: '2027-04-25', hari: 'A', minggu: '15', bulan: 'April', pengurusan: '', kurikulum: 'Perkampungan Bahasa Siri 1', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0426', tarikh: '2027-04-26', hari: 'I', minggu: '16', bulan: 'April', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0427', tarikh: '2027-04-27', hari: 'S', minggu: '16', bulan: 'April', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: '', kokurikulum: '1M1S (SP04)', jenis: 'peperiksaan' },
+      { id: 'tk-0428', tarikh: '2027-04-28', hari: 'R', minggu: '16', bulan: 'April', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: 'Program Bebas Denggi & Pelaporan', kokurikulum: 'Perjumpaan KP 05', jenis: 'peperiksaan' },
+      { id: 'tk-0429', tarikh: '2027-04-29', hari: 'K', minggu: '16', bulan: 'April', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan Pertengahan Tahun / EW20 / 5', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+
+      // MEI 2027
+      { id: 'tk-0503', tarikh: '2027-05-03', hari: 'I', minggu: '17', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun; PBD: Penyemakan RPM Bil 01 / Penyemakan Fail 4P Panitia Bil 01', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0504', tarikh: '2027-05-04', hari: 'S', minggu: '17', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: '', kokurikulum: '1M1S (SP05)', jenis: 'peperiksaan' },
+      { id: 'tk-0505', tarikh: '2027-05-05', hari: 'R', minggu: '17', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: '', kokurikulum: 'Perjumpaan UB 06', jenis: 'peperiksaan' },
+      { id: 'tk-0506', tarikh: '2027-05-06', hari: 'K', minggu: '17', bulan: 'Mei', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan Pertengahan Tahun; Santapan Bahasa / 6', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0507', tarikh: '2027-05-07', hari: 'J', minggu: '17', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: 'Perjumpaan Mentor Mentee / 5', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0510', tarikh: '2027-05-10', hari: 'I', minggu: '18', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun; Mesyuarat Bidang Bahasa Kali Ke-3', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0511', tarikh: '2027-05-11', hari: 'S', minggu: '18', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun', hem: '', kokurikulum: '1M1S (SP06)', jenis: 'peperiksaan' },
+      { id: 'tk-0512', tarikh: '2027-05-12', hari: 'R', minggu: '18', bulan: 'Mei', pengurusan: '', kurikulum: 'Peperiksaan Pertengahan Tahun; Gerak Gempur Bahasa Melayu SPM', hem: '', kokurikulum: 'Perjumpaan KP 06', jenis: 'peperiksaan' },
+      { id: 'tk-0513', tarikh: '2027-05-13', hari: 'K', minggu: '18', bulan: 'Mei', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan Pertengahan Tahun; EW20 / 6; PBD: Mesyuarat 2; UASA: Mesyuarat 2', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0514', tarikh: '2027-05-14', hari: 'J', minggu: '18', bulan: 'Mei', pengurusan: '', kurikulum: 'Panitia S&M: Mesyuarat Bil. 2/2027 (Analisis PPT, GPMP, Pelan Intervensi)', hem: 'Pelaporan Denggi', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0517', tarikh: '2027-05-17', hari: 'I', minggu: '19', bulan: 'Mei', pengurusan: 'Cuti Hari Raya Korban', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0518', tarikh: '2027-05-18', hari: 'S', minggu: '19', bulan: 'Mei', pengurusan: 'Cuti Tambahan KPM Sempena Hari Raya Korban', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0520', tarikh: '2027-05-20', hari: 'K', minggu: '19', bulan: 'Mei', pengurusan: 'Cuti Hari Wesak', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0521', tarikh: '2027-05-21', hari: 'J', minggu: '19', bulan: 'Mei', pengurusan: 'Cuti Tambahan KPM Sempena Hari Wesak', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+
+      // JUN 2027
+      { id: 'tk-0607', tarikh: '2027-06-07', hari: 'I', minggu: '20', bulan: 'Jun', pengurusan: 'Hari Keputeraan YDPA', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0608', tarikh: '2027-06-08', hari: 'S', minggu: '20', bulan: 'Jun', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP07)', jenis: 'biasa' },
+      { id: 'tk-0609', tarikh: '2027-06-09', hari: 'R', minggu: '20', bulan: 'Jun', pengurusan: '', kurikulum: 'Gerak Gempur Bahasa Inggeris SPM', hem: '', kokurikulum: 'Perjumpaan UB 07', jenis: 'biasa' },
+      { id: 'tk-0610', tarikh: '2027-06-10', hari: 'K', minggu: '20', bulan: 'Jun', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 7', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0611', tarikh: '2027-06-11', hari: 'J', minggu: '20', bulan: 'Jun', pengurusan: '', kurikulum: 'Panitia S&M: Pelan Intervensi Pasca PPT & Kelas Pemulihan', hem: 'Perjumpaan Mentor Mentee / 6', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0614', tarikh: '2027-06-14', hari: 'I', minggu: '21', bulan: 'Jun', pengurusan: '', kurikulum: 'Panitia S&M: Pencerapan PdPc Kitaran 2 Bermula', hem: 'Saringan Minda Sihat / 2 & Pelaporan', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0615', tarikh: '2027-06-15', hari: 'S', minggu: '21', bulan: 'Jun', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP08)', jenis: 'biasa' },
+      { id: 'tk-0616', tarikh: '2027-06-16', hari: 'R', minggu: '21', bulan: 'Jun', pengurusan: '', kurikulum: 'Pelancaran Bulan Bahasa', hem: 'Program Bebas Denggi', kokurikulum: 'Perjumpaan KP 07', jenis: 'peristiwa' },
+      { id: 'tk-0617', tarikh: '2027-06-17', hari: 'K', minggu: '21', bulan: 'Jun', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 7', hem: 'Saringan Minda Sihat / 2 & Pelaporan', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0618', tarikh: '2027-06-18', hari: 'J', minggu: '21', bulan: 'Jun', pengurusan: '', kurikulum: 'Panitia S&M: Gerak Gempur SPM Sains & Matematik (Fasa 1)', hem: 'Program Kasih LPPKN', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0621', tarikh: '2027-06-21', hari: 'I', minggu: '22', bulan: 'Jun', pengurusan: '', kurikulum: 'Pelancaran "Lead\'s Star" SMK Kamarul Ariffin (SPM Batch 10)', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'peristiwa' },
+      { id: 'tk-0622', tarikh: '2027-06-22', hari: 'S', minggu: '22', bulan: 'Jun', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP09)', jenis: 'biasa' },
+      { id: 'tk-0623', tarikh: '2027-06-23', hari: 'R', minggu: '22', bulan: 'Jun', pengurusan: '', kurikulum: 'Panitia S&M: Mesyuarat Jawatankuasa Bulan Sains & Matematik; Agihan Tugas Guru', hem: '', kokurikulum: 'Perjumpaan UB 08', jenis: 'biasa' },
+      { id: 'tk-0624', tarikh: '2027-06-24', hari: 'K', minggu: '22', bulan: 'Jun', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 8', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0625', tarikh: '2027-06-25', hari: 'J', minggu: '22', bulan: 'Jun', pengurusan: '', kurikulum: '', hem: 'Motivasi Anjakan Paradigma Murid Tingkatan 5', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0629', tarikh: '2027-06-29', hari: 'S', minggu: '23', bulan: 'Jun', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP10)', jenis: 'biasa' },
+      { id: 'tk-0630', tarikh: '2027-06-30', hari: 'R', minggu: '23', bulan: 'Jun', pengurusan: '', kurikulum: 'Panitia S&M: Ujian Pengesanan 2 (T5); Hebahan & Pendaftaran Pertandingan Bulan S&M', hem: 'Pelaporan Denggi', kokurikulum: 'Perjumpaan KP 08', jenis: 'biasa' },
+
+      // JULAI 2027
+      { id: 'tk-0701', tarikh: '2027-07-01', hari: 'K', minggu: '23', bulan: 'Julai', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 8', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0702', tarikh: '2027-07-02', hari: 'J', minggu: '23', bulan: 'Julai', pengurusan: '', kurikulum: '', hem: 'Perjumpaan Mentor Mentee', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0705', tarikh: '2027-07-05', hari: 'I', minggu: '24', bulan: 'Julai', pengurusan: '', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 1); Pelancaran Bulan S&M (Perhimpunan)', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0706', tarikh: '2027-07-06', hari: 'S', minggu: '24', bulan: 'Julai', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 1)', hem: 'Tirai Senja Bersama PDRM', kokurikulum: '1M1S (SP11)', jenis: 'biasa' },
+      { id: 'tk-0707', tarikh: '2027-07-07', hari: 'R', minggu: '24', bulan: 'Julai', pengurusan: '', kurikulum: 'Majlis Penutupan Rasmi Bulan Bahasa; Pameran "STEM di Sekitar Kita"; Soalan Harian Sains/Matematik', hem: 'Program Bebas Denggi', kokurikulum: 'Perjumpaan UB 09', jenis: 'biasa' },
+      { id: 'tk-0708', tarikh: '2027-07-08', hari: 'K', minggu: '24', bulan: 'Julai', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 9; PBD: Mesyuarat 3 (Dialog Prestasi Pertengahan Tahun); Bulan S&M (Minggu 1)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0709', tarikh: '2027-07-09', hari: 'J', minggu: '24', bulan: 'Julai', pengurusan: '', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 1)', hem: 'Perjumpaan Mentor Mentee / 7', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0712', tarikh: '2027-07-12', hari: 'I', minggu: '25', bulan: 'Julai', pengurusan: '', kurikulum: 'Minggu Teknik dan Vokasional', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'peristiwa' },
+      { id: 'tk-0713', tarikh: '2027-07-13', hari: 'S', minggu: '25', bulan: 'Julai', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)', hem: '', kokurikulum: '1M1S (SP12)', jenis: 'biasa' },
+      { id: 'tk-0714', tarikh: '2027-07-14', hari: 'R', minggu: '25', bulan: 'Julai', pengurusan: '', kurikulum: 'Minggu Teknik dan Vokasional; Pertandingan Roket Air & Kereta Belon (T1–T3); Sudoku & Kenken; Teka Silang Kata Sains', hem: '', kokurikulum: 'Perjumpaan KP 09', jenis: 'biasa' },
+      { id: 'tk-0715', tarikh: '2027-07-15', hari: 'K', minggu: '25', bulan: 'Julai', pengurusan: 'Mesyuarat Guru', kurikulum: 'Minggu Teknik dan Vokasional; EW20 / 9; Bulan S&M (Minggu 2)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0716', tarikh: '2027-07-16', hari: 'J', minggu: '25', bulan: 'Julai', pengurusan: '', kurikulum: 'Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0719', tarikh: '2027-07-19', hari: 'I', minggu: '26', bulan: 'Julai', pengurusan: '', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 3)', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0720', tarikh: '2027-07-20', hari: 'S', minggu: '26', bulan: 'Julai', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 3)', hem: '', kokurikulum: '1M1S (SP13)', jenis: 'biasa' },
+      { id: 'tk-0721', tarikh: '2027-07-21', hari: 'R', minggu: '26', bulan: 'Julai', pengurusan: '', kurikulum: 'Bengkel STEM/TVET Bersama Kolej Komuniti Segamat', hem: 'Program Bebas Denggi', kokurikulum: 'Perjumpaan UB 10', jenis: 'biasa' },
+      { id: 'tk-0722', tarikh: '2027-07-22', hari: 'K', minggu: '26', bulan: 'Julai', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 10; Pertandingan Poster/Infografik Sains; Demo "Eksperimen Ajaib"', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0724', tarikh: '2027-07-24', hari: 'S', minggu: '26', bulan: 'Julai', pengurusan: '', kurikulum: 'Perkampungan Bahasa Siri 2', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0726', tarikh: '2027-07-26', hari: 'I', minggu: '27', bulan: 'Julai', pengurusan: '', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 4)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0727', tarikh: '2027-07-27', hari: 'S', minggu: '27', bulan: 'Julai', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 4)', hem: '', kokurikulum: '1M1S (SP14)', jenis: 'biasa' },
+      { id: 'tk-0728', tarikh: '2027-07-28', hari: 'R', minggu: '27', bulan: 'Julai', pengurusan: '', kurikulum: 'Panitia S&M: Bulan Sains & Matematik (Minggu 4)', hem: 'Pelaporan Denggi', kokurikulum: 'Perjumpaan KP 10', jenis: 'biasa' },
+      { id: 'tk-0729', tarikh: '2027-07-29', hari: 'K', minggu: '27', bulan: 'Julai', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 10; Bulan S&M (Minggu 4)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0730', tarikh: '2027-07-30', hari: 'J', minggu: '27', bulan: 'Julai', pengurusan: '', kurikulum: 'Kuiz S&M Antara Kelas (Akhir); Karnival / Hari Terbuka STEM; Majlis Penutupan & Hadiah', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+
+      // OGOS 2027
+      { id: 'tk-0802', tarikh: '2027-08-02', hari: 'I', minggu: '28', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0803', tarikh: '2027-08-03', hari: 'S', minggu: '28', bulan: 'Ogos', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: '1M1S (SP15)', jenis: 'peperiksaan' },
+      { id: 'tk-0804', tarikh: '2027-08-04', hari: 'R', minggu: '28', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: 'Perjumpaan UB 11', jenis: 'peperiksaan' },
+      { id: 'tk-0805', tarikh: '2027-08-05', hari: 'K', minggu: '28', bulan: 'Ogos', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan Percubaan SPM; Santapan Bahasa / 11', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0806', tarikh: '2027-08-06', hari: 'J', minggu: '28', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM; Panitia S&M: Mesyuarat Bil. 3/2027 (Laporan Bulan S&M)', hem: 'Perjumpaan Mentor Mentee / 8', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0809', tarikh: '2027-08-09', hari: 'I', minggu: '29', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0810', tarikh: '2027-08-10', hari: 'S', minggu: '29', bulan: 'Ogos', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: '1M1S (SP16)', jenis: 'peperiksaan' },
+      { id: 'tk-0811', tarikh: '2027-08-11', hari: 'R', minggu: '29', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM', hem: '', kokurikulum: 'Perjumpaan KP 11', jenis: 'peperiksaan' },
+      { id: 'tk-0812', tarikh: '2027-08-12', hari: 'K', minggu: '29', bulan: 'Ogos', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan Percubaan SPM; EW20 / 11', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0813', tarikh: '2027-08-13', hari: 'J', minggu: '29', bulan: 'Ogos', pengurusan: '', kurikulum: 'Peperiksaan Percubaan SPM; Panitia S&M: Semakan Buku Latihan Kitaran 3; Laporan Pencerapan Kitaran 2', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-0816', tarikh: '2027-08-16', hari: 'I', minggu: '30', bulan: 'Ogos', pengurusan: 'Cuti Gantian Sambutan Maulidurrasul', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0817', tarikh: '2027-08-17', hari: 'S', minggu: '30', bulan: 'Ogos', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP17)', jenis: 'biasa' },
+      { id: 'tk-0818', tarikh: '2027-08-18', hari: 'R', minggu: '30', bulan: 'Ogos', pengurusan: '', kurikulum: 'Panitia S&M: Klinik SPM Sains & Matematik (Siri 2)', hem: '', kokurikulum: 'Perjumpaan UB 12', jenis: 'biasa' },
+      { id: 'tk-0819', tarikh: '2027-08-19', hari: 'K', minggu: '30', bulan: 'Ogos', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 12', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0823', tarikh: '2027-08-23', hari: 'I', minggu: '31', bulan: 'Ogos', pengurusan: '', kurikulum: 'Bulan Bidang Sains Sosial: Pelancaran Sambutan Bulan Kemerdekaan', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0824', tarikh: '2027-08-24', hari: 'S', minggu: '31', bulan: 'Ogos', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Aktiviti Bulan Sains Sosial', hem: '', kokurikulum: '1M1S (SP18)', jenis: 'biasa' },
+      { id: 'tk-0825', tarikh: '2027-08-25', hari: 'R', minggu: '31', bulan: 'Ogos', pengurusan: '', kurikulum: 'Aktiviti Bulan Sains Sosial', hem: '', kokurikulum: 'Perjumpaan KP 12', jenis: 'biasa' },
+      { id: 'tk-0826', tarikh: '2027-08-26', hari: 'K', minggu: '31', bulan: 'Ogos', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 12', hem: '', kokurikulum: '', jenis: 'biasa' },
+
+      // SEPTEMBER 2027
+      { id: 'tk-0906', tarikh: '2027-09-06', hari: 'I', minggu: '32', bulan: 'September', pengurusan: '', kurikulum: 'Aktiviti Bulan Kemanusiaan', hem: 'Saringan Minda Sihat / 3 & Pelaporan', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0907', tarikh: '2027-09-07', hari: 'S', minggu: '32', bulan: 'September', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Aktiviti Bulan Kemanusiaan', hem: '', kokurikulum: '1M1S (SP19)', jenis: 'biasa' },
+      { id: 'tk-0908', tarikh: '2027-09-08', hari: 'R', minggu: '32', bulan: 'September', pengurusan: '', kurikulum: 'Aktiviti Bulan Kemanusiaan', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0909', tarikh: '2027-09-09', hari: 'K', minggu: '32', bulan: 'September', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 13 (4P-Pementoran & Pengesanan)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0910', tarikh: '2027-09-10', hari: 'J', minggu: '32', bulan: 'September', pengurusan: '', kurikulum: '', hem: 'Perjumpaan Mentor Mentee / 9', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0914', tarikh: '2027-09-14', hari: 'S', minggu: '33', bulan: 'September', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Program Bebas Denggi', kokurikulum: '1M1S (SP20)', jenis: 'biasa' },
+      { id: 'tk-0915', tarikh: '2027-09-15', hari: 'R', minggu: '33', bulan: 'September', pengurusan: '', kurikulum: 'Penutupan Bulan Kemerdekaan', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-0916', tarikh: '2027-09-16', hari: 'K', minggu: '33', bulan: 'September', pengurusan: 'Cuti Hari Malaysia', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-0920', tarikh: '2027-09-20', hari: 'I', minggu: '34', bulan: 'September', pengurusan: '', kurikulum: '', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'biasa' },
+      { id: 'tk-0921', tarikh: '2027-09-21', hari: 'S', minggu: '34', bulan: 'September', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP21)', jenis: 'biasa' },
+      { id: 'tk-0923', tarikh: '2027-09-23', hari: 'K', minggu: '34', bulan: 'September', pengurusan: 'Mesyuarat Guru', kurikulum: 'EW20 / 13', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0928', tarikh: '2027-09-28', hari: 'S', minggu: '35', bulan: 'September', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: 'Raptai Hari Q', jenis: 'biasa' },
+      { id: 'tk-0929', tarikh: '2027-09-29', hari: 'R', minggu: '35', bulan: 'September', pengurusan: '', kurikulum: '', hem: 'Pelaporan Denggi', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-0930', tarikh: '2027-09-30', hari: 'K', minggu: '35', bulan: 'September', pengurusan: 'Mesyuarat Guru', kurikulum: 'Santapan Bahasa / 14', hem: 'Jamuan Badan Kepimpinan Sekolah', kokurikulum: 'Hari Q', jenis: 'peristiwa' },
+
+      // OKTOBER 2027
+      { id: 'tk-1001', tarikh: '2027-10-01', hari: 'J', minggu: '35', bulan: 'Oktober', pengurusan: '', kurikulum: '', hem: 'Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 6–12', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1004', tarikh: '2027-10-04', hari: 'I', minggu: '36', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1005', tarikh: '2027-10-05', hari: 'S', minggu: '36', bulan: 'Oktober', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'UASA / Peperiksaan Akhir Tahun', hem: '', kokurikulum: 'Hari Sukan Negara (Jom Sihat)', jenis: 'peperiksaan' },
+      { id: 'tk-1006', tarikh: '2027-10-06', hari: 'R', minggu: '36', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1007', tarikh: '2027-10-07', hari: 'K', minggu: '36', bulan: 'Oktober', pengurusan: 'Mesyuarat Guru', kurikulum: 'UASA / Peperiksaan Akhir Tahun; EW20 / 14; PBD: Mesyuarat 4 (Penyelarasan TPK UASA)', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1008', tarikh: '2027-10-08', hari: 'J', minggu: '36', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun; Panitia S&M: Headcount Akhir & Sasaran GPMP SPM', hem: 'Perjumpaan Mentor Mentee / 10', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1011', tarikh: '2027-10-11', hari: 'I', minggu: '37', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1012', tarikh: '2027-10-12', hari: 'S', minggu: '37', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun; Pecutan Akhir Bahasa Melayu SPM', hem: '', kokurikulum: '1M1S (SP22)', jenis: 'peperiksaan' },
+      { id: 'tk-1013', tarikh: '2027-10-13', hari: 'R', minggu: '37', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun; Panitia S&M: Kem Kecemerlangan / Gerak Gempur SPM S&M (Fasa 2)', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1014', tarikh: '2027-10-14', hari: 'K', minggu: '37', bulan: 'Oktober', pengurusan: 'Mesyuarat Guru', kurikulum: 'UASA / Peperiksaan Akhir Tahun; Santapan Bahasa / 15; PBD: Penyemakan RPM Bil 02 / Fail 4P Panitia', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1015', tarikh: '2027-10-15', hari: 'J', minggu: '37', bulan: 'Oktober', pengurusan: '', kurikulum: 'UASA / Peperiksaan Akhir Tahun', hem: 'Solat Hajat Perdana dan Restu Ilmu Calon SPM 2027', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-1018', tarikh: '2027-10-18', hari: 'I', minggu: '38', bulan: 'Oktober', pengurusan: '', kurikulum: 'UBBM (SPM)', hem: '', kokurikulum: 'Perhimpunan Koku', jenis: 'peperiksaan' },
+      { id: 'tk-1019', tarikh: '2027-10-19', hari: 'S', minggu: '38', bulan: 'Oktober', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'UBBM (SPM); Pecutan Akhir Bahasa Inggeris SPM', hem: '', kokurikulum: '1M1S (SP23)', jenis: 'peperiksaan' },
+      { id: 'tk-1020', tarikh: '2027-10-20', hari: 'R', minggu: '38', bulan: 'Oktober', pengurusan: '', kurikulum: 'UBBM (SPM); Panitia S&M: Klinik SPM Sains & Matematik (Terakhir); Penyelarasan Soalan & Skema', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1021', tarikh: '2027-10-21', hari: 'K', minggu: '38', bulan: 'Oktober', pengurusan: 'Mesyuarat Guru', kurikulum: 'UBBM (SPM); EW20 / 15 (Penyelarasan Skor UASA)', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1026', tarikh: '2027-10-26', hari: 'S', minggu: '39', bulan: 'Oktober', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: 'Pelaporan Denggi', kokurikulum: '1M1S (SP24)', jenis: 'biasa' },
+      { id: 'tk-1027', tarikh: '2027-10-27', hari: 'R', minggu: '39', bulan: 'Oktober', pengurusan: 'Cuti Tambahan KPM Sempena Hari Deepavali', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-1028', tarikh: '2027-10-28', hari: 'K', minggu: '39', bulan: 'Oktober', pengurusan: 'Cuti Hari Deepavali', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+      { id: 'tk-1029', tarikh: '2027-10-29', hari: 'J', minggu: '39', bulan: 'Oktober', pengurusan: 'Cuti Tambahan KPM Sempena Hari Deepavali', kurikulum: '', hem: '', kokurikulum: '', jenis: 'cuti' },
+
+      // NOVEMBER 2027
+      { id: 'tk-1101', tarikh: '2027-11-01', hari: 'I', minggu: '40', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM; Mesyuarat Bidang Bahasa Kali Ke-4', hem: 'Saringan Minda Sihat / 4 & Pelaporan', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1102', tarikh: '2027-11-02', hari: 'S', minggu: '40', bulan: 'November', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '1M1S (SP25)', jenis: 'peperiksaan' },
+      { id: 'tk-1103', tarikh: '2027-11-03', hari: 'R', minggu: '40', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1104', tarikh: '2027-11-04', hari: 'K', minggu: '40', bulan: 'November', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1105', tarikh: '2027-11-05', hari: 'J', minggu: '40', bulan: 'November', pengurusan: '', kurikulum: '', hem: 'Pemulangan Buku Teks Menengah Rendah', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1108', tarikh: '2027-11-08', hari: 'I', minggu: '41', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1109', tarikh: '2027-11-09', hari: 'S', minggu: '41', bulan: 'November', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Peperiksaan SPM', hem: 'Kem TITAN', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1110', tarikh: '2027-11-10', hari: 'R', minggu: '41', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM', hem: 'Kem TITAN', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1111', tarikh: '2027-11-11', hari: 'K', minggu: '41', bulan: 'November', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1112', tarikh: '2027-11-12', hari: 'J', minggu: '41', bulan: 'November', pengurusan: '', kurikulum: '', hem: 'Pemulangan Buku Teks Menengah Atas', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1113', tarikh: '2027-11-13', hari: 'S', minggu: '41', bulan: 'November', pengurusan: 'Hari Keluarga SEMEKAR', kurikulum: '', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-1114', tarikh: '2027-11-14', hari: 'A', minggu: '41', bulan: 'November', pengurusan: 'Hari Keluarga SEMEKAR', kurikulum: '', hem: '', kokurikulum: '', jenis: 'peristiwa' },
+      { id: 'tk-1115', tarikh: '2027-11-15', hari: 'I', minggu: '42', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM', hem: 'Outreach Murid T1', kokurikulum: 'Perhimpunan Koku', jenis: 'peperiksaan' },
+      { id: 'tk-1116', tarikh: '2027-11-16', hari: 'S', minggu: '42', bulan: 'November', pengurusan: 'Mesyuarat Pengurusan', kurikulum: 'Peperiksaan SPM', hem: 'Outreach Murid T1', kokurikulum: '1M1S (SP26)', jenis: 'peperiksaan' },
+      { id: 'tk-1117', tarikh: '2027-11-17', hari: 'R', minggu: '42', bulan: 'November', pengurusan: '', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1118', tarikh: '2027-11-18', hari: 'K', minggu: '42', bulan: 'November', pengurusan: 'Mesyuarat Guru', kurikulum: 'Peperiksaan SPM', hem: '', kokurikulum: '', jenis: 'peperiksaan' },
+      { id: 'tk-1119', tarikh: '2027-11-19', hari: 'J', minggu: '42', bulan: 'November', pengurusan: '', kurikulum: 'Panitia S&M: Mesyuarat Bil. 4/2027 (Post-Mortem, Perancangan 2028)', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1123', tarikh: '2027-11-23', hari: 'S', minggu: '43', bulan: 'November', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP27)', jenis: 'biasa' },
+      { id: 'tk-1124', tarikh: '2027-11-24', hari: 'R', minggu: '43', bulan: 'November', pengurusan: '', kurikulum: 'Panitia S&M: Pertandingan STEM Pasca Peperiksaan; Hari Kecemerlangan Panitia', hem: 'Pemulangan Buku Teks', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1130', tarikh: '2027-11-30', hari: 'S', minggu: '44', bulan: 'November', pengurusan: 'Mesyuarat Pengurusan', kurikulum: '', hem: '', kokurikulum: '1M1S (SP28)', jenis: 'biasa' },
+
+      // DISEMBER 2027
+      { id: 'tk-1201', tarikh: '2027-12-01', hari: 'R', minggu: '44', bulan: 'Disember', pengurusan: '', kurikulum: 'Panitia S&M: Inventori Makmal & Stok; Lengkapkan Fail Panitia & Laporan Tahunan', hem: '', kokurikulum: '', jenis: 'biasa' },
+      { id: 'tk-1202', tarikh: '2027-12-02', hari: 'K', minggu: '44', bulan: 'Disember', pengurusan: 'Mesyuarat Guru', kurikulum: '', hem: '', kokurikulum: '', jenis: 'biasa' }
+    ];
+
+    const DEFAULT_POSTERS = [
+      { id: 'pos-1', title: 'Selamat Kembali ke Sekolah & Orientasi T1/T4', category: 'HEM', date: '4 – 15 Januari 2027', description: 'Program sambutan pembukaan sesi persekolahan 2027, pelancaran Jom ke Sekolah, serta minggu orientasi murid Tingkatan 1 dan Tingkatan 4.', accent: 'primary' },
+      { id: 'pos-2', title: 'Kejohanan Merentas Desa Ke-26 SEMEKAR', category: 'Kokurikulum', date: '14 Januari 2027', description: 'Kejohanan tahunan Merentas Desa peringkat SMK Kamarul Ariffin melibatkan semua rumah sukan.', accent: 'secondary' },
+      { id: 'pos-3', title: 'Bulan Sains, Matematik & Karnival Terbuka STEM', category: 'Kurikulum', date: '5 – 30 Julai 2027', description: 'Empat minggu pengisian STEM merangkumi Pameran STEM di Sekitar Kita, Pertandingan Roket Air, dan Bengkel TVET.', accent: 'tertiary' },
+      { id: 'pos-4', title: 'Solat Hajat Perdana & Restu Ilmu Calon SPM 2027', category: 'Rasmi Sekolah', date: '15 Oktober 2027', description: 'Majlis kerohanian dan restu ilmu bersama warga pendidik dan ibu bapa bagi calon SPM Batch 10.', accent: 'primary' }
+    ];
+
+    const DEFAULT_BUILDINGS = [
+      { id: 'b-1', kod: 'A01', kategori: 'Pentadbiran', nama: 'Blok Pentadbiran & Pejabat Am', x2d: 26, y2d: 26, x3d: 29, y3d: 28 },
+      { id: 'b-2', kod: 'B02', kategori: 'Akademik', nama: 'Blok Akademik A (Menengah Atas)', x2d: 53, y2d: 23, x3d: 52, y3d: 23 },
+      { id: 'b-3', kod: 'B03', kategori: 'Akademik', nama: 'Blok Akademik B (Menengah Rendah)', x2d: 75, y2d: 31, x3d: 72, y3d: 34 },
+      { id: 'b-4', kod: 'S04', kategori: 'STEM & Makmal', nama: 'Kompleks Makmal Sains & Bengkel TVET', x2d: 30, y2d: 54, x3d: 24, y3d: 53 },
+      { id: 'b-5', kod: 'D05', kategori: 'Perhimpunan', nama: 'Dewan Utama SEMEKAR', x2d: 52, y2d: 51, x3d: 50, y3d: 49 },
+      { id: 'b-6', kod: 'P06', kategori: 'Sumber', nama: 'Pusat Sumber & Makmal ICT', x2d: 73, y2d: 56, x3d: 74, y3d: 57 },
+      { id: 'b-7', kod: 'K07', kategori: 'Kemudahan', nama: 'Kantin & Koperasi Sekolah', x2d: 24, y2d: 78, x3d: 31, y3d: 75 },
+      { id: 'b-8', kod: 'L08', kategori: 'Sukan & Rekreasi', nama: 'Padang Sekolah & Astaka', x2d: 58, y2d: 78, x3d: 58, y3d: 77 },
+      { id: 'b-9', kod: 'M09', kategori: 'Kerohanian', nama: 'Surau Al-Falah', x2d: 82, y2d: 78, x3d: 80, y3d: 74 }
+    ];
+
+    const MONTH_NAMES = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+
+    let appData = {
+      takwim: DEFAULT_TAKWIM,
+      posters: DEFAULT_POSTERS,
+      buildings: DEFAULT_BUILDINGS,
+      logoUrl: '',
+      plan2dUrl: '',
+      plan3dUrl: ''
+    };
+
+    let currentMainTab = 'takwim';
+    let currentTakwimView = 'calendar';
+    let currentCalendarMonth = 0; // Jan
+    let selectedCalendarDate = '2027-01-04';
+    let activeHoverId = null;
+
+    function getDefaultCrestSvg() {
+      return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M14 12 H66 V42 C66 58 40 70 40 70 C40 70 14 58 14 42 Z" fill="#1e293b" stroke="#b08d57" stroke-width="3"/><text x="40" y="44" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">SK</text></svg>`;
+    }
+
+    function getDefaultPlan2dSvg() {
+      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f8fafc"/><rect x="40" y="40" width="920" height="545" fill="none" stroke="#b08d57" stroke-width="2" stroke-dasharray="8 6"/><rect x="135" y="105" width="235" height="98" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="252" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK PENTADBIRAN (A01)</text><rect x="425" y="95" width="205" height="92" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="527" y="150" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK AKADEMIK A (B02)</text><rect x="425" y="268" width="195" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="522" y="335" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">DEWAN SEMEKAR (D05)</text></svg>`;
+    }
+
+    function getDefaultPlan3dSvg() {
+      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f1f5f9"/><polygon points="500,65 940,305 500,585 60,305" fill="#e2e8f0" stroke="#b08d57" stroke-width="2"/><polygon points="210,165 365,125 365,190 210,230" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="445,115 605,135 605,195 445,175" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="400,295 570,275 570,355 400,375" fill="#ffffff" stroke="#1e293b" stroke-width="2"/></svg>`;
+    }
+
+    function renderHeader() {
+      const wrap = document.getElementById('header-logo-wrap');
+      const url = convertToDirectImageUrl(appData.logoUrl);
+      if (url) {
+        wrap.innerHTML = `<img src="${url}" alt="Logo Sekolah">`;
+      } else {
+        wrap.innerHTML = getDefaultCrestSvg();
+      }
+    }
+
+    function switchMainTab(tabId) {
+      currentMainTab = tabId;
+      ['takwim', 'grafik', 'pelan', 'admin'].forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const view = document.getElementById('view-' + t);
+        if (btn) btn.classList.toggle('is-active', t === tabId);
+        if (view) view.classList.toggle('is-active', t === tabId);
+      });
+      if (tabId === 'pelan') renderDualStage();
+      if (tabId === 'grafik') renderGrafikGallery();
+      if (tabId === 'takwim') renderTakwimViews();
+    }
+
+    /* TAKWIM LOGIC */
+    function getFilteredTakwim() {
+      const mVal = (document.getElementById('filter-bulan') || {}).value || 'SEMUA';
+      const bVal = (document.getElementById('filter-bidang') || {}).value || 'SEMUA';
+      const q = ((document.getElementById('filter-search') || {}).value || '').trim().toLowerCase();
+
+      return appData.takwim.filter(item => {
+        if (mVal !== 'SEMUA' && item.bulan !== mVal) return false;
+        if (bVal === 'pengurusan' && !item.pengurusan) return false;
+        if (bVal === 'kurikulum' && !item.kurikulum) return false;
+        if (bVal === 'hem' && !item.hem) return false;
+        if (bVal === 'kokurikulum' && !item.kokurikulum) return false;
+        if (bVal === 'cuti' && item.jenis !== 'cuti') return false;
+        if (q) {
+          const hay = `${item.tarikh} ${item.bulan} ${item.pengurusan} ${item.kurikulum} ${item.hem} ${item.kokurikulum}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => a.tarikh.localeCompare(b.tarikh));
+    }
+
+    function renderTakwimViews() {
+      const filtered = getFilteredTakwim();
+      renderTakwimKpis(filtered);
+      renderMonthlyCalendar(filtered);
+      renderTakwimTable(filtered);
+    }
+
+    function renderTakwimKpis(list) {
+      const grid = document.getElementById('takwim-kpi-grid');
+      if (!grid) return;
+      grid.innerHTML = `
+        <article class="figure-card"><p class="figure-label">Rekod Dipapar</p><p class="figure-value">${list.length}</p><p class="figure-delta">Takwim Induk 2027</p></article>
+        <article class="figure-card"><p class="figure-label">Program Kurikulum</p><p class="figure-value">${list.filter(i => i.kurikulum).length}</p><p class="figure-delta">PBD, UASA, PPT & SPM</p></article>
+        <article class="figure-card"><p class="figure-label">HEM &amp; Kokurikulum</p><p class="figure-value">${list.filter(i => i.hem || i.kokurikulum).length}</p><p class="figure-delta">Sahsiah &amp; Aktiviti 1M1S</p></article>
+        <article class="figure-card"><p class="figure-label">Hari Cuti Rasmi</p><p class="figure-value">${list.filter(i => i.jenis === 'cuti').length}</p><p class="figure-delta">Ditanda Merah Pada Kalendar</p></article>
+      `;
+    }
+
+    function setTakwimViewMode(mode) {
+      currentTakwimView = mode;
+      document.getElementById('takwim-mode-cal').classList.toggle('is-active', mode === 'calendar');
+      document.getElementById('takwim-mode-table').classList.toggle('is-active', mode === 'table');
+      document.getElementById('takwim-calendar-container').style.display = mode === 'calendar' ? 'grid' : 'none';
+      document.getElementById('takwim-table-container').style.display = mode === 'table' ? 'block' : 'none';
+      renderTakwimViews();
+    }
+
+    function onTakwimFilterChange() {
+      const mVal = document.getElementById('filter-bulan').value;
+      if (mVal !== 'SEMUA') {
+        const idx = MONTH_NAMES.indexOf(mVal);
+        if (idx >= 0) currentCalendarMonth = idx;
+      }
+      renderTakwimViews();
+    }
+
+    function resetTakwimFilters() {
+      document.getElementById('filter-bulan').value = 'SEMUA';
+      document.getElementById('filter-bidang').value = 'SEMUA';
+      document.getElementById('filter-search').value = '';
+      currentCalendarMonth = 0;
+      renderTakwimViews();
+    }
+
+    function stepCalendarMonth(delta) {
+      currentCalendarMonth = (currentCalendarMonth + delta + 12) % 12;
+      document.getElementById('filter-bulan').value = MONTH_NAMES[currentCalendarMonth];
+      renderTakwimViews();
+    }
+
+    function renderMonthlyCalendar(filteredList) {
+      const gridEl = document.getElementById('cal-grid-cells');
+      document.getElementById('cal-month-heading').textContent = `${MONTH_NAMES[currentCalendarMonth]} 2027`;
+
+      const byDate = {};
+      filteredList.forEach(item => {
+        if (!byDate[item.tarikh]) byDate[item.tarikh] = [];
+        byDate[item.tarikh].push(item);
+      });
+
+      const firstDay = new Date(2027, currentCalendarMonth, 1);
+      const daysInMonth = new Date(2027, currentCalendarMonth + 1, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div class="cal-cell is-empty"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(currentCalendarMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const iso = `2027-${mm}-${dd}`;
+        const entries = byDate[iso] || [];
+        const isHoliday = entries.some(e => e.jenis === 'cuti');
+        const isSelected = selectedCalendarDate === iso;
+
+        let pills = '';
+        entries.slice(0, 2).forEach(ev => {
+          if (ev.pengurusan) pills += `<span class="cal-pill-mini tag-pengurusan">${ev.pengurusan}</span>`;
+          if (ev.kurikulum) pills += `<span class="cal-pill-mini tag-kurikulum">${ev.kurikulum}</span>`;
+          if (ev.hem) pills += `<span class="cal-pill-mini tag-hem">${ev.hem}</span>`;
+          if (ev.kokurikulum) pills += `<span class="cal-pill-mini tag-koko">${ev.kokurikulum}</span>`;
+        });
+
+        html += `
+          <button type="button" class="cal-cell ${isHoliday ? 'is-holiday' : ''} ${isSelected ? 'is-selected' : ''}" onclick="selectCalendarDate('${iso}')">
+            <span class="cal-day-num">${day}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;">${pills}</div>
+          </button>
+        `;
+      }
+      gridEl.innerHTML = html;
+      renderCalendarDayDetail(selectedCalendarDate);
+    }
+
+    function selectCalendarDate(iso) {
+      selectedCalendarDate = iso;
+      renderTakwimViews();
+    }
+
+    function renderCalendarDayDetail(iso) {
+      const matches = appData.takwim.filter(t => t.tarikh === iso);
+      document.getElementById('cal-detail-date').textContent = iso;
+      const bodyEl = document.getElementById('cal-detail-body');
+
+      if (matches.length === 0) {
+        document.getElementById('cal-detail-meta').textContent = 'Tiada aktiviti rasmi berjadual.';
+        bodyEl.innerHTML = '<p style="color:var(--on-surface-variant);">Pilih tarikh lain untuk melihat perincian.</p>';
+        return;
+      }
+
+      const item = matches[0];
+      document.getElementById('cal-detail-meta').textContent = `Minggu ${item.minggu || '—'} · Status: ${item.jenis.toUpperCase()}`;
+
+      let blocks = '';
+      if (item.pengurusan) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-pengurusan">Pengurusan</strong><p style="margin:2px 0 0;">${item.pengurusan}</p></div>`;
+      if (item.kurikulum) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-kurikulum">Kurikulum</strong><p style="margin:2px 0 0;">${item.kurikulum}</p></div>`;
+      if (item.hem) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-hem">Hal Ehwal Murid</strong><p style="margin:2px 0 0;">${item.hem}</p></div>`;
+      if (item.kokurikulum) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-koko">Kokurikulum</strong><p style="margin:2px 0 0;">${item.kokurikulum}</p></div>`;
+
+      bodyEl.innerHTML = blocks;
+    }
+
+    function renderTakwimTable(list) {
+      const tbody = document.getElementById('takwim-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = list.map(item => `
+        <tr class="${item.jenis === 'cuti' ? 'is-holiday' : ''}">
+          <td><strong>${item.tarikh}</strong></td>
+          <td>${item.hari || '—'}</td>
+          <td>${item.minggu || '—'}</td>
+          <td>${item.pengurusan || '—'}</td>
+          <td>${item.kurikulum || '—'}</td>
+          <td>${item.hem || '—'}</td>
+          <td>${item.kokurikulum || '—'}</td>
+          <td><span class="tag ${item.jenis === 'cuti' ? 'tag-cuti' : 'tag-pengurusan'}">${item.jenis}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderGrafikGallery() {
+      const grid = document.getElementById('poster-grid');
+      if (!grid) return;
+      grid.innerHTML = appData.posters.map(p => `
+        <article style="background:#fff;border:var(--hairline);border-radius:var(--rounded-lg);padding:var(--space-md);box-shadow:var(--shadow-card);">
+          <span class="tag tag-kurikulum">${p.category}</span>
+          <h3 style="font-family:var(--font-headline);font-weight:800;margin:var(--space-xs) 0;">${p.title}</h3>
+          <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0 0 var(--space-sm);">${p.description}</p>
+          <span style="font-size:0.75rem;font-weight:700;color:var(--tertiary);">${p.date}</span>
+        </article>
+      `).join('');
+    }
+
+    /* DUAL PLAN STAGE & BEZIER CONNECTOR */
+    function renderDualStage() {
+      const m2d = document.getElementById('media-2d');
+      const m3d = document.getElementById('media-3d');
+      const pins2d = document.getElementById('pins-2d');
+
+      const url2d = convertToDirectImageUrl(appData.plan2dUrl);
+      const url3d = convertToDirectImageUrl(appData.plan3dUrl);
+
+      m2d.innerHTML = url2d ? `<img src="${url2d}" alt="Pelan 2D">` : getDefaultPlan2dSvg();
+      m3d.innerHTML = url3d ? `<img src="${url3d}" alt="Pelan 3D">` : getDefaultPlan3dSvg();
+
+      pins2d.innerHTML = appData.buildings.map(b => `
+        <button type="button" class="pin-2d ${activeHoverId === b.id ? 'is-active' : ''}"
+          style="left:${b.x2d}%;top:${b.y2d}%;"
+          onmouseenter="highlightConnector('${b.id}')"
+          onmouseleave="clearConnector()"
+          onclick="highlightConnector('${b.id}')">
+          ${b.kod}
+        </button>
+      `).join('');
+
+      renderConnectorLine();
+    }
+
+    function highlightConnector(id) {
+      activeHoverId = id;
+      renderDualStage();
+    }
+
+    function clearConnector() {
+      activeHoverId = null;
+      renderConnectorLine();
+    }
+
+    function renderConnectorLine() {
+      const svg = document.getElementById('connector-svg');
+      if (!svg) return;
+
+      if (!activeHoverId) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const b = appData.buildings.find(x => x.id === activeHoverId);
+      if (!b) return;
+
+      const x1 = (b.x2d * 0.5) * 10;
+      const y1 = b.y2d * 6.25;
+
+      const x2 = (50 + (b.x3d * 0.5)) * 10;
+      const y2 = b.y3d * 6.25;
+
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cy1 = y1 - 40;
+      const cx2 = x1 + (x2 - x1) * 0.6;
+      const cy2 = y2 + 40;
+
+      const pathD = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+
+      svg.innerHTML = `
+        <path d="${pathD}" class="bezier-connector-path" />
+        <circle cx="${x1}" cy="${y1}" r="5" class="glowing-dot" />
+        <circle cx="${x2}" cy="${y2}" r="5" class="glowing-dot" />
+      `;
+    }
+
+    function saveAdminPlanUrls() {
+      appData.logoUrl = document.getElementById('adm-url-logo').value.trim();
+      appData.plan2dUrl = document.getElementById('adm-url-2d').value.trim();
+      appData.plan3dUrl = document.getElementById('adm-url-3d').value.trim();
+
+      renderHeader();
+      renderDualStage();
+      alert('Pautan imej universal berjaya disimpan!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeader();
+      renderTakwimViews();
+      renderGrafikGallery();
+      renderDualStage();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
