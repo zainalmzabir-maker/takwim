@@ -1,650 +1,187 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="dashboard">
-  <title>Takwim 2027 — SMK Kamarul Ariffin (SEMEKAR)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #f8fafc;
-      --surface-container-low: #ffffff;
-      --surface-container: #f1f5f9;
-      --surface-container-high: #e2e8f0;
-      --on-surface: #0f172a;
-      --on-surface-variant: #475569;
-      --outline: #b08d57;
-      --outline-variant: #cbd5e1;
-      --primary: #1e293b;
-      --on-primary: #ffffff;
-      --primary-container: #e2e8f0;
-      --on-primary-container: #0f172a;
-      --secondary: #0d9488;
-      --tertiary: #b45309;
-      --error: #be123c;
-      --font-headline: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-label: 'Plus Jakarta Sans', sans-serif;
-      --rounded: 0.375rem;
-      --rounded-lg: 0.5rem;
-      --brass-rule: 2px solid var(--outline);
-      --hairline: 1px solid var(--outline-variant);
-      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --dur-micro: 140ms;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    }
+<!-- VIEW 1: TAKWIM 2027 -->
+<section id="view-takwim" class="view-panel is-active">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">Takwim Induk Perancangan Persekolahan · Sesi 2027</p>
+      <h2>Takwim Aktiviti &amp; Kalendar Persekolahan</h2>
+    </div>
+    <div style="display:flex;gap:var(--space-xs);">
+      <button type="button" class="btn btn-leaf is-active" id="takwim-mode-cal" onclick="setTakwimViewMode('calendar')">
+        <i data-lucide="calendar"></i><span>Kalendar Bulanan</span>
+      </button>
+      <button type="button" class="btn btn-leaf" id="takwim-mode-table" onclick="setTakwimViewMode('table')">
+        <i data-lucide="table-2"></i><span>Jadual Induk</span>
+      </button>
+    </div>
+  </div>
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { overflow-x: clip; margin: 0; padding: 0; }
-    body {
-      background: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
-    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  <!-- KPI Summary Strip -->
+  <div class="kpi-grid" id="takwim-kpi-grid"></div>
 
-    /* Header Band */
-    .title-band {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-bottom: 3px solid var(--outline);
-      padding: var(--space-lg) var(--space-lg) var(--space-md);
-    }
-    .title-band-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-lg);
-    }
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      min-width: 0;
-    }
-    .school-crest-wrap {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-      background: #ffffff;
-      border: 2px solid var(--outline);
-      border-radius: var(--rounded);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: var(--space-xs);
-    }
-    .school-crest-wrap img, .school-crest-wrap svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--outline);
-      margin: 0 0 var(--space-xs);
-    }
-    .title-band h1 {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--display-size);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin: 0;
-      color: var(--on-primary);
-    }
-    .title-band .lede {
-      margin: var(--space-xs) 0 0;
-      font-size: var(--body-size);
-      color: #94a3b8;
-    }
-    .header-status {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-    .admin-pill-status {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #cbd5e1;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border-radius: var(--rounded);
-    }
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="field-group">
+      <label class="field-label" for="filter-bulan">Bulan (2027)</label>
+      <select id="filter-bulan" class="select-ctrl" onchange="onTakwimFilterChange()">
+        <option value="SEMUA">Semua Bulan (Jan – Dis)</option>
+        <option value="Januari">Januari 2027</option>
+        <option value="Februari">Februari 2027</option>
+        <option value="Mac">Mac 2027</option>
+        <option value="April">April 2027</option>
+        <option value="Mei">Mei 2027</option>
+        <option value="Jun">Jun 2027</option>
+        <option value="Julai">Julai 2027</option>
+        <option value="Ogos">Ogos 2027</option>
+        <option value="September">September 2027</option>
+        <option value="Oktober">Oktober 2027</option>
+        <option value="November">November 2027</option>
+        <option value="Disember">Disember 2027</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="filter-bidang">Bidang / Penandaan</label>
+      <select id="filter-bidang" class="select-ctrl" onchange="onTakwimFilterChange()">
+        <option value="SEMUA">Semua Bidang &amp; Cuti</option>
+        <option value="pengurusan">Pengurusan</option>
+        <option value="kurikulum">Kurikulum</option>
+        <option value="hem">Hal Ehwal Murid (HEM)</option>
+        <option value="kokurikulum">Kokurikulum</option>
+        <option value="cuti">Cuti Umum &amp; KPM</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="filter-search">Carian Aktiviti</label>
+      <input type="search" id="filter-search" class="input-ctrl" placeholder="Cth: SPM, Merentas Desa..." oninput="onTakwimFilterChange()">
+    </div>
+    <div class="field-group">
+      <button type="button" class="btn btn-secondary" onclick="resetTakwimFilters()">
+        <i data-lucide="rotate-ccw"></i><span>Set Semula Penapis</span>
+      </button>
+    </div>
+  </div>
 
-    /* Navigation Bar */
-    .portal-nav-bar {
-      background: #ffffff;
-      border-bottom: var(--hairline);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-    .portal-nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 var(--space-lg);
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-    .nav-tab {
-      appearance: none;
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-md);
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      cursor: pointer;
-      transition: all var(--dur-micro) var(--ease-out);
-    }
-    .nav-tab:hover { color: var(--primary); background: var(--surface-container); }
-    .nav-tab.is-active {
-      color: var(--primary);
-      border-bottom-color: var(--outline);
-      background: var(--surface-container-low);
-    }
-
-    /* Layout & Panels */
-    .page-grid {
-      display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-    .view-panel { display: none; }
-    .view-panel.is-active { display: grid; gap: var(--space-lg); }
-
-    .section-head {
-      border-top: var(--brass-rule);
-      padding-top: var(--space-md);
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-sm);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-    .section-head h2 {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      line-height: 1.2;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .section-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--tertiary);
-      margin: 0 0 var(--space-xs);
-    }
-
-    /* Dual Plan Stage & Bezier Line */
-    .dual-plan-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-md);
-      position: relative;
-      background: #ffffff;
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      padding: var(--space-md);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-card);
-    }
-    .plan-box { display: flex; flex-direction: column; gap: var(--space-xs); }
-    .plan-box-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid var(--surface-container-high);
-    }
-    .plan-viewport-single {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #f1f5f9;
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      overflow: hidden;
-      user-select: none;
-    }
-    .plan-viewport-single img, .plan-viewport-single svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pin-2d {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      background: var(--primary);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 10;
-      transition: all var(--dur-micro) var(--ease-out);
-    }
-    .pin-2d:hover, .pin-2d.is-active {
-      background: var(--tertiary);
-      transform: translate(-50%, -50%) scale(1.1);
-      box-shadow: 0 0 12px rgba(180, 83, 9, 0.4);
-    }
-
-    .connector-svg-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 20;
-    }
-    .bezier-connector-path {
-      fill: none;
-      stroke: var(--tertiary);
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-dasharray: 6 4;
-      animation: dashMove 1s linear infinite;
-    }
-    @keyframes dashMove {
-      to { stroke-dashoffset: -20; }
-    }
-    .glowing-dot {
-      fill: var(--tertiary);
-      stroke: #ffffff;
-      stroke-width: 2;
-      filter: drop-shadow(0 0 6px var(--tertiary));
-    }
-
-    .btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 42px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--dur-micro) var(--ease-out);
-      border: 1px solid transparent;
-      text-decoration: none;
-    }
-    .btn-primary { background: var(--primary); color: var(--on-primary); }
-    .btn-primary:hover { background: #334155; }
-    .btn-secondary { background: transparent; color: var(--primary); border-color: var(--primary); }
-
-    .input-ctrl {
-      width: 100%;
-      min-height: 42px;
-      background: #ffffff;
-      color: var(--on-surface);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: 6px 12px;
-      font-size: var(--body-size);
-    }
-    .admin-card {
-      background: #ffffff;
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      padding: var(--space-lg);
-      border-radius: var(--rounded-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    @media (max-width: 900px) {
-      .dual-plan-container { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="title-band">
-    <div class="title-band-inner">
-      <div class="brand-lockup">
-        <div class="school-crest-wrap" id="header-logo-wrap"></div>
-        <div>
-          <p class="brand-kicker" id="school-kicker-text">Portal Rasmi Perancangan Persekolahan · SEMEKAR</p>
-          <h1>Takwim 2027 — SMK Kamarul Ariffin</h1>
-          <p class="lede" id="school-subtitle-text">Pengurusan, Kurikulum, Hal Ehwal Murid, Kokurikulum &amp; Pelan Kampus Interaktif</p>
-        </div>
+  <!-- Calendar View Shell -->
+  <div id="takwim-calendar-container" class="calendar-shell">
+    <div class="calendar-card">
+      <div class="calendar-header">
+        <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(-1)"><i data-lucide="chevron-left"></i><span>Bulan Sebelum</span></button>
+        <h3 id="cal-month-heading" style="font-family:var(--font-headline);font-weight:800;margin:0;">Januari 2027</h3>
+        <button type="button" class="btn btn-leaf btn-sm" onclick="stepCalendarMonth(1)"><span>Bulan Berikut</span><i data-lucide="chevron-right"></i></button>
       </div>
-      <div class="header-status">
-        <span class="admin-pill-status" id="header-admin-badge">Paparan Awam</span>
-        <button type="button" class="btn btn-secondary btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);" onclick="switchMainTab('admin')">
-          <i data-lucide="shield-check"></i>
-          <span>Mod Admin</span>
-        </button>
+      <div class="calendar-weekdays">
+        <div class="weekday-head">Isn</div><div class="weekday-head">Sel</div><div class="weekday-head">Rab</div>
+        <div class="weekday-head">Kha</div><div class="weekday-head">Jum</div><div class="weekday-head">Sab</div>
+        <div class="weekday-head">Ahd</div>
+      </div>
+      <div class="calendar-grid" id="cal-grid-cells"></div>
+    </div>
+    <aside class="cal-detail-panel">
+      <div>
+        <p class="section-kicker">Perincian Tarikh</p>
+        <h3 id="cal-detail-date" style="font-family:var(--font-headline);font-weight:800;margin:0;">Pilih tarikh</h3>
+        <p id="cal-detail-meta" style="color:var(--on-surface-variant);font-size:0.875rem;margin:var(--space-xs) 0 0;"></p>
+      </div>
+      <div id="cal-detail-body"></div>
+    </aside>
+  </div>
+
+  <!-- Master Table View -->
+  <div id="takwim-table-container" style="display:none;">
+    <div class="table-wrap">
+      <table class="charter-table">
+        <thead>
+          <tr>
+            <th>Tarikh</th><th>Hari</th><th>Mg</th><th>Pengurusan</th><th>Kurikulum</th><th>Hal Ehwal Murid</th><th>Kokurikulum</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="takwim-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 2: GRAFIK & HEBAHAN -->
+<section id="view-grafik" class="view-panel">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">Arkib Visual &amp; Pemakluman Rasmi</p>
+      <h2>Grafik &amp; Hebahan Sekolah 2027</h2>
+    </div>
+  </div>
+  <div id="poster-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:var(--space-lg);"></div>
+</section>
+
+<!-- VIEW 3: PELAN 2D & 3D SERENTAK -->
+<section id="view-pelan" class="view-panel">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">Peta Interaktif Kampus Korporat</p>
+      <h2>Pelan Sekolah — Paparan 2D &amp; 3D Serentak</h2>
+      <p class="section-sub">Lalukan tetikus (*hover*) pada mana-mana penanda bangunan di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D.</p>
+    </div>
+  </div>
+
+  <div class="dual-plan-container" id="dual-plan-stage">
+    <!-- SVG Bezier Curve Connector Overlay -->
+    <svg class="connector-svg-overlay" id="connector-svg" viewBox="0 0 1000 625" preserveAspectRatio="none"></svg>
+
+    <!-- 2D Plan Box -->
+    <div class="plan-box">
+      <div class="plan-box-title">
+        <span>Pelan 2D (Ortografik)</span>
+        <span style="font-weight:500;color:var(--on-surface-variant);">Penanda &amp; Label Aktif</span>
+      </div>
+      <div class="plan-viewport-single" id="vp-2d">
+        <div id="media-2d" style="width:100%;height:100%;"></div>
+        <div id="pins-2d" style="position:absolute;inset:0;"></div>
       </div>
     </div>
-  </header>
 
-  <nav class="portal-nav-bar">
-    <div class="portal-nav-inner">
-      <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab is-active" id="tab-btn-takwim" onclick="switchMainTab('takwim')">
-          <i data-lucide="calendar"></i>
-          <span>Takwim 2027</span>
-        </button>
-        <button type="button" class="nav-tab" id="tab-btn-pelan" onclick="switchMainTab('pelan')">
-          <i data-lucide="map-pinned"></i>
-          <span>Pelan 2D &amp; 3D</span>
-        </button>
-        <button type="button" class="nav-tab" id="tab-btn-admin" onclick="switchMainTab('admin')">
-          <i data-lucide="settings"></i>
-          <span>Mod Admin</span>
-        </button>
+    <!-- 3D Plan Box -->
+    <div class="plan-box">
+      <div class="plan-box-title">
+        <span>Pelan 3D (Isometrik)</span>
+        <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks)</span>
+      </div>
+      <div class="plan-viewport-single" id="vp-3d">
+        <div id="media-3d" style="width:100%;height:100%;"></div>
       </div>
     </div>
-  </nav>
+  </div>
+</section>
 
-  <main class="page-grid">
+<!-- VIEW 4: MOD ADMIN -->
+<section id="view-admin" class="view-panel">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">Pengurusan Kandungan Awan</p>
+      <h2>Mod Admin &amp; Tetapan Pautan Imej Universal</h2>
+    </div>
+  </div>
 
-    <!-- VIEW 1: TAKWIM -->
-    <section id="view-takwim" class="view-panel is-active">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Takwim Induk 2027</p>
-          <h2>Aktiviti &amp; Kalendar Persekolahan</h2>
-        </div>
+  <div class="admin-card" style="max-width:640px;">
+    <h3>Muat Naik / Tetapkan Pautan URL Gambar Awan (Google Drive / CDN)</h3>
+    <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
+      Masukkan URL gambar awan (seperti pautan perkongsian Google Drive). Penukar automatik akan memastikan fail imej anda boleh dimuat turun dan dipaparkan secara terus pada SEMUA peranti &amp; pelayar web!
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+      <div>
+        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Logo Sekolah</label>
+        <input type="url" id="adm-url-logo" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
       </div>
-      <div style="background:#fff;padding:var(--space-md);border:var(--hairline);border-radius:var(--rounded-lg);">
-        <p style="margin:0;color:var(--on-surface-variant);">Paparan Takwim Induk aktif. Data aktiviti disegerakkan secara terus dari backend Google Sheets.</p>
+      <div>
+        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 2D</label>
+        <input type="url" id="adm-url-2d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
       </div>
-    </section>
-
-    <!-- VIEW 2: PELAN 2D & 3D SERENTAK -->
-    <section id="view-pelan" class="view-panel">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Peta Interaktif Kampus Korporat</p>
-          <h2>Pelan Sekolah — Paparan 2D &amp; 3D Serentak</h2>
-          <p class="section-sub">Lalukan tetikus (*hover*) pada mana-mana penanda bangunan di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D.</p>
-        </div>
+      <div>
+        <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 3D</label>
+        <input type="url" id="adm-url-3d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
       </div>
-
-      <div class="dual-plan-container" id="dual-plan-stage">
-        <!-- Overlay SVG for Bezier Curve Line -->
-        <svg class="connector-svg-overlay" id="connector-svg" viewBox="0 0 1000 625" preserveAspectRatio="none"></svg>
-
-        <!-- 2D Plan Box -->
-        <div class="plan-box">
-          <div class="plan-box-title">
-            <span>Pelan 2D (Ortografik)</span>
-            <span style="font-weight:500;color:var(--on-surface-variant);">Penanda &amp; Label Aktif</span>
-          </div>
-          <div class="plan-viewport-single" id="vp-2d">
-            <div id="media-2d" style="width:100%;height:100%;"></div>
-            <div id="pins-2d" style="position:absolute;inset:0;"></div>
-          </div>
-        </div>
-
-        <!-- 3D Plan Box -->
-        <div class="plan-box">
-          <div class="plan-box-title">
-            <span>Pelan 3D (Isometrik)</span>
-            <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks)</span>
-          </div>
-          <div class="plan-viewport-single" id="vp-3d">
-            <div id="media-3d" style="width:100%;height:100%;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: MOD ADMIN -->
-    <section id="view-admin" class="view-panel">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Pengurusan Kandungan Awan</p>
-          <h2>Mod Admin &amp; Tetapan Pautan Imej Universal</h2>
-        </div>
-      </div>
-
-      <div class="admin-card" style="max-width:640px;">
-        <h3>Muat Naik / Tetapkan Pautan URL Gambar Awan (Google Drive / CDN)</h3>
-        <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
-          Masukkan URL gambar awan (seperti pautan perkongsian Google Drive). Penukar automatik akan memastikan fail imej anda boleh dimuat turun dan dipaparkan secara terus pada SEMUA peranti &amp; pelayar web!
-        </p>
-
-        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
-          <div>
-            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Logo Sekolah</label>
-            <input type="url" id="adm-url-logo" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 2D</label>
-            <input type="url" id="adm-url-2d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Gambar Pelan 3D</label>
-            <input type="url" id="adm-url-3d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
-          </div>
-          <button type="button" class="btn btn-primary" onclick="saveAdminPlanUrls()">
-            <i data-lucide="save"></i>
-            <span>Simpan Pautan Universal</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    // Universal Google Drive Direct Image Converter
-    function convertToDirectImageUrl(url) {
-      if (!url) return '';
-      url = url.trim();
-      const driveMatch = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-      }
-      return url;
-    }
-
-    const DEFAULT_BUILDINGS = [
-      { id: 'b-1', kod: 'A01', nama: 'Blok Pentadbiran', x2d: 26, y2d: 26, x3d: 29, y3d: 28 },
-      { id: 'b-2', kod: 'B02', nama: 'Blok Akademik A', x2d: 53, y2d: 23, x3d: 52, y3d: 23 },
-      { id: 'b-3', kod: 'B03', nama: 'Blok Akademik B', x2d: 75, y2d: 31, x3d: 72, y3d: 34 },
-      { id: 'b-4', kod: 'S04', nama: 'Kompleks Makmal Sains', x2d: 30, y2d: 54, x3d: 24, y3d: 53 },
-      { id: 'b-5', kod: 'D05', nama: 'Dewan SEMEKAR', x2d: 52, y2d: 51, x3d: 50, y3d: 49 },
-      { id: 'b-6', kod: 'P06', nama: 'Pusat Sumber & ICT', x2d: 73, y2d: 56, x3d: 74, y3d: 57 },
-      { id: 'b-7', kod: 'K07', nama: 'Kantin & Koperasi', x2d: 24, y2d: 78, x3d: 31, y3d: 75 },
-      { id: 'b-8', kod: 'L08', nama: 'Padang Sekolah', x2d: 58, y2d: 78, x3d: 58, y3d: 77 }
-    ];
-
-    let appData = {
-      logoUrl: '',
-      plan2dUrl: '',
-      plan3dUrl: '',
-      buildings: DEFAULT_BUILDINGS
-    };
-
-    let activeHoverId = null;
-
-    function getDefaultCrestSvg() {
-      return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M14 12 H66 V42 C66 58 40 70 40 70 C40 70 14 58 14 42 Z" fill="#1e293b" stroke="#b08d57" stroke-width="3"/><text x="40" y="44" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">SK</text></svg>`;
-    }
-
-    function getDefaultPlan2dSvg() {
-      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f8fafc"/><rect x="40" y="40" width="920" height="545" fill="none" stroke="#b08d57" stroke-width="2" stroke-dasharray="8 6"/><rect x="135" y="105" width="235" height="98" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="252" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK PENTADBIRAN (A01)</text><rect x="425" y="95" width="205" height="92" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="527" y="150" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK AKADEMIK A (B02)</text><rect x="425" y="268" width="195" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="522" y="335" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">DEWAN SEMEKAR (D05)</text></svg>`;
-    }
-
-    function getDefaultPlan3dSvg() {
-      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f1f5f9"/><polygon points="500,65 940,305 500,585 60,305" fill="#e2e8f0" stroke="#b08d57" stroke-width="2"/><polygon points="210,165 365,125 365,190 210,230" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="445,115 605,135 605,195 445,175" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="400,295 570,275 570,355 400,375" fill="#ffffff" stroke="#1e293b" stroke-width="2"/></svg>`;
-    }
-
-    function renderHeader() {
-      const wrap = document.getElementById('header-logo-wrap');
-      const url = convertToDirectImageUrl(appData.logoUrl);
-      if (url) {
-        wrap.innerHTML = `<img src="${url}" alt="Logo Sekolah">`;
-      } else {
-        wrap.innerHTML = getDefaultCrestSvg();
-      }
-    }
-
-    function switchMainTab(tabId) {
-      ['takwim', 'pelan', 'admin'].forEach(t => {
-        const btn = document.getElementById('tab-btn-' + t);
-        const view = document.getElementById('view-' + t);
-        if (btn) btn.classList.toggle('is-active', t === tabId);
-        if (view) view.classList.toggle('is-active', t === tabId);
-      });
-      if (tabId === 'pelan') renderDualStage();
-    }
-
-    function renderDualStage() {
-      const m2d = document.getElementById('media-2d');
-      const m3d = document.getElementById('media-3d');
-      const pins2d = document.getElementById('pins-2d');
-
-      const url2d = convertToDirectImageUrl(appData.plan2dUrl);
-      const url3d = convertToDirectImageUrl(appData.plan3dUrl);
-
-      m2d.innerHTML = url2d ? `<img src="${url2d}" alt="Pelan 2D">` : getDefaultPlan2dSvg();
-      m3d.innerHTML = url3d ? `<img src="${url3d}" alt="Pelan 3D">` : getDefaultPlan3dSvg();
-
-      pins2d.innerHTML = appData.buildings.map(b => `
-        <button type="button" class="pin-2d ${activeHoverId === b.id ? 'is-active' : ''}"
-          style="left:${b.x2d}%;top:${b.y2d}%;"
-          onmouseenter="highlightConnector('${b.id}')"
-          onmouseleave="clearConnector()"
-          onclick="highlightConnector('${b.id}')">
-          ${b.kod}
-        </button>
-      `).join('');
-
-      renderConnectorLine();
-    }
-
-    function highlightConnector(id) {
-      activeHoverId = id;
-      renderDualStage();
-    }
-
-    function clearConnector() {
-      activeHoverId = null;
-      renderConnectorLine();
-    }
-
-    function renderConnectorLine() {
-      const svg = document.getElementById('connector-svg');
-      if (!svg) return;
-
-      if (!activeHoverId) {
-        svg.innerHTML = '';
-        return;
-      }
-
-      const b = appData.buildings.find(x => x.id === activeHoverId);
-      if (!b) return;
-
-      const x1 = (b.x2d * 0.5) * 10;
-      const y1 = b.y2d * 6.25;
-
-      const x2 = (50 + (b.x3d * 0.5)) * 10;
-      const y2 = b.y3d * 6.25;
-
-      const cx1 = x1 + (x2 - x1) * 0.4;
-      const cy1 = y1 - 40;
-      const cx2 = x1 + (x2 - x1) * 0.6;
-      const cy2 = y2 + 40;
-
-      const pathD = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
-
-      svg.innerHTML = `
-        <path d="${pathD}" class="bezier-connector-path" />
-        <circle cx="${x1}" cy="${y1}" r="5" class="glowing-dot" />
-        <circle cx="${x2}" cy="${y2}" r="5" class="glowing-dot" />
-      `;
-    }
-
-    function saveAdminPlanUrls() {
-      appData.logoUrl = document.getElementById('adm-url-logo').value.trim();
-      appData.plan2dUrl = document.getElementById('adm-url-2d').value.trim();
-      appData.plan3dUrl = document.getElementById('adm-url-3d').value.trim();
-
-      renderHeader();
-      renderDualStage();
-      alert('Pautan imej universal berjaya disimpan! Semua pelayar web kini dapat memuat turun imej tersebut secara terus.');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderHeader();
-      renderDualStage();
-      if (window.lucide) window.lucide.createIcons();
-    });
-  </script>
-</body>
-</html>
+      <button type="button" class="btn btn-primary" onclick="saveAdminPlanUrls()">
+        <i data-lucide="save"></i>
+        <span>Simpan Pautan Universal</span>
+      </button>
+    </div>
+  </div>
+</section>
