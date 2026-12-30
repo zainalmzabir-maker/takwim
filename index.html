@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="charter">
+<title>Takwim Induk Perancangan Persekolahan 2027 — SMK Kamarul Ariffin</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Charter Style Tokens */
+  --background: #f7f4ec;
+  --surface-container-low: #fffdf8;
+  --surface-container: #ece5d4;
+  --surface-container-high: #e3dac4;
+
+  --on-surface: #1c1f26;
+  --on-surface-variant: #4f5360;
+
+  --outline: #b08d57;
+  --outline-variant: #d9cfb8;
+
+  --primary: #14213d;
+  --on-primary: #f7f4ec;
+  --primary-container: #e3e6ee;
+  --on-primary-container: #14213d;
+  --secondary: #2d5a4a;
+  --tertiary: #8a6a35;
+  --error: #9b2c2c;
+  --on-error: #f7f4ec;
+
+  --data-1: #14213d;
+  --data-2: #8a6a35;
+  --data-3: #2d5a4a;
+  --data-4: #5b7aa0;
+  --data-context: #c2bba9;
+
+  --font-headline: 'Libre Caslon Text', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --brass-rule: 2px solid var(--outline);
+  --hairline: 1px solid var(--outline-variant);
+  --leaf-underline: 0 1px 0 var(--outline-variant);
+
+  /* 2. Harmonized Domain & Surface Tokens */
+  --title-brass: #d4b886;
+  --title-lede: #c8ccd6;
+  --tint-pengurusan: #e6eaf2;
+  --tint-kurikulum: #f4ecdc;
+  --tint-hem: #e4efe9;
+  --tint-kokurikulum: #e6edf5;
+  --tint-cuti: #f7e4e4;
+  --tint-recess: #efe9da;
+  --navy-hover: #0d172c;
+  --surface-hover: #f3ede0;
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #2d5a4a;
+  --warning: #8a6a35;
+  --focus: #14213d;
+
+  /* Dashboard / Data Explorer Type Scale */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Title Band (Charter Treatment #1 & #2) */
+.title-band {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-bottom: 3px solid var(--outline);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+.title-band-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.title-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--title-brass);
+  margin: 0 0 var(--space-xs);
+}
+
+.title-band h1 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--on-primary);
+  margin: 0;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline);
+}
+
+.title-band .lede {
+  color: var(--title-lede);
+  max-width: 68ch;
+  margin: var(--space-sm) 0 0;
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+.title-meta-box {
+  border-left: 1px solid var(--outline);
+  padding-left: var(--space-md);
+  text-align: left;
+  min-width: 190px;
+}
+
+.title-meta-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--title-brass);
+  display: block;
+}
+
+.title-meta-val {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-primary);
+  display: block;
+  margin-top: var(--space-xs);
+}
+
+/* Main Grid Container */
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Section Head (Charter Treatment #5) */
+.section-head {
+  border-top: var(--brass-rule);
+  border-bottom: var(--hairline);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.section-head h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tertiary);
+}
+
+/* KPI Row (Charter Treatment #3 & #4) */
+.kpi-wrapper { container-type: inline-size; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@container (max-width: 820px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 440px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+.figure-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs);
+}
+
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.figure-delta {
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+
+.figure-delta.positive {
+  color: var(--secondary);
+}
+
+/* Asymmetric Overview Band: Chart + Quick Reference */
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.chart-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  margin: 0;
+}
+
+.chart-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.chart-container {
+  position: relative;
+  min-height: 270px;
+  height: 270px;
+  width: 100%;
+}
+
+/* Domain Legend */
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--rounded);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.swatch-pengurusan { background: var(--data-1); }
+.swatch-kurikulum { background: var(--data-2); }
+.swatch-hem { background: var(--data-3); }
+.swatch-kokurikulum { background: var(--data-4); }
+.swatch-cuti { background: var(--error); }
+
+/* Summary Milestones Panel */
+.milestones-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.milestone-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.tab-link {
+  background: transparent;
+  border: none;
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.tab-link:hover {
+  color: var(--primary);
+}
+
+.tab-link[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--outline);
+}
+
+.milestone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.milestone-item {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--hairline);
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+
+.milestone-item:last-child {
+  border-bottom: none;
+}
+
+.milestone-date {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+}
+
+.milestone-date.is-holiday {
+  color: var(--error);
+}
+
+.milestone-text {
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+.milestone-sub {
+  display: block;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 400;
+}
+
+/* Filter & Search Bar */
+.controls-panel {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.controls-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.field-input,
+.field-select {
+  height: 44px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.field-select {
+  padding-right: var(--space-xl);
+  cursor: pointer;
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.btn {
+  height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover {
+  background: var(--navy-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+}
+
+.btn-sm {
+  height: 36px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  font-size: var(--label-size);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Month Strip */
+.month-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+}
+
+.month-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.month-btn:hover {
+  background: var(--surface-container);
+  color: var(--primary);
+}
+
+.month-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Domain Filter Chips & Quick Presets */
+.controls-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.filter-chip:hover {
+  background: var(--surface-container);
+}
+
+.filter-chip.active {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+
+.preset-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: transparent;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.preset-btn:hover {
+  background: var(--surface-container);
+}
+
+.preset-btn.active {
+  background: var(--tertiary);
+  color: var(--on-primary);
+  border-color: var(--tertiary);
+}
+
+/* Status & View Switcher Bar */
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.results-status {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.results-status strong {
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 var(--space-xs);
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.view-switcher {
+  display: inline-flex;
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+
+.view-btn {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: transparent;
+  border: none;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.view-btn + .view-btn {
+  border-left: 1px solid var(--primary);
+}
+
+.view-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Schedule Table (Charter Style) */
+.table-shell {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  overflow-x: auto;
+}
+
+.takwim-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 860px;
+}
+
+.takwim-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--brass-rule);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.takwim-table tbody tr {
+  border-bottom: var(--hairline);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.takwim-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.takwim-table tbody tr.is-holiday-row {
+  background: var(--tint-cuti);
+}
+
+.takwim-table tbody tr.is-recess-row {
+  background: var(--tint-recess);
+}
+
+.takwim-table td {
+  padding: var(--space-sm) var(--space-md);
+  vertical-align: top;
+  font-size: 0.875rem;
+}
+
+.col-date {
+  width: 138px;
+  white-space: nowrap;
+}
+
+.col-mg {
+  width: 68px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-domain {
+  width: 21%;
+}
+
+.col-action {
+  width: 56px;
+  text-align: center;
+}
+
+.date-main {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  display: block;
+}
+
+.date-day {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mg-badge {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-container);
+  padding: 2px 6px;
+  border-radius: var(--rounded);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-recess {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Event Tags inside Table */
+.event-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.event-entry {
+  padding: 3px 8px;
+  border-radius: var(--rounded);
+  border-left: 3px solid var(--outline-variant);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.event-entry.domain-pengurusan {
+  background: var(--tint-pengurusan);
+  border-left-color: var(--data-1);
+}
+
+.event-entry.domain-kurikulum {
+  background: var(--tint-kurikulum);
+  border-left-color: var(--data-2);
+}
+
+.event-entry.domain-hem {
+  background: var(--tint-hem);
+  border-left-color: var(--data-3);
+}
+
+.event-entry.domain-kokurikulum {
+  background: var(--tint-kokurikulum);
+  border-left-color: var(--data-4);
+}
+
+.holiday-banner {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  padding: 2px 6px;
+  border: 1px solid var(--error);
+  color: var(--error);
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--rounded);
+}
+
+.recess-note {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  padding: 2px 6px;
+  border: 1px solid var(--outline);
+  color: var(--tertiary);
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--rounded);
+}
+
+.empty-cell {
+  color: var(--outline-variant);
+  font-size: 0.8125rem;
+}
+
+.bookmark-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.bookmark-btn:hover {
+  background: var(--surface-container);
+  color: var(--primary);
+}
+
+.bookmark-btn.saved {
+  color: var(--tertiary);
+  background: var(--tint-kurikulum);
+  border-color: var(--outline);
+}
+
+/* Monthly Calendar Explorer View */
+.calendar-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.calendar-panel {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+
+.calendar-month-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 400;
+  margin: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--outline-variant);
+  border: 1px solid var(--outline-variant);
+}
+
+.cal-dow {
+  background: var(--surface-container-high);
+  padding: var(--space-xs);
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+
+.cal-cell {
+  background: var(--surface-container-low);
+  min-height: 92px;
+  padding: var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  position: relative;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.cal-cell:hover {
+  background: var(--surface-hover);
+}
+
+.cal-cell.is-empty-pad {
+  background: var(--background);
+  cursor: default;
+}
+
+.cal-cell.is-holiday {
+  background: var(--tint-cuti);
+}
+
+.cal-cell.is-recess {
+  background: var(--tint-recess);
+}
+
+.cal-cell.is-selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cal-cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.cal-day-num {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.cal-mg-tag {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-container);
+  padding: 1px 4px;
+  border-radius: var(--rounded);
+}
+
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.cal-mini-tag {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  padding: 1px 4px;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+}
+
+.cal-mini-tag.t-pengurusan { background: var(--tint-pengurusan); color: var(--primary); }
+.cal-mini-tag.t-kurikulum { background: var(--tint-kurikulum); color: var(--tertiary); }
+.cal-mini-tag.t-hem { background: var(--tint-hem); color: var(--secondary); }
+.cal-mini-tag.t-kokurikulum { background: var(--tint-kokurikulum); color: var(--primary); }
+.cal-mini-tag.t-cuti { background: var(--error); color: var(--on-error); font-weight: 600; }
+
+/* Adjacent Day Detail Inspector */
+.day-inspector {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.inspector-date {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 400;
+  margin: 0;
+}
+
+.inspector-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  margin-top: var(--space-xs);
+}
+
+.inspector-section {
+  margin-bottom: var(--space-md);
+}
+
+.inspector-section-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs);
+}
+
+/* Empty State */
+.empty-state {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: left;
+  border-radius: var(--rounded-lg);
+}
+
+.empty-state h3 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  margin: 0 0 var(--space-xs);
+}
+
+.empty-state p {
+  color: var(--on-surface-variant);
+  max-width: 55ch;
+  margin: 0 0 var(--space-md);
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--brass-rule);
+  padding: var(--space-lg) 0 var(--space-xl);
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.inline-feedback {
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.hidden { display: none !important; }
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  .calendar-explorer { grid-template-columns: 1fr; }
+  .controls-top-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+  .title-band { padding: var(--space-lg) var(--space-md); }
+  .title-band-inner { grid-template-columns: 1fr; }
+  .title-meta-box { border-left: none; border-top: 1px solid var(--outline); padding-left: 0; padding-top: var(--space-sm); }
+  .controls-top-row { grid-template-columns: 1fr; }
+  .cal-cell { min-height: 64px; }
+  .cal-mini-tag { display: none; }
+  .cal-dots::after {
+    content: attr(data-count);
+    font-size: 0.6875rem;
+    color: var(--on-surface-variant);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="title-band">
+  <div class="title-band-inner">
+    <div>
+      <p class="title-kicker">Perancangan Persekolahan 2027 · SMK Kamarul Ariffin</p>
+      <h1>Takwim Induk Persekolahan 2027</h1>
+      <p class="lede">
+        Portal rujukan interaktif bagi guru dan warga sekolah menyemak perancangan tahunan merangkumi bidang Pengurusan, Kurikulum, Hal Ehwal Murid (HEM), Kokurikulum, serta cuti umum dan cuti persekolahan.
+      </p>
+    </div>
+    <div class="title-meta-box">
+      <span class="title-meta-label">Tempoh Sesi</span>
+      <span class="title-meta-val">Jan – Dis 2027 (44 Minggu)</span>
+      <span class="title-meta-label" style="margin-top: var(--space-sm);">Peringatan Ditanda</span>
+      <span class="title-meta-val" id="header-bookmark-count">0 Tarikh</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-grid">
+
+  <!-- Seksyen 1: Angka Utama -->
+  <section aria-label="Ringkasan Takwim 2027">
+    <div class="section-head">
+      <h2>Ringkasan Perancangan Tahunan</h2>
+      <span class="section-kicker">Sesi Akademik 2027</span>
+    </div>
+    <div class="kpi-wrapper">
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <p class="figure-label">Minggu Persekolahan</p>
+          <p class="figure-value" id="kpi-weeks">44</p>
+          <p class="figure-delta">4 Jan – 3 Dis 2027</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Hari Beraktiviti</p>
+          <p class="figure-value" id="kpi-active-days">—</p>
+          <p class="figure-delta positive" id="kpi-active-sub">Mengikut jadual induk</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Jumlah Entri Program</p>
+          <p class="figure-value" id="kpi-total-events">—</p>
+          <p class="figure-delta" id="kpi-events-sub">Pengurusan, Kurikulum, HEM &amp; Koku</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Cuti Umum &amp; Tambahan KPM</p>
+          <p class="figure-value" id="kpi-holidays">—</p>
+          <p class="figure-delta">Termasuk Cuti Akhir Tahun 2026</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seksyen 2: Taburan Bulanan & Rujukan Pantas -->
+  <section class="overview-grid" aria-label="Taburan Bulanan dan Rujukan Cuti serta Peperiksaan">
+    <article class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Taburan Aktiviti &amp; Cuti Mengikut Bulan</h3>
+          <p class="chart-note">Klik mana-mana bar bulan pada carta untuk menapis jadual takwim secara terus.</p>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="monthly-chart" aria-label="Carta bar taburan aktiviti bulanan 2027"></canvas>
+      </div>
+      <div class="legend-strip" aria-label="Petunjuk Bidang">
+        <span class="legend-item"><span class="legend-swatch swatch-pengurusan"></span> Pengurusan (<span id="count-pengurusan">0</span>)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-kurikulum"></span> Kurikulum (<span id="count-kurikulum">0</span>)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-hem"></span> Hal Ehwal Murid (<span id="count-hem">0</span>)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-kokurikulum"></span> Kokurikulum (<span id="count-kokurikulum">0</span>)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-cuti"></span> Cuti Umum / KPM (<span id="count-cuti">0</span>)</span>
+      </div>
+    </article>
+
+    <aside class="milestones-card" aria-label="Senarai Cuti dan Takwim Peperiksaan">
+      <div class="milestone-tabs" role="tablist" aria-label="Rujukan Penting">
+        <button type="button" class="tab-link" id="tab-btn-cuti" role="tab" aria-selected="true" onclick="switchMilestoneTab('cuti')">Cuti Umum &amp; Penggal</button>
+        <button type="button" class="tab-link" id="tab-btn-exam" role="tab" aria-selected="false" onclick="switchMilestoneTab('exam')">Peperiksaan &amp; Pentaksiran</button>
+      </div>
+      <ul class="milestone-list" id="milestone-list"></ul>
+    </aside>
+  </section>
+
+  <!-- Seksyen 3: Penapis & Carian Interaktif -->
+  <section aria-label="Carian dan Tapisan Takwim">
+    <div class="section-head">
+      <h2>Peneroka Jadual &amp; Kalendar Takwim</h2>
+      <span class="section-kicker">Carian, Tapisan Bidang &amp; Penanda Guru</span>
+    </div>
+
+    <div class="controls-panel">
+      <div class="controls-top-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Cari Aktiviti, Program atau Kata Kunci</label>
+          <input type="search" id="search-input" class="field-input" placeholder="Contoh: SPM, PBD, Denggi, S&amp;M, 1M1S, PIBG…" oninput="onSearchInput(this.value)">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="month-select">Pilih Bulan</label>
+          <select id="month-select" class="field-select" onchange="onMonthSelect(this.value)">
+            <option value="all">Semua Bulan (Januari – Disember)</option>
+            <option value="0">Januari 2027 (MG 1–4)</option>
+            <option value="1">Februari 2027 (MG 5–8)</option>
+            <option value="2">Mac 2027 (MG 9–12)</option>
+            <option value="3">April 2027 (MG 12–16)</option>
+            <option value="4">Mei 2027 (MG 17–19)</option>
+            <option value="5">Jun 2027 (MG 20–23)</option>
+            <option value="6">Julai 2027 (MG 23–27)</option>
+            <option value="7">Ogos 2027 (MG 28–31)</option>
+            <option value="8">September 2027 (MG 32–35)</option>
+            <option value="9">Oktober 2027 (MG 35–39)</option>
+            <option value="10">November 2027 (MG 40–44)</option>
+            <option value="11">Disember 2027 (MG 44)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="resetFilters()">Set Semula</button>
+        <button type="button" class="btn btn-primary" onclick="exportFilteredCsv()">Muat Turun CSV</button>
+      </div>
+
+      <div class="month-strip" id="month-strip" role="group" aria-label="Pilihan Pantas Bulan">
+        <!-- Dijana oleh JS -->
+      </div>
+
+      <div class="controls-bottom-row">
+        <div class="filter-group" role="group" aria-label="Tapis Mengikut Bidang">
+          <span class="field-label" style="margin-right: var(--space-xs);">Bidang:</span>
+          <button type="button" class="filter-chip active" data-domain="all" onclick="setDomainFilter('all')">Semua Bidang</button>
+          <button type="button" class="filter-chip" data-domain="pengurusan" onclick="setDomainFilter('pengurusan')"><span class="legend-swatch swatch-pengurusan"></span> Pengurusan</button>
+          <button type="button" class="filter-chip" data-domain="kurikulum" onclick="setDomainFilter('kurikulum')"><span class="legend-swatch swatch-kurikulum"></span> Kurikulum</button>
+          <button type="button" class="filter-chip" data-domain="hem" onclick="setDomainFilter('hem')"><span class="legend-swatch swatch-hem"></span> HEM</button>
+          <button type="button" class="filter-chip" data-domain="kokurikulum" onclick="setDomainFilter('kokurikulum')"><span class="legend-swatch swatch-kokurikulum"></span> Kokurikulum</button>
+          <button type="button" class="filter-chip" data-domain="cuti" onclick="setDomainFilter('cuti')"><span class="legend-swatch swatch-cuti"></span> Cuti &amp; Pelepasan</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Tapisan Pantas">
+          <span class="field-label" style="margin-right: var(--space-xs);">Pantas:</span>
+          <button type="button" class="preset-btn" data-preset="exam" onclick="togglePreset('exam')">Peperiksaan</button>
+          <button type="button" class="preset-btn" data-preset="sm" onclick="togglePreset('sm')">Panitia S&amp;M</button>
+          <button type="button" class="preset-btn" data-preset="pbd" onclick="togglePreset('pbd')">PBD &amp; PLC</button>
+          <button type="button" class="preset-btn" data-preset="bookmarked" onclick="togglePreset('bookmarked')">Ditanda (<span id="preset-bookmark-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="feedback-msg" class="inline-feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- Bar Status & Tukar Paparan -->
+    <div class="results-toolbar" style="margin-top: var(--space-md);">
+      <div class="results-status" id="results-summary">Memaparkan 0 hari bertakwim…</div>
+      <div class="view-controls">
+        <label class="checkbox-label">
+          <input type="checkbox" id="toggle-empty-days" onchange="onToggleEmptyDays(this.checked)">
+          <span>Papar hari tanpa aktiviti</span>
+        </label>
+        <div class="view-switcher" role="group" aria-label="Mod Paparan">
+          <button type="button" class="view-btn active" id="view-btn-table" onclick="setViewMode('table')">Jadual Takwim</button>
+          <button type="button" class="view-btn" id="view-btn-calendar" onclick="setViewMode('calendar')">Kalendar Bulanan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paparan 1: Jadual Induk Takwim -->
+    <div id="table-view-container">
+      <div class="table-shell" id="table-shell">
+        <table class="takwim-table">
+          <thead>
+            <tr>
+              <th class="col-date">Tarikh &amp; Hari</th>
+              <th class="col-mg">MG</th>
+              <th class="col-domain">Pengurusan</th>
+              <th class="col-domain">Kurikulum</th>
+              <th class="col-domain">Hal Ehwal Murid</th>
+              <th class="col-domain">Kokurikulum</th>
+              <th class="col-action">Tanda</th>
+            </tr>
+          </thead>
+          <tbody id="takwim-tbody"></tbody>
+        </table>
+      </div>
+      <div id="table-empty-state" class="empty-state hidden">
+        <h3>Tiada Rekod Takwim Sepadan</h3>
+        <p>Tiada aktiviti atau tarikh yang sepadan dengan kata kunci carian atau tapisan bidang semasa. Sila ubah kriteria carian atau set semula semua penapis.</p>
+        <button type="button" class="btn btn-primary" onclick="resetFilters()">Set Semula Semua Penapis</button>
+      </div>
+    </div>
+
+    <!-- Paparan 2: Kalendar Bulanan -->
+    <div id="calendar-view-container" class="hidden">
+      <div class="calendar-explorer">
+        <div class="calendar-panel">
+          <div class="calendar-nav">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepCalendarMonth(-1)">&larr; Bulan Sebelum</button>
+            <h3 class="calendar-month-title" id="calendar-month-heading">Januari 2027</h3>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepCalendarMonth(1)">Bulan Berikut &rarr;</button>
+          </div>
+          <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Grid Kalendar Bulanan"></div>
+        </div>
+
+        <aside class="day-inspector" id="day-inspector" aria-live="polite">
+          <!-- Diisi oleh JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Sumber Data:</strong> Takwim Induk Perancangan Persekolahan 2027 (Takwim.pdf), SMK Kamarul Ariffin.
+    </div>
+    <div>
+      Nota: Minggu tanpa nombor <em>MG</em> menandakan minggu cuti penggal atau akhir tahun persekolahan mengikut rekod takwim induk.
+    </div>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// 1. DATA TAKWIM INDUK 2027 (SUMBER: Takwim.pdf)
+// =========================================================================
+const MONTH_NAMES = [
+  `Januari`, `Februari`, `Mac`, `April`, `Mei`, `Jun`,
+  `Julai`, `Ogos`, `September`, `Oktober`, `November`, `Disember`
+];
+const MONTH_SHORT = [
+  `Jan`, `Feb`, `Mac`, `Apr`, `Mei`, `Jun`,
+  `Jul`, `Ogs`, `Sep`, `Okt`, `Nov`, `Dis`
+];
+const DAY_NAMES_FULL = [
+  `Ahad`, `Isnin`, `Selasa`, `Rabu`, `Khamis`, `Jumaat`, `Sabtu`
+];
+const DAY_CODES = [`A`, `I`, `S`, `R`, `K`, `J`, `S`];
+
+// Pemetaan Minggu Persekolahan (MG 1-44) berdasarkan julat tarikh Isnin-Ahad dalam Takwim.pdf
+const MG_RANGES = [
+  { mg: 1, start: `2027-01-04`, end: `2027-01-10` },
+  { mg: 2, start: `2027-01-11`, end: `2027-01-17` },
+  { mg: 3, start: `2027-01-18`, end: `2027-01-24` },
+  { mg: 4, start: `2027-01-25`, end: `2027-01-31` },
+  { mg: 5, start: `2027-02-01`, end: `2027-02-07` },
+  { mg: 6, start: `2027-02-08`, end: `2027-02-14` },
+  { mg: 7, start: `2027-02-15`, end: `2027-02-21` },
+  { mg: 8, start: `2027-02-22`, end: `2027-02-28` },
+  { mg: 9, start: `2027-03-01`, end: `2027-03-07` },
+  { mg: 10, start: `2027-03-15`, end: `2027-03-21` },
+  { mg: 11, start: `2027-03-22`, end: `2027-03-28` },
+  { mg: 12, start: `2027-03-29`, end: `2027-04-04` },
+  { mg: 13, start: `2027-04-05`, end: `2027-04-11` },
+  { mg: 14, start: `2027-04-12`, end: `2027-04-18` },
+  { mg: 15, start: `2027-04-19`, end: `2027-04-25` },
+  { mg: 16, start: `2027-04-26`, end: `2027-05-02` },
+  { mg: 17, start: `2027-05-03`, end: `2027-05-09` },
+  { mg: 18, start: `2027-05-10`, end: `2027-05-16` },
+  { mg: 19, start: `2027-05-17`, end: `2027-05-23` },
+  { mg: 20, start: `2027-06-07`, end: `2027-06-13` },
+  { mg: 21, start: `2027-06-14`, end: `2027-06-20` },
+  { mg: 22, start: `2027-06-21`, end: `2027-06-27` },
+  { mg: 23, start: `2027-06-28`, end: `2027-07-04` },
+  { mg: 24, start: `2027-07-05`, end: `2027-07-11` },
+  { mg: 25, start: `2027-07-12`, end: `2027-07-18` },
+  { mg: 26, start: `2027-07-19`, end: `2027-07-25` },
+  { mg: 27, start: `2027-07-26`, end: `2027-08-01` },
+  { mg: 28, start: `2027-08-02`, end: `2027-08-08` },
+  { mg: 29, start: `2027-08-09`, end: `2027-08-15` },
+  { mg: 30, start: `2027-08-16`, end: `2027-08-22` },
+  { mg: 31, start: `2027-08-23`, end: `2027-08-29` },
+  { mg: 32, start: `2027-09-06`, end: `2027-09-12` },
+  { mg: 33, start: `2027-09-13`, end: `2027-09-19` },
+  { mg: 34, start: `2027-09-20`, end: `2027-09-26` },
+  { mg: 35, start: `2027-09-27`, end: `2027-10-03` },
+  { mg: 36, start: `2027-10-04`, end: `2027-10-10` },
+  { mg: 37, start: `2027-10-11`, end: `2027-10-17` },
+  { mg: 38, start: `2027-10-18`, end: `2027-10-24` },
+  { mg: 39, start: `2027-10-25`, end: `2027-10-31` },
+  { mg: 40, start: `2027-11-01`, end: `2027-11-07` },
+  { mg: 41, start: `2027-11-08`, end: `2027-11-14` },
+  { mg: 42, start: `2027-11-15`, end: `2027-11-21` },
+  { mg: 43, start: `2027-11-22`, end: `2027-11-28` },
+  { mg: 44, start: `2027-11-29`, end: `2027-12-05` }
+];
+
+// Minggu tanpa nombor MG (Cuti Persekolahan / Penggal mengikut struktur Takwim.pdf)
+const RECESS_BLOCKS = [
+  { start: `2027-01-01`, end: `2027-01-03`, label: `Cuti Akhir Tahun 2026 (Sehingga 03 Januari 2027)` },
+  { start: `2027-03-08`, end: `2027-03-14`, label: `Minggu Cuti Persekolahan / Tiada MG (Termasuk Hari Raya Puasa)` },
+  { start: `2027-05-24`, end: `2027-06-06`, label: `Minggu Cuti Pertengahan Tahun / Tiada MG` },
+  { start: `2027-08-30`, end: `2027-09-05`, label: `Minggu Cuti Persekolahan / Tiada MG` },
+  { start: `2027-12-06`, end: `2027-12-31`, label: `Cuti Akhir Tahun Persekolahan 2027 / Tiada MG` }
+];
+
+// Rekod penuh harian mengikut Takwim.pdf
+const RAW_EVENTS = {
+  // --- JANUARI 2027 ---
+  '2027-01-01': { pengurusan: [`MESYUARAT GURU KALI PERTAMA`], cuti: `CUTI AKHIR TAHUN 2026 (SEHINGGA 03 JANUARI 2027)` },
+  '2027-01-02': { hem: [`PENDAFTARAN PELAJAR T1–T5`, `PENGURUSAN KELAS`], cuti: `CUTI AKHIR TAHUN 2026` },
+  '2027-01-03': { cuti: `CUTI AKHIR TAHUN 2026 (HARI TERAKHIR)` },
+  '2027-01-04': { hem: [`PROGRAM SELAMAT KEMBALI KE SEKOLAH & PELANCARAN JOM KE SEKOLAH`, `ORIENTASI T1`] },
+  '2027-01-05': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`ORIENTASI TING 1`], kokurikulum: [`MESYUARAT AGUNG RUMAH SUKAN (RS)`] },
+  '2027-01-06': { kurikulum: [`PANITIA S&M: MESYUARAT BIL. 1/2027 (TAKWIM, AGIHAN TUGAS, GPMP)`, `SEMAKAN RPT/DSKP; EDARAN BUKU TEKS`], hem: [`ORIENTASI T4`], kokurikulum: [`LATIHAN MERENTAS DESA`] },
+  '2027-01-07': { pengurusan: [`MESYUARAT GURU / KURIKULUM / HEM / KOKO`], hem: [`MESYUARAT AGIHAN BUKU TEKS`] },
+  '2027-01-08': { hem: [`GOTONG ROYONG`, `PENGURUSAN KELAS`, `PENUTUP ORIENTASI`] },
+  '2027-01-12': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`LATIHAN MERENTAS DESA`] },
+  '2027-01-13': { kurikulum: [`PANITIA S&M: PENETAPAN TOV & ETR (T1–T5)`, `TAKLIMAT ALIRAN STEM A (MURID T4 & IBU BAPA)`], hem: [`ORIENTASI TINGKATAN 1`], kokurikulum: [`PERSIAPAN MERENTAS DESA`] },
+  '2027-01-14': { pengurusan: [`MESYUARAT GURU`], hem: [`ORIENTASI TINGKATAN 4`], kokurikulum: [`KEJOHANAN MERENTAS DESA KE-26`] },
+  '2027-01-15': { hem: [`PENUTUP ORIENTASI`] },
+  '2027-01-18': { pengurusan: [`MESYUARAT AJK PIBG`], hem: [`AMALAN SEKOLAH PENYAYANG; PELANCARAN PROGRAM MENTOR MENTEE`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-01-19': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`LATIHAN SUKANTARA`] },
+  '2027-01-20': { kurikulum: [`PANITIA S&M: UJIAN DIAGNOSTIK SAINS & MATEMATIK T1–T5`, `KLINIK MATEMATIK & SAINS BERMULA`], kokurikulum: [`LATIHAN SUKANTARA`] },
+  '2027-01-21': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PBD: MESYUARAT 1 (DIALOG PRESTASI UASA 2026)`], hem: [`PERJUMPAAN MENTOR MENTEE / 1`] },
+  '2027-01-22': { cuti: `CUTI HARI THAIPUSAM` },
+  '2027-01-26': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`SUKANTARA`] },
+  '2027-01-27': { kurikulum: [`PANITIA S&M: PENCERAPAN PdPc KITARAN 1 BERMULA`, `KEMAS KINI INVENTORI MAKMAL & BBM`], hem: [`PROGRAM BEBAS DENGGI & PELAPORAN`], kokurikulum: [`SUKANTARA`] },
+  '2027-01-28': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PBD: PLC 1 (PENYEDIAAN RPM)`] },
+  '2027-01-29': { hem: [`WATIKAH PELANTIKAN BADAN KEPIMPINAN SEKOLAH`] },
+  '2027-01-30': { pengurusan: [`TEAM BUILDING SEMEKAR`] },
+  '2027-01-31': { pengurusan: [`TEAM BUILDING SEMEKAR`] },
+
+  // --- FEBRUARI 2027 ---
+  '2027-02-02': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`MESYUARAT AGUNG SUKAN PERMAINAN (SP)`] },
+  '2027-02-03': { kurikulum: [`PANITIA S&M: SEMAKAN BUKU LATIHAN KITARAN 1`, `BENGKEL PENYELARASAN PBD PANITIA`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`MESYUARAT AGUNG UNIT BERUNIFORM (UB)`] },
+  '2027-02-04': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PBD: PLC 2 (MERUNGKAI DSKP)`] },
+  '2027-02-05': { cuti: `CUTI TAMBAHAN KPM TAHUN BARU CINA` },
+  '2027-02-06': { cuti: `CUTI TAHUN BARU CINA` },
+  '2027-02-09': { cuti: `CUTI TAMBAHAN KPM SEMPENA TAHUN BARU CINA` },
+  '2027-02-15': { kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-02-16': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`MESYUARAT AGUNG KELAB PERSATUAN (KP)`] },
+  '2027-02-17': { kokurikulum: [`PERJUMPAAN UB 02`] },
+  '2027-02-18': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 1`] },
+  '2027-02-19': { kurikulum: [`PANITIA S&M: BENGKEL TEKNIK MENJAWAB KERTAS 2 (T5)`], hem: [`PERJUMPAAN MENTOR MENTEE / 2`] },
+  '2027-02-23': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`PERJUMPAAN KP 02`] },
+  '2027-02-24': { kurikulum: [`PANITIA S&M: PENCERAPAN PdPc KITARAN 1`, `PLC PANITIA: PERKONGSIAN AMALAN TERBAIK`], hem: [`PROGRAM BEBAS DENGGI & PELAPORAN`], kokurikulum: [`PERJUMPAAN UB 03`] },
+  '2027-02-25': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 1`] },
+
+  // --- MAC 2027 ---
+  '2027-03-01': { kurikulum: [`MINGGU SAINS DAN MATEMATIK`, `MESYUARAT BIDANG BAHASA KALI KE-2`], hem: [`PELANCARAN SAFE ZONE: MENANGANI BULI DAN SEKSUALITI`] },
+  '2027-03-02': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`MINGGU SAINS DAN MATEMATIK`], hem: [`PENARAFAN PEMBIMBING RAKAN SEBAYA (PRS)`], kokurikulum: [`PERJUMPAAN KP 03`] },
+  '2027-03-03': { kurikulum: [`MINGGU SAINS DAN MATEMATIK`, `PANITIA S&M: LATIH TUBI TOPIKAL T5 (SIRI 1)`, `PERSEDIAAN HARI PI; LAPORAN PENCERAPAN KITARAN 1`], hem: [`PROGRAM SAFE "KITAKAN SAHABAT"`], kokurikulum: [`PERJUMPAAN UB 04`] },
+  '2027-03-04': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`MINGGU SAINS DAN MATEMATIK`, `SANTAPAN BAHASA / 2`] },
+  '2027-03-05': { kurikulum: [`MINGGU SAINS DAN MATEMATIK`], hem: [`KEM BADAN KEPIMPINAN SEKOLAH`] },
+  '2027-03-10': { cuti: `CUTI HARI RAYA PUASA` },
+  '2027-03-15': { kurikulum: [`PENCERAPAN KENDIRI GURU`, `PANITIA S&M: SAMBUTAN HARI PI (KUIZ, HAFAL DIGIT)`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-03-16': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`LATIHAN PENGOSONGAN BANGUNAN`], kokurikulum: [`LATIHAN RUMAH SUKAN`] },
+  '2027-03-17': { kurikulum: [`PANITIA S&M: PBD TEMPOH 1: KEMAS KINI PELAPORAN`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`LATIHAN RUMAH SUKAN`] },
+  '2027-03-18': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 2`] },
+  '2027-03-19': { hem: [`PERJUMPAAN MENTOR MENTEE / 3`] },
+  '2027-03-22': { pengurusan: [`MESYUARAT AJK PIBG`] },
+  '2027-03-23': { cuti: `HARI KEPUTERAAN SULTAN JOHOR` },
+  '2027-03-24': { kurikulum: [`PANITIA S&M: KLINIK SPM SAINS & MATEMATIK (SIRI 1)`], kokurikulum: [`LATIHAN RUMAH SUKAN`] },
+  '2027-03-25': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 3`, `PBD: PLC 4 (4P — PEMENTORAN & PENYELARASAN)`, `UASA: MESYUARAT 1`], kokurikulum: [`LATIHAN RUMAH SUKAN`] },
+  '2027-03-26': { hem: [`LAWATAN JEJAK MENARA GADING (MURID TINGKATAN 5) BERSAMA IPTA`] },
+  '2027-03-30': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`SARINGAN MINDA SIHAT / 1 & PELAPORAN`], kokurikulum: [`ACARA AWAL`] },
+  '2027-03-31': { kurikulum: [`PANITIA S&M: UJIAN PENGESANAN 1 (T5), ANALISIS UJIAN; KEMAS KINI HEADCOUNT`], hem: [`PROGRAM BEBAS DENGGI & PELAPORAN`], kokurikulum: [`ACARA AWAL`] },
+
+  // --- APRIL 2027 ---
+  '2027-04-01': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PENCERAPAN GURU 1`, `EW20 / 3`, `PBD: PLC 5 (4P — PEMENTORAN & PENGESANAN)`], hem: [`SARINGAN MINDA SIHAT & PELAPORAN`] },
+  '2027-04-02': { pengurusan: [`MESYUARAT AGUNG PIBG`], kurikulum: [`PENCERAPAN GURU 1`] },
+  '2027-04-05': { kurikulum: [`PENCERAPAN GURU 1`], hem: [`PSIKOMETRIK & PELAPORAN`] },
+  '2027-04-06': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PENCERAPAN GURU 1`], kokurikulum: [`RAPTAI KEJOHANAN SUKAN`] },
+  '2027-04-07': { pengurusan: [`MESYUARAT AJK PIBG`], kurikulum: [`PENCERAPAN GURU 1`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`PERSEDIAAN KEJOHANAN SUKAN`] },
+  '2027-04-08': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`DIALOG PRESTASI SPM 2026`, `SANTAPAN BAHASA / 4`], hem: [`PSIKOMETRIK & PELAPORAN`], kokurikulum: [`KEJOHANAN SUKAN`] },
+  '2027-04-09': { kurikulum: [`PANITIA S&M: SARINGAN OLIMPIAD MATEMATIK & KUIZ SAINS PERINGKAT SEKOLAH`], hem: [`PERJUMPAAN MENTOR MENTEE / 4`] },
+  '2027-04-12': { kurikulum: [`PENGHANTARAN BUKU NOTA/LATIHAN 1`] },
+  '2027-04-13': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PENGHANTARAN BUKU NOTA/LATIHAN 1`], kokurikulum: [`1M1S (SP02)`] },
+  '2027-04-14': { kurikulum: [`PENGHANTARAN BUKU NOTA/LATIHAN 1`, `PANITIA S&M: PROGRAM BIMBINGAN FIZIK/KIMIA/ADD MATH (GURU CEMERLANG/JURULATIH UTAMA)`], hem: [`PENGURUSAN BENCANA`], kokurikulum: [`PERJUMPAAN KP 04`] },
+  '2027-04-15': { pengurusan: [`MESYUARAT GURU`] },
+  '2027-04-16': { kurikulum: [`PENGHANTARAN BUKU NOTA/LATIHAN 1`] },
+  '2027-04-19': { hem: [`PELANCARAN MINGGU PPDA`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-04-20': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP03)`] },
+  '2027-04-21': { kurikulum: [`PANITIA S&M: ULANGKAJI PRA-PPT, SEMAKAN BUKU LATIHAN KITARAN 2`], hem: [`AKTIVITI MINGGU PPDA`], kokurikulum: [`PERJUMPAAN UB 05`] },
+  '2027-04-22': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 5`, `PANITIA S&M: HARI BUMI: KEMPEN KITAR SEMULA & E-KELESTARIAN`] },
+  '2027-04-23': { hem: [`PENUTUPAN MINGGU PPDA & AMALAN SEKOLAH PENYAYANG: SAMBUTAN HARI LAHIR BULAN 1–5`] },
+  '2027-04-24': { kurikulum: [`PERKAMPUNGAN BAHASA SIRI 1`] },
+  '2027-04-25': { kurikulum: [`PERKAMPUNGAN BAHASA SIRI 1`] },
+  '2027-04-26': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`] },
+  '2027-04-27': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], kokurikulum: [`1M1S (SP04)`] },
+  '2027-04-28': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], hem: [`PROGRAM BEBAS DENGGI & PELAPORAN`], kokurikulum: [`PERJUMPAAN KP 05`] },
+  '2027-04-29': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `EW20 / 5`] },
+
+  // --- MEI 2027 ---
+  '2027-05-03': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `PBD: PENYEMAKAN RPM BIL. 01 / PENYEMAKAN FAIL 4P PANITIA BIL. 01`] },
+  '2027-05-04': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], kokurikulum: [`1M1S (SP05)`] },
+  '2027-05-05': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], kokurikulum: [`PERJUMPAAN UB 06`] },
+  '2027-05-06': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `SANTAPAN BAHASA / 6`] },
+  '2027-05-07': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], hem: [`PERJUMPAAN MENTOR MENTEE / 5`] },
+  '2027-05-10': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `MESYUARAT BIDANG BAHASA KALI KE-3`] },
+  '2027-05-11': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`], kokurikulum: [`1M1S (SP06)`] },
+  '2027-05-12': { kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `GERAK GEMPUR BAHASA MELAYU SPM`], kokurikulum: [`PERJUMPAAN KP 06`] },
+  '2027-05-13': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN PERTENGAHAN TAHUN`, `EW20 / 6`, `PBD: MESYUARAT 2 (PENYELARASAN TPK PERTENGAHAN SESI AKADEMIK)`, `UASA: MESYUARAT 2`] },
+  '2027-05-14': { kurikulum: [`PANITIA S&M: MESYUARAT BIL. 2/2027 (ANALISIS PPT, GPMP, PELAN INTERVENSI)`], hem: [`PELAPORAN DENGGI`] },
+  '2027-05-17': { cuti: `CUTI HARI RAYA KORBAN` },
+  '2027-05-18': { cuti: `CUTI TAMBAHAN KPM SEMPENA HARI RAYA KORBAN` },
+  '2027-05-20': { cuti: `CUTI HARI WESAK` },
+  '2027-05-21': { cuti: `CUTI TAMBAHAN KPM SEMPENA HARI WESAK` },
+
+  // --- JUN 2027 ---
+  '2027-06-07': { cuti: `HARI KEPUTERAAN YDPA` },
+  '2027-06-08': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP07)`] },
+  '2027-06-09': { kurikulum: [`GERAK GEMPUR BAHASA INGGERIS SPM`], kokurikulum: [`PERJUMPAAN UB 07`] },
+  '2027-06-10': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 7`] },
+  '2027-06-11': { kurikulum: [`PANITIA S&M: PELAN INTERVENSI PASCA PPT & KELAS PEMULIHAN`], hem: [`PERJUMPAAN MENTOR MENTEE / 6`] },
+  '2027-06-14': { kurikulum: [`PANITIA S&M: PENCERAPAN PdPc KITARAN 2 BERMULA`], hem: [`SARINGAN MINDA SIHAT / 2 & PELAPORAN`] },
+  '2027-06-15': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP08)`] },
+  '2027-06-16': { kurikulum: [`PELANCARAN BULAN BAHASA`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`PERJUMPAAN KP 07`] },
+  '2027-06-17': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 7`], hem: [`SARINGAN MINDA SIHAT / 2 & PELAPORAN`] },
+  '2027-06-18': { kurikulum: [`PANITIA S&M: GERAK GEMPUR SPM SAINS & MATEMATIK (FASA 1)`], hem: [`PROGRAM KASIH LPPKN`] },
+  '2027-06-21': { kurikulum: [`PELANCARAN "LEAD'S STAR" SMK KAMARUL ARIFFIN (SPM BATCH 10)`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-06-22': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP09)`] },
+  '2027-06-23': { kurikulum: [`PANITIA S&M: MESYUARAT JAWATANKUASA BULAN SAINS & MATEMATIK, AGIHAN TUGAS GURU`], kokurikulum: [`PERJUMPAAN UB 08`] },
+  '2027-06-24': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 8`] },
+  '2027-06-25': { hem: [`MOTIVASI ANJAKAN PARADIGMA MURID TINGKATAN 5`] },
+  '2027-06-29': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP10)`] },
+  '2027-06-30': { kurikulum: [`PANITIA S&M: UJIAN PENGESANAN 2 (T5), HEBAHAN & PENDAFTARAN PERTANDINGAN BULAN S&M`], hem: [`PELAPORAN DENGGI`], kokurikulum: [`PERJUMPAAN KP 08`] },
+
+  // --- JULAI 2027 ---
+  '2027-07-01': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 8`] },
+  '2027-07-02': { hem: [`PERJUMPAAN MENTOR MENTEE`] },
+  '2027-07-05': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 1) — PELANCARAN BULAN S&M (PERHIMPUNAN)`] },
+  '2027-07-06': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 1)`], hem: [`TIRAI SENJA BERSAMA PDRM`], kokurikulum: [`1M1S (SP11)`] },
+  '2027-07-07': { kurikulum: [`MAJLIS PENUTUPAN RASMI BULAN BAHASA`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 1) — PAMERAN "STEM DI SEKITAR KITA"; SOALAN HARIAN SAINS/MATEMATIK`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`PERJUMPAAN UB 09`] },
+  '2027-07-08': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 9`, `PBD: MESYUARAT 3 (DIALOG PRESTASI PERTENGAHAN TAHUN)`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 1)`] },
+  '2027-07-09': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 1)`], hem: [`PERJUMPAAN MENTOR MENTEE / 7`] },
+  '2027-07-12': { kurikulum: [`MINGGU TEKNIK DAN VOKASIONAL`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-07-13': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`MINGGU TEKNIK DAN VOKASIONAL`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 2)`], kokurikulum: [`1M1S (SP12)`] },
+  '2027-07-14': { kurikulum: [`MINGGU TEKNIK DAN VOKASIONAL`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 2) — PERTANDINGAN ROKET AIR & KERETA BELON (T1–T3); SUDOKU & KENKEN; TEKA SILANG KATA SAINS`], kokurikulum: [`PERJUMPAAN KP 09`] },
+  '2027-07-15': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`MINGGU TEKNIK DAN VOKASIONAL`, `EW20 / 9`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 2)`] },
+  '2027-07-16': { kurikulum: [`MINGGU TEKNIK DAN VOKASIONAL`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 2)`] },
+  '2027-07-19': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 3)`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-07-20': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 3)`], kokurikulum: [`1M1S (SP13)`] },
+  '2027-07-21': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 3) — BENGKEL STEM/TVET BERSAMA KOLEJ KOMUNITI SEGAMAT`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`PERJUMPAAN UB 10`] },
+  '2027-07-22': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 10`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 3) — PERTANDINGAN POSTER/INFOGRAFIK SAINS; DEMO "EKSPERIMEN AJAIB"`] },
+  '2027-07-23': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 3)`] },
+  '2027-07-24': { kurikulum: [`PERKAMPUNGAN BAHASA SIRI 2`] },
+  '2027-07-26': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 4)`] },
+  '2027-07-27': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 4)`], kokurikulum: [`1M1S (SP14)`] },
+  '2027-07-28': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 4)`], hem: [`PELAPORAN DENGGI`], kokurikulum: [`PERJUMPAAN KP 10`] },
+  '2027-07-29': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 10`, `PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 4)`] },
+  '2027-07-30': { kurikulum: [`PANITIA S&M: BULAN SAINS & MATEMATIK (MINGGU 4) — KUIZ S&M ANTARA KELAS (AKHIR); KARNIVAL/HARI TERBUKA STEM; MAJLIS PENUTUPAN & HADIAH`] },
+
+  // --- OGOS 2027 ---
+  '2027-08-02': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`] },
+  '2027-08-03': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`], kokurikulum: [`1M1S (SP15)`] },
+  '2027-08-04': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`], kokurikulum: [`PERJUMPAAN UB 11`] },
+  '2027-08-05': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`, `SANTAPAN BAHASA / 11`] },
+  '2027-08-06': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`, `PANITIA S&M: MESYUARAT BIL. 3/2027 (LAPORAN BULAN S&M)`], hem: [`PERJUMPAAN MENTOR MENTEE / 8`] },
+  '2027-08-09': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`] },
+  '2027-08-10': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`], kokurikulum: [`1M1S (SP16)`] },
+  '2027-08-11': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`], kokurikulum: [`PERJUMPAAN KP 11`] },
+  '2027-08-12': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`, `EW20 / 11`] },
+  '2027-08-13': { kurikulum: [`PEPERIKSAAN PERCUBAAN SPM`, `PANITIA S&M: SEMAKAN BUKU LATIHAN KITARAN 3, LAPORAN PENCERAPAN KITARAN 2`] },
+  '2027-08-16': { cuti: `CUTI GANTIAN SAMBUTAN MAULIDURASUL` },
+  '2027-08-17': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP17)`] },
+  '2027-08-18': { kurikulum: [`PANITIA S&M: KLINIK SPM SAINS & MATEMATIK (SIRI 2)`], kokurikulum: [`PERJUMPAAN UB 12`] },
+  '2027-08-19': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 12`] },
+  '2027-08-23': { kurikulum: [`BULAN BIDANG SAINS SOSIAL: PELANCARAN SAMBUTAN BULAN KEMERDEKAAN`] },
+  '2027-08-24': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`AKTIVITI BULAN SAINS SOSIAL`], kokurikulum: [`1M1S (SP18)`] },
+  '2027-08-25': { kurikulum: [`AKTIVITI BULAN SAINS SOSIAL`], kokurikulum: [`PERJUMPAAN KP 12`] },
+  '2027-08-26': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 12`] },
+
+  // --- SEPTEMBER 2027 ---
+  '2027-09-06': { kurikulum: [`AKTIVITI BULAN KEMANUSIAAN`], hem: [`SARINGAN MINDA SIHAT / 3 & PELAPORAN`] },
+  '2027-09-07': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`AKTIVITI BULAN KEMANUSIAAN`], kokurikulum: [`1M1S (SP19)`] },
+  '2027-09-08': { kurikulum: [`AKTIVITI BULAN KEMANUSIAAN`] },
+  '2027-09-09': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 13`, `4P — PEMENTORAN & PENGESANAN`] },
+  '2027-09-10': { hem: [`PERJUMPAAN MENTOR MENTEE / 9`] },
+  '2027-09-14': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`PROGRAM BEBAS DENGGI`], kokurikulum: [`1M1S (SP20)`] },
+  '2027-09-15': { kurikulum: [`PENUTUPAN BULAN KEMERDEKAAN`] },
+  '2027-09-16': { cuti: `CUTI HARI MALAYSIA` },
+  '2027-09-20': { kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-09-21': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP21)`] },
+  '2027-09-23': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`EW20 / 13`] },
+  '2027-09-28': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`RAPTAI HARI Q`] },
+  '2027-09-29': { hem: [`PELAPORAN DENGGI`] },
+  '2027-09-30': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`SANTAPAN BAHASA / 14`], hem: [`JAMUAN BADAN KEPIMPINAN SEKOLAH`], kokurikulum: [`HARI Q`] },
+
+  // --- OKTOBER 2027 ---
+  '2027-10-01': { hem: [`AMALAN SEKOLAH PENYAYANG: SAMBUTAN HARI LAHIR BULAN 6–12`] },
+  '2027-10-04': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`] },
+  '2027-10-05': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`], kokurikulum: [`HARI SUKAN NEGARA (JOM SIHAT)`] },
+  '2027-10-06': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`] },
+  '2027-10-07': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`, `EW20 / 14`, `PBD: MESYUARAT 4 (PENYELARASAN TPK UASA)`] },
+  '2027-10-08': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`, `PANITIA S&M: HEADCOUNT AKHIR & SASARAN GPMP SPM`], hem: [`PERJUMPAAN MENTOR MENTEE / 10`] },
+  '2027-10-11': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`] },
+  '2027-10-12': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`, `PECUTAN AKHIR BAHASA MELAYU SPM`], kokurikulum: [`1M1S (SP22)`] },
+  '2027-10-13': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`, `PANITIA S&M: KEM KECEMERLANGAN / GERAK GEMPUR SPM S&M (FASA 2)`] },
+  '2027-10-14': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`, `SANTAPAN BAHASA / 15`, `PBD: PENYEMAKAN RPM BIL. 02 / PENYEMAKAN FAIL 4P PANITIA`] },
+  '2027-10-15': { kurikulum: [`UASA / PEPERIKSAAN AKHIR TAHUN`], hem: [`SOLAT HAJAT PERDANA DAN RESTU ILMU CALON SPM 2027`] },
+  '2027-10-18': { kurikulum: [`UBBM (SPM)`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-10-19': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`UBBM (SPM)`, `PECUTAN AKHIR BAHASA INGGERIS SPM`], kokurikulum: [`1M1S (SP23)`] },
+  '2027-10-20': { kurikulum: [`UBBM (SPM)`, `PANITIA S&M: KLINIK SPM SAINS & MATEMATIK (TERAKHIR), PENYELARASAN SOALAN & SKEMA`] },
+  '2027-10-21': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`UBBM (SPM)`, `EW20 / 15`, `PENYELARASAN SKOR UASA`] },
+  '2027-10-26': { pengurusan: [`MESYUARAT PENGURUSAN`], hem: [`PELAPORAN DENGGI`], kokurikulum: [`1M1S (SP24)`] },
+  '2027-10-27': { cuti: `CUTI TAMBAHAN KPM SEMPENA HARI DEEPAVALI` },
+  '2027-10-28': { cuti: `CUTI HARI DEEPAVALI` },
+  '2027-10-29': { cuti: `CUTI TAMBAHAN KPM SEMPENA HARI DEEPAVALI` },
+
+  // --- NOVEMBER 2027 ---
+  '2027-11-01': { kurikulum: [`PEPERIKSAAN SPM`, `MESYUARAT BIDANG BAHASA KALI KE-4`], hem: [`SARINGAN MINDA SIHAT / 4 & PELAPORAN`] },
+  '2027-11-02': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PEPERIKSAAN SPM`], kokurikulum: [`1M1S (SP25)`] },
+  '2027-11-03': { kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-04': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-05': { hem: [`PEMULANGAN BUKU TEKS MENENGAH RENDAH`] },
+  '2027-11-08': { kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-09': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PEPERIKSAAN SPM`], hem: [`KEM TITAN`] },
+  '2027-11-10': { kurikulum: [`PEPERIKSAAN SPM`], hem: [`KEM TITAN`] },
+  '2027-11-11': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-12': { hem: [`PEMULANGAN BUKU TEKS MENENGAH ATAS`] },
+  '2027-11-13': { pengurusan: [`HARI KELUARGA SEMEKAR`] },
+  '2027-11-14': { pengurusan: [`HARI KELUARGA SEMEKAR`] },
+  '2027-11-15': { kurikulum: [`PEPERIKSAAN SPM`], hem: [`OUTREACH MURID T1`], kokurikulum: [`PERHIMPUNAN KOKU`] },
+  '2027-11-16': { pengurusan: [`MESYUARAT PENGURUSAN`], kurikulum: [`PEPERIKSAAN SPM`], hem: [`OUTREACH MURID T1`], kokurikulum: [`1M1S (SP26)`] },
+  '2027-11-17': { kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-18': { pengurusan: [`MESYUARAT GURU`], kurikulum: [`PEPERIKSAAN SPM`] },
+  '2027-11-19': { kurikulum: [`PANITIA S&M: MESYUARAT BIL. 4/2027 (POST-MORTEM, PERANCANGAN 2028)`] },
+  '2027-11-23': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP27)`] },
+  '2027-11-24': { kurikulum: [`PANITIA S&M: PERTANDINGAN STEM PASCA PEPERIKSAAN`] },
+  '2027-11-25': { kurikulum: [`HARI KECEMERLANGAN PANITIA`], hem: [`PEMULANGAN BUKU TEKS`] },
+  '2027-11-30': { pengurusan: [`MESYUARAT PENGURUSAN`], kokurikulum: [`1M1S (SP28)`] },
+
+  // --- DISEMBER 2027 ---
+  '2027-12-01': { kurikulum: [`PANITIA S&M: INVENTORI MAKMAL & STOK, LENGKAPKAN FAIL PANITIA & LAPORAN TAHUNAN`] },
+  '2027-12-02': { pengurusan: [`MESYUARAT GURU`] }
+};
+
+// Senarai rujukan penting (Cuti & Peperiksaan) daripada sumber Takwim.pdf
+const HOLIDAY_MILESTONES = [
+  { date: `01 – 03 Jan`, title: `Cuti Akhir Tahun 2026`, sub: `Sehingga 03 Januari 2027 (Pendaftaran pelajar 2 Jan)` },
+  { date: `22 Jan (Jum)`, title: `Cuti Hari Thaipusam`, sub: `Cuti Umum (MG 3)` },
+  { date: `05 – 09 Feb`, title: `Cuti Tahun Baru Cina & Cuti Tambahan KPM`, sub: `5 Feb (Cuti Tambahan KPM), 6 Feb (Tahun Baru Cina), 9 Feb (Cuti Tambahan KPM)` },
+  { date: `08 – 14 Mac`, title: `Minggu Cuti Persekolahan (Tiada MG)`, sub: `Termasuk Cuti Hari Raya Puasa pada 10 Mac (Rabu)` },
+  { date: `23 Mac (Sel)`, title: `Hari Keputeraan Sultan Johor`, sub: `Cuti Negeri Johor (MG 11)` },
+  { date: `17 – 21 Mei`, title: `Hari Raya Korban & Hari Wesak`, sub: `17 Mei (Raya Korban), 18 Mei (Tambahan KPM), 20 Mei (Wesak), 21 Mei (Tambahan KPM)` },
+  { date: `24 Mei – 06 Jun`, title: `Minggu Cuti Pertengahan Tahun (Tiada MG)`, sub: `Dua minggu tanpa sesi persekolahan dalam takwim` },
+  { date: `07 Jun (Isn)`, title: `Hari Keputeraan YDPA`, sub: `Cuti Umum (MG 20)` },
+  { date: `16 Ogos (Isn)`, title: `Cuti Gantian Sambutan Maulidurasul`, sub: `Cuti Umum (MG 30)` },
+  { date: `30 Ogos – 05 Sep`, title: `Minggu Cuti Persekolahan (Tiada MG)`, sub: `Satu minggu tanpa nombor minggu persekolahan` },
+  { date: `16 Sep (Kha)`, title: `Cuti Hari Malaysia`, sub: `Cuti Umum (MG 33)` },
+  { date: `27 – 29 Okt`, title: `Cuti Hari Deepavali & Cuti Tambahan KPM`, sub: `27 Okt (Tambahan KPM), 28 Okt (Deepavali), 29 Okt (Tambahan KPM)` },
+  { date: `06 – 31 Dis`, title: `Cuti Akhir Tahun 2027 (Tiada MG)`, sub: `Selepas berakhirnya Minggu Persekolahan ke-44` }
+];
+
+const EXAM_MILESTONES = [
+  { date: `20 Jan (Rab)`, title: `Ujian Diagnostik Sains & Matematik T1–T5`, sub: `Kurikulum · Panitia S&M (MG 3)` },
+  { date: `21 Jan (Kha)`, title: `Dialog Prestasi UASA 2026 (PBD Mesyuarat 1)`, sub: `Kurikulum · PBD (MG 3)` },
+  { date: `31 Mac (Rab)`, title: `Ujian Pengesanan 1 (Tingkatan 5)`, sub: `Kurikulum · Analisis ujian & kemas kini Headcount (MG 12)` },
+  { date: `08 Apr (Kha)`, title: `Dialog Prestasi SPM 2026`, sub: `Kurikulum (MG 13)` },
+  { date: `26 Apr – 13 Mei`, title: `Peperiksaan Pertengahan Tahun (PPT)`, sub: `Berlangsung sepanjang MG 16, MG 17 & MG 18` },
+  { date: `30 Jun (Rab)`, title: `Ujian Pengesanan 2 (Tingkatan 5)`, sub: `Kurikulum · Panitia S&M (MG 23)` },
+  { date: `08 Jul (Kha)`, title: `Dialog Prestasi Pertengahan Tahun (PBD Mesyuarat 3)`, sub: `Kurikulum · PBD (MG 24)` },
+  { date: `02 – 13 Ogos`, title: `Peperiksaan Percubaan SPM`, sub: `Berlangsung sepanjang MG 28 & MG 29` },
+  { date: `04 – 15 Okt`, title: `UASA / Peperiksaan Akhir Tahun`, sub: `Berlangsung sepanjang MG 36 & MG 37` },
+  { date: `18 – 21 Okt`, title: `UBBM (SPM) & Penyelarasan Skor UASA`, sub: `Kurikulum (MG 38)` },
+  { date: `01 – 18 Nov`, title: `Peperiksaan SPM 2027`, sub: `Berlangsung sepanjang MG 40, MG 41 & MG 42` }
+];
+
+// Bina dataset 365 hari kalendar 2027
+function buildYearDataset() {
+  const days = [];
+  const start = new Date(2027, 0, 1);
+  for (let i = 0; i < 365; i++) {
+    const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const yyyy = dt.getFullYear();
+    const mm = String(dt.getMonth() + 1).padStart(2, `0`);
+    const dd = String(dt.getDate()).padStart(2, `0`);
+    const iso = `${yyyy}-${mm}-${dd}`;
+    const dow = dt.getDay(); // 0=Ahad .. 6=Sabtu
+
+    let mg = null;
+    for (let r = 0; r < MG_RANGES.length; r++) {
+      if (iso >= MG_RANGES[r].start && iso <= MG_RANGES[r].end) {
+        mg = MG_RANGES[r].mg;
+        break;
+      }
+    }
+
+    let recessLabel = ``;
+    for (let b = 0; b < RECESS_BLOCKS.length; b++) {
+      if (iso >= RECESS_BLOCKS[b].start && iso <= RECESS_BLOCKS[b].end) {
+        recessLabel = RECESS_BLOCKS[b].label;
+        break;
+      }
+    }
+
+    const ev = RAW_EVENTS[iso] || {};
+    const pengurusan = ev.pengurusan ? ev.pengurusan.slice() : [];
+    const kurikulum = ev.kurikulum ? ev.kurikulum.slice() : [];
+    const hem = ev.hem ? ev.hem.slice() : [];
+    const kokurikulum = ev.kokurikulum ? ev.kokurikulum.slice() : [];
+    const cuti = ev.cuti || ``;
+
+    const totalEvents = pengurusan.length + kurikulum.length + hem.length + kokurikulum.length;
+    const hasContent = totalEvents > 0 || cuti.length > 0;
+
+    days.push({
+      iso: iso,
+      year: yyyy,
+      month: dt.getMonth(), // 0..11
+      day: dt.getDate(),
+      dow: dow,
+      dayName: DAY_NAMES_FULL[dow],
+      dayCode: DAY_CODES[dow],
+      mg: mg,
+      recessLabel: recessLabel,
+      pengurusan: pengurusan,
+      kurikulum: kurikulum,
+      hem: hem,
+      kokurikulum: kokurikulum,
+      cuti: cuti,
+      totalEvents: totalEvents,
+      hasContent: hasContent
+    });
+  }
+  return days;
+}
+
+const ALL_DAYS = buildYearDataset();
+
+// =========================================================================
+// 2. KEADAAN APLIKASI (STATE)
+// =========================================================================
+const appState = {
+  searchQuery: ``,
+  selectedMonth: `all`,       // 'all' atau 0..11 (string/number)
+  selectedDomain: `all`,      // 'all' | 'pengurusan' | 'kurikulum' | 'hem' | 'kokurikulum' | 'cuti'
+  activePreset: ``,           // '' | 'exam' | 'sm' | 'pbd' | 'bookmarked'
+  showEmptyDays: false,
+  viewMode: `table`,          // 'table' | 'calendar'
+  calendarMonth: 0,           // 0..11 untuk paparan kalendar
+  selectedIso: `2027-01-04`,  // tarikh terpilih pada inspektor kalendar
+  milestoneTab: `cuti`,       // 'cuti' | 'exam'
+  bookmarkedDates: []         // senarai ISO tarikh yang ditanda guru
+};
+
+let monthlyChartInstance = null;
+
+// =========================================================================
+// 3. PENYELIAAN KEADAAN (notebookAppApi PERSISTENCE)
+// =========================================================================
+async function loadPersistedState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.bookmarkedDates)) {
+          appState.bookmarkedDates = saved.bookmarkedDates.filter(function(d) {
+            return typeof d === `string`;
+          });
+        }
+        if (saved.selectedMonth !== undefined) {
+          appState.selectedMonth = saved.selectedMonth;
+          if (saved.selectedMonth !== `all`) {
+            appState.calendarMonth = Number(saved.selectedMonth) || 0;
+          }
+        }
+        if (typeof saved.selectedDomain === `string`) {
+          appState.selectedDomain = saved.selectedDomain;
+        }
+        if (saved.viewMode === `table` || saved.viewMode === `calendar`) {
+          appState.viewMode = saved.viewMode;
+        }
+        if (typeof saved.selectedIso === `string`) {
+          appState.selectedIso = saved.selectedIso;
+        }
+      }
+    }
+  } catch (err) {
+    // Abaikan ralat shim jika dibuka secara terus di pelayar biasa
+  }
+}
+
+async function savePersistedState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState({
+        bookmarkedDates: appState.bookmarkedDates,
+        selectedMonth: appState.selectedMonth,
+        selectedDomain: appState.selectedDomain,
+        viewMode: appState.viewMode,
+        selectedIso: appState.selectedIso
+      });
+    }
+  } catch (err) {
+    // Abaikan jika di luar persekitaran NotebookLM
+  }
+}
+
+// =========================================================================
+// 4. LOGIK TAPISAN & CARIAN
+// =========================================================================
+function matchesPreset(dayObj, preset) {
+  if (!preset) return true;
+  if (preset === `bookmarked`) {
+    return appState.bookmarkedDates.indexOf(dayObj.iso) !== -1;
+  }
+  const combined = dayObj.pengurusan.concat(dayObj.kurikulum, dayObj.hem, dayObj.kokurikulum).join(` `).toLowerCase();
+  if (preset === `exam`) {
+    return /peperiksaan|ujian|uasa|ubbm|diagnostik|percubaan|spm/.test(combined);
+  }
+  if (preset === `sm`) {
+    return /panitia s&m|sains & matematik|sains dan matematik|hari pi|stem|klinik matematik/.test(combined);
+  }
+  if (preset === `pbd`) {
+    return /\bpbd\b|\bplc\b|pencerapan|4p|rpm/.test(combined);
+  }
+  return true;
+}
+
+function matchesDomain(dayObj, domain) {
+  if (domain === `all`) return true;
+  if (domain === `pengurusan`) return dayObj.pengurusan.length > 0;
+  if (domain === `kurikulum`) return dayObj.kurikulum.length > 0;
+  if (domain === `hem`) return dayObj.hem.length > 0;
+  if (domain === `kokurikulum`) return dayObj.kokurikulum.length > 0;
+  if (domain === `cuti`) return dayObj.cuti.length > 0 || dayObj.recessLabel.length > 0;
+  return true;
+}
+
+function matchesSearch(dayObj, q) {
+  if (!q) return true;
+  const needle = q.toLowerCase().trim();
+  if (!needle) return true;
+  const mgText = dayObj.mg ? `mg ${dayObj.mg} minggu ${dayObj.mg}` : `tiada mg cuti penggal`;
+  const dateText = `${dayObj.day} ${MONTH_NAMES[dayObj.month]} ${dayObj.dayName}`.toLowerCase();
+  const haystack = [
+    dateText,
+    mgText,
+    dayObj.cuti,
+    dayObj.recessLabel,
+    dayObj.pengurusan.join(` `),
+    dayObj.kurikulum.join(` `),
+    dayObj.hem.join(` `),
+    dayObj.kokurikulum.join(` `)
+  ].join(` `).toLowerCase();
+  return haystack.indexOf(needle) !== -1;
+}
+
+function getFilteredDays() {
+  return ALL_DAYS.filter(function(dayObj) {
+    if (appState.selectedMonth !== `all` && dayObj.month !== Number(appState.selectedMonth)) {
+      return false;
+    }
+    if (!matchesDomain(dayObj, appState.selectedDomain)) {
+      return false;
+    }
+    if (!matchesPreset(dayObj, appState.activePreset)) {
+      return false;
+    }
+    if (!matchesSearch(dayObj, appState.searchQuery)) {
+      return false;
+    }
+    const isFiltering = appState.searchQuery.trim() !== `` ||
+      appState.selectedDomain !== `all` ||
+      appState.activePreset !== ``;
+    if (!appState.showEmptyDays && !dayObj.hasContent && !isFiltering) {
+      return false;
+    }
+    return true;
+  });
+}
+
+// =========================================================================
+// 5. KIRAAN STATISTIK & CARTA BULANAN
+// =========================================================================
+function computeSummaryStats() {
+  let activeDays = 0;
+  let totalEvents = 0;
+  let holidayDays = 0;
+  let countPeng = 0;
+  let countKur = 0;
+  let countHem = 0;
+  let countKoku = 0;
+  let countCuti = 0;
+
+  const perMonth = [];
+  for (let m = 0; m < 12; m++) {
+    perMonth.push({ pengurusan: 0, kurikulum: 0, hem: 0, kokurikulum: 0, cuti: 0 });
+  }
+
+  for (let i = 0; i < ALL_DAYS.length; i++) {
+    const d = ALL_DAYS[i];
+    if (d.hasContent) activeDays++;
+    if (d.cuti) {
+      holidayDays++;
+      countCuti++;
+      perMonth[d.month].cuti += 1;
+    }
+    countPeng += d.pengurusan.length;
+    countKur += d.kurikulum.length;
+    countHem += d.hem.length;
+    countKoku += d.kokurikulum.length;
+
+    perMonth[d.month].pengurusan += d.pengurusan.length;
+    perMonth[d.month].kurikulum += d.kurikulum.length;
+    perMonth[d.month].hem += d.hem.length;
+    perMonth[d.month].kokurikulum += d.kokurikulum.length;
+  }
+
+  totalEvents = countPeng + countKur + countHem + countKoku;
+
+  return {
+    activeDays: activeDays,
+    totalEvents: totalEvents,
+    holidayDays: holidayDays,
+    countPeng: countPeng,
+    countKur: countKur,
+    countHem: countHem,
+    countKoku: countKoku,
+    countCuti: countCuti,
+    perMonth: perMonth
+  };
+}
+
+function renderSummaryCardsAndChart() {
+  const stats = computeSummaryStats();
+
+  const elActive = document.getElementById(`kpi-active-days`);
+  if (elActive) elActive.textContent = String(stats.activeDays);
+
+  const elEvents = document.getElementById(`kpi-total-events`);
+  if (elEvents) elEvents.textContent = String(stats.totalEvents);
+
+  const elHol = document.getElementById(`kpi-holidays`);
+  if (elHol) elHol.textContent = String(stats.holidayDays);
+
+  const elCP = document.getElementById(`count-pengurusan`);
+  const elCK = document.getElementById(`count-kurikulum`);
+  const elCH = document.getElementById(`count-hem`);
+  const elCKo = document.getElementById(`count-kokurikulum`);
+  const elCC = document.getElementById(`count-cuti`);
+  if (elCP) elCP.textContent = String(stats.countPeng);
+  if (elCK) elCK.textContent = String(stats.countKur);
+  if (elCH) elCH.textContent = String(stats.countHem);
+  if (elCKo) elCKo.textContent = String(stats.countKoku);
+  if (elCC) elCC.textContent = String(stats.countCuti);
+
+  // Bina carta Chart.js menggunakan token CSS :root
+  const canvas = document.getElementById(`monthly-chart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  const styles = getComputedStyle(document.documentElement);
+  const cData1 = styles.getPropertyValue(`--data-1`).trim();
+  const cData2 = styles.getPropertyValue(`--data-2`).trim();
+  const cData3 = styles.getPropertyValue(`--data-3`).trim();
+  const cData4 = styles.getPropertyValue(`--data-4`).trim();
+  const cError = styles.getPropertyValue(`--error`).trim();
+  const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+  const cText = styles.getPropertyValue(`--on-surface-variant`).trim();
+  const cInk = styles.getPropertyValue(`--on-surface`).trim();
+
+  if (monthlyChartInstance) {
+    monthlyChartInstance.destroy();
+  }
+
+  monthlyChartInstance = new Chart(canvas.getContext(`2d`), {
+    type: `bar`,
+    data: {
+      labels: MONTH_SHORT,
+      datasets: [
+        {
+          label: `Pengurusan`,
+          data: stats.perMonth.map(function(m) { return m.pengurusan; }),
+          backgroundColor: cData1,
+          borderRadius: 1
+        },
+        {
+          label: `Kurikulum`,
+          data: stats.perMonth.map(function(m) { return m.kurikulum; }),
+          backgroundColor: cData2,
+          borderRadius: 1
+        },
+        {
+          label: `Hal Ehwal Murid`,
+          data: stats.perMonth.map(function(m) { return m.hem; }),
+          backgroundColor: cData3,
+          borderRadius: 1
+        },
+        {
+          label: `Kokurikulum`,
+          data: stats.perMonth.map(function(m) { return m.kokurikulum; }),
+          backgroundColor: cData4,
+          borderRadius: 1
+        },
+        {
+          label: `Cuti Umum / KPM`,
+          data: stats.perMonth.map(function(m) { return m.cuti; }),
+          backgroundColor: cError,
+          borderRadius: 1
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: function(evt, elements) {
+        if (elements && elements.length > 0) {
+          const monthIdx = elements[0].index;
+          selectMonth(String(monthIdx));
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: cInk,
+          titleFont: { family: `Inter`, size: 12, weight: `600` },
+          bodyFont: { family: `Inter`, size: 12 },
+          padding: 10,
+          cornerRadius: 2
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          grid: { display: false },
+          ticks: {
+            color: cText,
+            font: { family: `Inter`, size: 11, weight: `600` }
+          }
+        },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          grid: { color: cGrid, lineWidth: 1 },
+          border: { display: false },
+          ticks: {
+            color: cText,
+            precision: 0,
+            font: { family: `Inter`, size: 11 }
+          }
+        }
+      }
+    }
+  });
+}
+
+// =========================================================================
+// 6. PAPARAN JADUAL, KALENDAR, MILESTONE & INSPEKTOR
+// =========================================================================
+function renderMilestoneList() {
+  const listEl = document.getElementById(`milestone-list`);
+  const btnCuti = document.getElementById(`tab-btn-cuti`);
+  const btnExam = document.getElementById(`tab-btn-exam`);
+  if (!listEl) return;
+
+  const isCuti = appState.milestoneTab === `cuti`;
+  if (btnCuti) btnCuti.setAttribute(`aria-selected`, isCuti ? `true` : `false`);
+  if (btnExam) btnExam.setAttribute(`aria-selected`, isCuti ? `false` : `true`);
+
+  const items = isCuti ? HOLIDAY_MILESTONES : EXAM_MILESTONES;
+  listEl.innerHTML = items.map(function(item) {
+    const dateClass = isCuti ? `milestone-date is-holiday` : `milestone-date`;
+    return `<li class="milestone-item">
+      <span class="${dateClass}">${escapeHtml(item.date)}</span>
+      <div class="milestone-text">
+        ${escapeHtml(item.title)}
+        <span class="milestone-sub">${escapeHtml(item.sub)}</span>
+      </div>
+    </li>`;
+  }).join(``);
+}
+
+function renderMonthStrip() {
+  const strip = document.getElementById(`month-strip`);
+  if (!strip) return;
+
+  let html = `<button type="button" class="month-btn ${appState.selectedMonth === `all` ? `active` : ``}" onclick="selectMonth('all')">Semua</button>`;
+  for (let m = 0; m < 12; m++) {
+    const isActive = String(appState.selectedMonth) === String(m);
+    html += `<button type="button" class="month-btn ${isActive ? `active` : ``}" onclick="selectMonth('${m}')">${MONTH_SHORT[m]}</button>`;
+  }
+  strip.innerHTML = html;
+}
+
+function syncControlsUI() {
+  const sel = document.getElementById(`month-select`);
+  if (sel) sel.value = String(appState.selectedMonth);
+
+  const inp = document.getElementById(`search-input`);
+  if (inp && inp.value !== appState.searchQuery) {
+    inp.value = appState.searchQuery;
+  }
+
+  const chk = document.getElementById(`toggle-empty-days`);
+  if (chk) chk.checked = appState.showEmptyDays;
+
+  const chips = document.querySelectorAll(`.filter-chip`);
+  for (let i = 0; i < chips.length; i++) {
+    const chip = chips[i];
+    if (chip.getAttribute(`data-domain`) === appState.selectedDomain) {
+      chip.classList.add(`active`);
+    } else {
+      chip.classList.remove(`active`);
+    }
+  }
+
+  const presets = document.querySelectorAll(`.preset-btn`);
+  for (let i = 0; i < presets.length; i++) {
+    const p = presets[i];
+    if (p.getAttribute(`data-preset`) === appState.activePreset) {
+      p.classList.add(`active`);
+    } else {
+      p.classList.remove(`active`);
+    }
+  }
+
+  const bCount = appState.bookmarkedDates.length;
+  const elH = document.getElementById(`header-bookmark-count`);
+  const elP = document.getElementById(`preset-bookmark-count`);
+  if (elH) elH.textContent = `${bCount} Tarikh`;
+  if (elP) elP.textContent = String(bCount);
+
+  const btnTable = document.getElementById(`view-btn-table`);
+  const btnCal = document.getElementById(`view-btn-calendar`);
+  const tableBox = document.getElementById(`table-view-container`);
+  const calBox = document.getElementById(`calendar-view-container`);
+
+  if (appState.viewMode === `table`) {
+    if (btnTable) btnTable.classList.add(`active`);
+    if (btnCal) btnCal.classList.remove(`active`);
+    if (tableBox) tableBox.classList.remove(`hidden`);
+    if (calBox) calBox.classList.add(`hidden`);
+  } else {
+    if (btnTable) btnTable.classList.remove(`active`);
+    if (btnCal) btnCal.classList.add(`active`);
+    if (tableBox) tableBox.classList.add(`hidden`);
+    if (calBox) calBox.classList.remove(`hidden`);
+  }
+
+  renderMonthStrip();
+}
+
+function renderDomainCell(items, domainClass) {
+  if (!items || items.length === 0) {
+    return `<span class="empty-cell">—</span>`;
+  }
+  return `<div class="event-stack">` + items.map(function(txt) {
+    return `<div class="event-entry ${domainClass}">${escapeHtml(txt)}</div>`;
+  }).join(``) + `</div>`;
+}
+
+function renderTableView(filteredDays) {
+  const tbody = document.getElementById(`takwim-tbody`);
+  const shell = document.getElementById(`table-shell`);
+  const emptyBox = document.getElementById(`table-empty-state`);
+  if (!tbody || !shell || !emptyBox) return;
+
+  if (filteredDays.length === 0) {
+    shell.classList.add(`hidden`);
+    emptyBox.classList.remove(`hidden`);
+    tbody.innerHTML = ``;
+    return;
+  }
+
+  shell.classList.remove(`hidden`);
+  emptyBox.classList.add(`hidden`);
+
+  const rowsHtml = filteredDays.map(function(d) {
+    const isSaved = appState.bookmarkedDates.indexOf(d.iso) !== -1;
+    let rowClass = ``;
+    if (d.cuti) {
+      rowClass = `is-holiday-row`;
+    } else if (!d.mg && d.recessLabel) {
+      rowClass = `is-recess-row`;
+    }
+
+    const mgHtml = d.mg
+      ? `<span class="mg-badge">MG ${d.mg}</span>`
+      : `<span class="mg-recess">—</span>`;
+
+    let statusTag = ``;
+    if (d.cuti) {
+      statusTag = `<span class="holiday-banner">${escapeHtml(d.cuti)}</span>`;
+    } else if (d.recessLabel && !d.mg) {
+      statusTag = `<span class="recess-note">${escapeHtml(d.recessLabel)}</span>`;
+    }
+
+    const starChar = isSaved ? `★` : `☆`;
+    const starLabel = isSaved ? `Buang tanda untuk ${d.iso}` : `Tanda tarikh ${d.iso}`;
+
+    return `<tr class="${rowClass}">
+      <td class="col-date">
+        <span class="date-main">${d.day} ${MONTH_SHORT[d.month]} 2027</span>
+        <span class="date-day">${d.dayName} (${d.dayCode})</span>
+        ${statusTag}
+      </td>
+      <td class="col-mg">${mgHtml}</td>
+      <td class="col-domain">${renderDomainCell(d.pengurusan, `domain-pengurusan`)}</td>
+      <td class="col-domain">${renderDomainCell(d.kurikulum, `domain-kurikulum`)}</td>
+      <td class="col-domain">${renderDomainCell(d.hem, `domain-hem`)}</td>
+      <td class="col-domain">${renderDomainCell(d.kokurikulum, `domain-kokurikulum`)}</td>
+      <td class="col-action">
+        <button type="button" class="bookmark-btn ${isSaved ? `saved` : ``}" aria-label="${escapeHtml(starLabel)}" title="${escapeHtml(starLabel)}" onclick="toggleBookmark('${d.iso}')">${starChar}</button>
+      </td>
+    </tr>`;
+  }).join(``);
+
+  tbody.innerHTML = rowsHtml;
+}
+
+function renderCalendarView(filteredDays) {
+  const grid = document.getElementById(`calendar-grid`);
+  const heading = document.getElementById(`calendar-month-heading`);
+  if (!grid || !heading) return;
+
+  const m = appState.calendarMonth;
+  heading.textContent = `${MONTH_NAMES[m]} 2027`;
+
+  // Bina peta tarikh yang melepasi tapisan semasa untuk sorotan kalendar
+  const filteredSet = {};
+  for (let i = 0; i < filteredDays.length; i++) {
+    filteredSet[filteredDays[i].iso] = true;
+  }
+
+  const dowHeaders = [`Isn`, `Sel`, `Rab`, `Kha`, `Jum`, `Sab`, `Ahd`];
+  let html = dowHeaders.map(function(h) {
+    return `<div class="cal-dow" role="columnheader">${h}</div>`;
+  }).join(``);
+
+  const monthDays = ALL_DAYS.filter(function(d) { return d.month === m; });
+  // Tukar getDay() (0=Ahad, 1=Isnin..6=Sabtu) ke indeks Isnin=0..Ahad=6
+  const firstDowMon = (monthDays[0].dow + 6) % 7;
+
+  for (let pad = 0; pad < firstDowMon; pad++) {
+    html += `<div class="cal-cell is-empty-pad" aria-hidden="true"></div>`;
+  }
+
+  for (let i = 0; i < monthDays.length; i++) {
+    const d = monthDays[i];
+    const isMatched = Boolean(filteredSet[d.iso]);
+    const isSelected = appState.selectedIso === d.iso;
+    const isSaved = appState.bookmarkedDates.indexOf(d.iso) !== -1;
+
+    let cls = `cal-cell`;
+    if (d.cuti) cls += ` is-holiday`;
+    else if (!d.mg && d.recessLabel) cls += ` is-recess`;
+    if (isSelected) cls += ` is-selected`;
+
+    const mgTag = (d.mg && (d.dow === 1 || d.day === 1))
+      ? `<span class="cal-mg-tag">MG ${d.mg}</span>`
+      : (isSaved ? `<span class="cal-mg-tag">★</span>` : ``);
+
+    // Hadkan label ringkas agar grid kekal kemas
+    const tags = [];
+    if (isMatched) {
+      if (d.cuti) tags.push(`<span class="cal-mini-tag t-cuti">${escapeHtml(d.cuti)}</span>`);
+      if (d.pengurusan.length) tags.push(`<span class="cal-mini-tag t-pengurusan">${escapeHtml(d.pengurusan[0])}</span>`);
+      if (d.kurikulum.length) tags.push(`<span class="cal-mini-tag t-kurikulum">${escapeHtml(d.kurikulum[0])}</span>`);
+      if (d.hem.length) tags.push(`<span class="cal-mini-tag t-hem">${escapeHtml(d.hem[0])}</span>`);
+      if (d.kokurikulum.length) tags.push(`<span class="cal-mini-tag t-kokurikulum">${escapeHtml(d.kokurikulum[0])}</span>`);
+    }
+
+    const totalShown = tags.length;
+    const visibleTags = tags.slice(0, 3).join(``);
+    const extraCount = totalShown > 3 ? `<span class="cal-mini-tag t-pengurusan">+${totalShown - 3} lagi</span>` : ``;
+    const mobileCount = d.totalEvents + (d.cuti ? 1 : 0);
+
+    html += `<button type="button" class="${cls}" style="${isMatched ? `` : `opacity: 0.45;`}" onclick="selectCalendarDay('${d.iso}')" aria-label="${d.day} ${MONTH_NAMES[m]} 2027, ${mobileCount} catatan">
+      <div class="cal-cell-top">
+        <span class="cal-day-num">${d.day}</span>
+        ${mgTag}
+      </div>
+      <div class="cal-dots" data-count="${mobileCount > 0 ? mobileCount + ` akt` : ``}">
+        ${visibleTags}${extraCount}
+      </div>
+    </button>`;
+  }
+
+  // Pad hujung bulan supaya grid lengkap
+  const totalCells = firstDowMon + monthDays.length;
+  const rem = totalCells % 7;
+  if (rem !== 0) {
+    for (let p = 0; p < 7 - rem; p++) {
+      html += `<div class="cal-cell is-empty-pad" aria-hidden="true"></div>`;
+    }
+  }
+
+  grid.innerHTML = html;
+  renderDayInspector();
+}
+
+function renderDayInspector() {
+  const inspector = document.getElementById(`day-inspector`);
+  if (!inspector) return;
+
+  let d = ALL_DAYS.find(function(item) { return item.iso === appState.selectedIso; });
+  if (!d || d.month !== appState.calendarMonth) {
+    d = ALL_DAYS.find(function(item) { return item.month === appState.calendarMonth && item.hasContent; }) ||
+        ALL_DAYS.find(function(item) { return item.month === appState.calendarMonth; });
+    if (d) appState.selectedIso = d.iso;
+  }
+  if (!d) return;
+
+  const isSaved = appState.bookmarkedDates.indexOf(d.iso) !== -1;
+  const mgText = d.mg ? `Minggu Persekolahan ${d.mg}` : (d.recessLabel || `Tiada Minggu Persekolahan`);
+
+  let bodyHtml = ``;
+  if (d.cuti) {
+    bodyHtml += `<div class="inspector-section">
+      <p class="inspector-section-title">Status Cuti / Hari Pelepasan</p>
+      <span class="holiday-banner">${escapeHtml(d.cuti)}</span>
+    </div>`;
+  }
+  if (d.pengurusan.length) {
+    bodyHtml += `<div class="inspector-section">
+      <p class="inspector-section-title">Pengurusan</p>
+      ${renderDomainCell(d.pengurusan, `domain-pengurusan`)}
+    </div>`;
+  }
+  if (d.kurikulum.length) {
+    bodyHtml += `<div class="inspector-section">
+      <p class="inspector-section-title">Kurikulum</p>
+      ${renderDomainCell(d.kurikulum, `domain-kurikulum`)}
+    </div>`;
+  }
+  if (d.hem.length) {
+    bodyHtml += `<div class="inspector-section">
+      <p class="inspector-section-title">Hal Ehwal Murid (HEM)</p>
+      ${renderDomainCell(d.hem, `domain-hem`)}
+    </div>`;
+  }
+  if (d.kokurikulum.length) {
+    bodyHtml += `<div class="inspector-section">
+      <p class="inspector-section-title">Kokurikulum</p>
+      ${renderDomainCell(d.kokurikulum, `domain-kokurikulum`)}
+    </div>`;
+  }
+  if (!d.hasContent) {
+    bodyHtml = `<p style="color: var(--on-surface-variant); margin: var(--space-md) 0;">Tiada aktiviti atau mesyuarat dijadualkan pada tarikh ini dalam Takwim Induk 2027.</p>`;
+  }
+
+  inspector.innerHTML = `
+    <div class="inspector-header">
+      <div>
+        <h3 class="inspector-date">${d.day} ${MONTH_NAMES[d.month]} 2027</h3>
+        <div class="inspector-sub">${d.dayName} · ${escapeHtml(mgText)}</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="toggleBookmark('${d.iso}')">
+        ${isSaved ? `★ Ditanda` : `☆ Tanda Tarikh`}
+      </button>
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+function renderAll() {
+  syncControlsUI();
+  const filteredDays = getFilteredDays();
+
+  let eventCount = 0;
+  for (let i = 0; i < filteredDays.length; i++) {
+    eventCount += filteredDays[i].totalEvents + (filteredDays[i].cuti ? 1 : 0);
+  }
+
+  const summaryEl = document.getElementById(`results-summary`);
+  if (summaryEl) {
+    const monthLabel = appState.selectedMonth === `all`
+      ? `sepanjang tahun 2027`
+      : `bulan ${MONTH_NAMES[Number(appState.selectedMonth)]} 2027`;
+    summaryEl.innerHTML = `Memaparkan <strong>${filteredDays.length}</strong> hari dan <strong>${eventCount}</strong> catatan takwim bagi ${monthLabel}.`;
+  }
+
+  if (appState.viewMode === `table`) {
+    renderTableView(filteredDays);
+  } else {
+    renderCalendarView(filteredDays);
+  }
+}
+
+// =========================================================================
+// 7. PENGENDALI INTERAKSI PENGGUNA (HOISTED FUNCTIONS)
+// =========================================================================
+function onSearchInput(val) {
+  appState.searchQuery = val || ``;
+  renderAll();
+}
+
+function onMonthSelect(val) {
+  selectMonth(val);
+}
+
+function selectMonth(val) {
+  appState.selectedMonth = val;
+  if (val !== `all`) {
+    appState.calendarMonth = Number(val);
+  }
+  savePersistedState();
+  renderAll();
+}
+
+function setDomainFilter(domain) {
+  appState.selectedDomain = domain;
+  savePersistedState();
+  renderAll();
+}
+
+function togglePreset(preset) {
+  appState.activePreset = (appState.activePreset === preset) ? `` : preset;
+  renderAll();
+}
+
+function onToggleEmptyDays(checked) {
+  appState.showEmptyDays = Boolean(checked);
+  renderAll();
+}
+
+function setViewMode(mode) {
+  appState.viewMode = mode;
+  if (mode === `calendar` && appState.selectedMonth !== `all`) {
+    appState.calendarMonth = Number(appState.selectedMonth);
+  }
+  savePersistedState();
+  renderAll();
+}
+
+function stepCalendarMonth(delta) {
+  let next = appState.calendarMonth + delta;
+  if (next < 0) next = 11;
+  if (next > 11) next = 0;
+  appState.calendarMonth = next;
+  if (appState.selectedMonth !== `all`) {
+    appState.selectedMonth = String(next);
+  }
+  savePersistedState();
+  renderAll();
+}
+
+function selectCalendarDay(iso) {
+  appState.selectedIso = iso;
+  savePersistedState();
+  renderCalendarView(getFilteredDays());
+}
+
+function toggleBookmark(iso) {
+  const idx = appState.bookmarkedDates.indexOf(iso);
+  if (idx === -1) {
+    appState.bookmarkedDates.push(iso);
+    showFeedback(`Tarikh ${iso} telah ditambah ke senarai tanda guru.`);
+  } else {
+    appState.bookmarkedDates.splice(idx, 1);
+    showFeedback(`Tarikh ${iso} telah dikeluarkan daripada senarai tanda.`);
+  }
+  savePersistedState();
+  renderAll();
+}
+
+function switchMilestoneTab(tab) {
+  appState.milestoneTab = tab;
+  renderMilestoneList();
+}
+
+function resetFilters() {
+  appState.searchQuery = ``;
+  appState.selectedMonth = `all`;
+  appState.selectedDomain = `all`;
+  appState.activePreset = ``;
+  appState.showEmptyDays = false;
+  savePersistedState();
+  showFeedback(`Semua penapis carian telah diset semula.`);
+  renderAll();
+}
+
+function exportFilteredCsv() {
+  const rows = getFilteredDays();
+  if (rows.length === 0) {
+    showFeedback(`Tiada rekod untuk dimuat turun. Sila ubah tapisan terlebih dahulu.`);
+    return;
+  }
+
+  const header = [`Tarikh`, `Hari`, `Minggu`, `Cuti / Status`, `Pengurusan`, `Kurikulum`, `Hal Ehwal Murid`, `Kokurikulum`];
+  const csvLines = [header.map(csvEscape).join(`,`)];
+
+  for (let i = 0; i < rows.length; i++) {
+    const d = rows[i];
+    const line = [
+      d.iso,
+      d.dayName,
+      d.mg ? `MG ${d.mg}` : `-`,
+      d.cuti || d.recessLabel || `-`,
+      d.pengurusan.join(`; `),
+      d.kurikulum.join(`; `),
+      d.hem.join(`; `),
+      d.kokurikulum.join(`; `)
+    ];
+    csvLines.push(line.map(csvEscape).join(`,`));
+  }
+
+  const csvContent = csvLines.join(`\n`);
+  const filename = `takwim-2027-smk-kamarul-ariffin.csv`;
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+    showFeedback(`Fail CSV (${rows.length} baris) telah dijana untuk muat turun.`);
+  } else {
+    const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showFeedback(`Fail CSV (${rows.length} baris) telah dimuat turun.`);
+  }
+}
+
+// =========================================================================
+// 8. PEMBANTU UTILITI & PERMULAAN
+// =========================================================================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+function csvEscape(str) {
+  const s = String(str || ``).replace(/"/g, `""`);
+  return `"${s}"`;
+}
+
+let feedbackTimer = null;
+function showFeedback(msg) {
+  const el = document.getElementById(`feedback-msg`);
+  if (!el) return;
+  el.textContent = msg;
+  if (feedbackTimer) clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(function() {
+    el.textContent = ``;
+  }, 4000);
+}
+
+async function initPortal() {
+  await loadPersistedState();
+  renderSummaryCardsAndChart();
+  renderMilestoneList();
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initPortal);
+</script>
+</body>
+</html>
