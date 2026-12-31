@@ -55,84 +55,534 @@
       --space-xl: 2.5rem;
       --dur-micro: 140ms;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Tetapan Garisan Penyambung Pelan Dynamic */
+      --line-color: #b45309;
+      --line-width: 2px;
+      --line-dash: 6 4;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: clip; margin: 0; padding: 0; }
-    body { background: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-    .title-band { background: var(--primary); color: var(--on-primary); border-bottom: 3px solid var(--outline); padding: var(--space-lg) var(--space-lg) var(--space-md); }
-    .title-band-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
-    .brand-lockup { display: flex; align-items: center; gap: var(--space-md); min-width: 0; }
-    .school-crest-wrap { width: 64px; height: 64px; flex-shrink: 0; background: #ffffff; border: 2px solid var(--outline); border-radius: var(--rounded); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: var(--space-xs); }
-    .school-crest-wrap img, .school-crest-wrap svg { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .brand-kicker { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--outline); margin: 0 0 var(--space-xs); }
-    .title-band h1 { font-family: var(--font-headline); font-weight: 800; font-size: var(--display-size); line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(--on-primary); }
-    .title-band .lede { margin: var(--space-xs) 0 0; font-size: var(--body-size); color: #94a3b8; }
-    .header-status { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
-    .admin-pill-status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); border: 1px solid rgba(255, 255, 255, 0.2); color: #cbd5e1; font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-radius: var(--rounded); }
-    .admin-pill-status.is-unlocked { background: var(--secondary); border-color: var(--secondary); color: #ffffff; }
-    .portal-nav-bar { background: #ffffff; border-bottom: var(--hairline); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
-    .portal-nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 var(--space-lg); display: flex; align-items: stretch; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+
+    /* Header Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+    .school-crest-wrap {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-xs);
+    }
+    .school-crest-wrap img, .school-crest-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--outline);
+      margin: 0 0 var(--space-xs);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      color: #94a3b8;
+    }
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .admin-pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+    }
+    .admin-pill-status.is-unlocked {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    /* Navigation Bar */
+    .portal-nav-bar {
+      background: #ffffff;
+      border-bottom: var(--hairline);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .portal-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-    .nav-tab { appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent; color: var(--on-surface-variant); font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; min-height: 48px; padding: var(--space-sm) var(--space-md); display: inline-flex; align-items: center; gap: var(--space-sm); cursor: pointer; transition: all var(--dur-micro) var(--ease-out); }
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
     .nav-tab:hover { color: var(--primary); background: var(--surface-container); }
-    .nav-tab.is-active { color: var(--primary); border-bottom-color: var(--outline); background: var(--surface-container-low); }
-    .page-grid { display: grid; gap: var(--space-lg); padding: var(--space-lg); max-width: 1240px; margin: 0 auto; }
+    .nav-tab.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    /* Layout & Panels */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
     .view-panel { display: none; }
     .view-panel.is-active { display: grid; gap: var(--space-lg); }
-    .section-head { border-top: var(--brass-rule); padding-top: var(--space-md); border-bottom: var(--hairline); padding-bottom: var(--space-sm); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }
-    .section-head h2 { font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); line-height: 1.2; margin: 0; color: var(--on-surface); }
-    .section-kicker { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tertiary); margin: 0 0 var(--space-xs); }
-    .section-sub { color: var(--on-surface-variant); font-size: var(--body-size); margin: var(--space-xs) 0 0; max-width: 65ch; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); }
-    .figure-card { background: #ffffff; border-top: var(--brass-rule); border-radius: var(--rounded-lg); box-shadow: var(--shadow-card); padding: var(--space-md) var(--space-lg); }
-    .figure-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); margin: 0 0 var(--space-xs); }
-    .figure-value { font-family: var(--font-headline); font-weight: 800; font-size: clamp(1.65rem, 1.3rem + 1vw, 2.15rem); line-height: 1.1; color: var(--on-surface); margin: 0; }
-    .figure-delta { font-size: 0.8125rem; color: var(--tertiary); font-weight: 600; margin-top: var(--space-xs); }
-    .filter-bar { background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); border-radius: var(--rounded-lg); padding: var(--space-md) var(--space-lg); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md); align-items: end; box-shadow: var(--shadow-card); }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: #ffffff;
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.15rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      box-shadow: var(--shadow-card);
+    }
     .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
-    .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); }
-    .input-ctrl, .select-ctrl, .textarea-ctrl { width: 100%; min-height: 42px; background: #ffffff; color: var(--on-surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: var(--space-xs) var(--space-md); font-size: var(--body-size); }
-    .calendar-shell { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: var(--space-lg); align-items: start; }
-    .calendar-card { background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); border-radius: var(--rounded-lg); padding: var(--space-md); box-shadow: var(--shadow-card); }
-    .calendar-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--hairline); margin-bottom: var(--space-md); }
-    .calendar-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); margin-bottom: var(--space-xs); }
-    .weekday-head { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; text-align: center; padding: var(--space-xs); background: var(--surface-container); color: var(--on-surface); border-radius: var(--rounded); }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); }
-    .cal-cell { min-height: 92px; background: var(--background); border: var(--hairline); border-radius: var(--rounded); padding: var(--space-xs); display: flex; flex-direction: column; gap: 3px; cursor: pointer; text-align: left; transition: all var(--dur-micro) var(--ease-out); }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      min-height: 42px;
+      background: #ffffff;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--body-size);
+    }
+
+    /* Calendar Shell */
+    .calendar-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calendar-card {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .weekday-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .cal-cell {
+      min-height: 92px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
     .cal-cell:hover { background: var(--primary-container); }
     .cal-cell.is-selected { box-shadow: inset 0 0 0 2px var(--primary); background: #ffffff; }
     .cal-cell.is-holiday { background: var(--cat-cuti-bg); }
     .cal-cell.is-empty { background: transparent; border: none; cursor: default; }
+
     .cal-day-num { font-family: var(--font-headline); font-weight: 800; font-size: 0.95rem; }
     .cal-week-badge { font-size: 0.65rem; font-weight: 700; color: var(--tertiary); text-transform: uppercase; }
-    .cal-pill-mini { font-size: 0.65rem; padding: 1px 4px; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-weight: 600; }
-    .tag { display: inline-flex; align-items: center; gap: var(--space-xs); padding: 2px 6px; font-family: var(--font-label); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; border-radius: var(--rounded); }
+    .cal-pill-mini {
+      font-size: 0.65rem;
+      padding: 1px 4px;
+      border-radius: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px 6px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+    }
     .tag-pengurusan { background: var(--cat-pengurusan-bg); color: var(--cat-pengurusan-fg); }
     .tag-kurikulum { background: var(--cat-kurikulum-bg); color: var(--cat-kurikulum-fg); }
     .tag-hem { background: var(--cat-hem-bg); color: var(--cat-hem-fg); }
     .tag-koko { background: var(--cat-koko-bg); color: var(--cat-koko-fg); }
     .tag-cuti { background: var(--cat-cuti-bg); color: var(--cat-cuti-fg); }
-    .cal-detail-panel { background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); border-radius: var(--rounded-lg); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); box-shadow: var(--shadow-card); }
-    .table-wrap { background: #ffffff; border: var(--hairline); border-radius: var(--rounded-lg); overflow-x: auto; box-shadow: var(--shadow-card); }
+
+    .cal-detail-panel {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Master Table */
+    .table-wrap {
+      background: #ffffff;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
     table.charter-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    table.charter-table thead th { background: var(--surface-container-high); color: var(--on-surface); font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; padding: var(--space-sm) var(--space-md); border-bottom: var(--brass-rule); text-align: left; }
-    table.charter-table tbody td { padding: var(--space-sm) var(--space-md); border-bottom: var(--hairline); vertical-align: top; }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      text-align: left;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
     table.charter-table tbody tr:hover { background: var(--surface-container); }
-    .dual-plan-container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); position: relative; background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); padding: var(--space-md); border-radius: var(--rounded-lg); box-shadow: var(--shadow-card); }
+
+    /* Dual Plan Stage & Custom Bezier Line */
+    .dual-plan-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      position: relative;
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+    }
     .plan-box { display: flex; flex-direction: column; gap: var(--space-xs); }
-    .plan-box-title { font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--surface-container-high); }
-    .plan-viewport-single { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #f1f5f9; border: var(--hairline); border-radius: var(--rounded); overflow: hidden; user-select: none; }
-    .plan-viewport-single img, .plan-viewport-single svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pin-2d { position: absolute; transform: translate(-50%, -50%); background: var(--primary); color: #ffffff; border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25); padding: 2px 8px; border-radius: 4px; font-family: var(--font-label); font-size: 0.72rem; font-weight: 700; cursor: pointer; z-index: 10; transition: all var(--dur-micro) var(--ease-out); }
-    .pin-2d:hover, .pin-2d.is-active { background: var(--tertiary); transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 12px rgba(180, 83, 9, 0.4); }
-    .connector-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-    .bezier-connector-path { fill: none; stroke: var(--tertiary); stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 6 4; animation: dashMove 1s linear infinite; }
-    @keyframes dashMove { to { stroke-dashoffset: -20; } }
-    .glowing-dot { fill: var(--tertiary); stroke: #ffffff; stroke-width: 2; filter: drop-shadow(0 0 6px var(--tertiary)); }
-    .btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); min-height: 42px; padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); font-family: var(--font-label); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all var(--dur-micro) var(--ease-out); border: 1px solid transparent; text-decoration: none; }
+    .plan-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--surface-container-high);
+    }
+    .plan-viewport-single {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #f1f5f9;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      user-select: none;
+    }
+    .plan-viewport-single img, .plan-viewport-single svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pin-2d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .pin-2d:hover, .pin-2d.is-active {
+      background: var(--line-color);
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 0 12px var(--line-color);
+    }
+
+    .connector-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .bezier-connector-path {
+      fill: none;
+      stroke: var(--line-color);
+      stroke-width: var(--line-width);
+      stroke-linecap: round;
+      stroke-dasharray: var(--line-dash);
+      animation: dashMove 1s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -20; }
+    }
+    .glowing-dot {
+      fill: var(--line-color);
+      stroke: #ffffff;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 6px var(--line-color));
+    }
+
+    /* Line Settings Bar in Pelan Tab */
+    .line-settings-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 42px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
     .btn-primary { background: var(--primary); color: var(--on-primary); }
     .btn-primary:hover { background: #334155; }
     .btn-secondary { background: transparent; color: var(--primary); border-color: var(--primary); }
@@ -140,16 +590,53 @@
     .btn-leaf { background: #ffffff; color: var(--on-surface); border: var(--hairline); }
     .btn-leaf.is-active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem; }
-    .admin-card { background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); padding: var(--space-lg); border-radius: var(--rounded-lg); display: flex; flex-direction: column; gap: var(--space-md); box-shadow: var(--shadow-card); }
-    .admin-login-box { max-width: 480px; background: #ffffff; border: var(--hairline); border-top: var(--brass-rule); border-radius: var(--rounded-lg); padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); box-shadow: var(--shadow-card); }
-    .status-banner { padding: var(--space-sm) var(--space-md); border-left: 4px solid var(--primary); background: var(--surface-container); color: var(--on-surface); font-size: 0.875rem; display: none; border-radius: var(--rounded); }
+
+    /* Admin Card & Login Gate */
+    .admin-card {
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .admin-login-box {
+      max-width: 480px;
+      background: #ffffff;
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      display: none;
+      border-radius: var(--rounded);
+    }
     .status-banner.is-visible { display: block; }
     .status-banner.is-error { border-left-color: var(--error); background: var(--cat-cuti-bg); color: var(--error); }
     .status-banner.is-success { border-left-color: var(--secondary); background: var(--cat-kurikulum-bg); color: var(--secondary); }
-    @media (max-width: 900px) { .calendar-shell { grid-template-columns: 1fr; } .dual-plan-container { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) {
+      .calendar-shell { grid-template-columns: 1fr; }
+      .dual-plan-container { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Header Band -->
   <header class="title-band">
     <div class="title-band-inner">
       <div class="brand-lockup">
@@ -170,6 +657,7 @@
     </div>
   </header>
 
+  <!-- Navigation Bar -->
   <nav class="portal-nav-bar">
     <div class="portal-nav-inner">
       <div class="nav-tabs" role="tablist">
@@ -194,6 +682,8 @@
   </nav>
 
   <main class="page-grid">
+
+    <!-- VIEW 1: TAKWIM 2027 (Data Lengkap 203 Rekod dari Takwim.pdf) -->
     <section id="view-takwim" class="view-panel is-active">
       <div class="section-head">
         <div>
@@ -209,7 +699,11 @@
           </button>
         </div>
       </div>
+
+      <!-- KPI Summary Strip -->
       <div class="kpi-grid" id="takwim-kpi-grid"></div>
+
+      <!-- Filter Bar -->
       <div class="filter-bar">
         <div class="field-group">
           <label class="field-label" for="filter-bulan">Bulan (2027)</label>
@@ -251,6 +745,7 @@
         </div>
       </div>
 
+      <!-- Calendar View Shell -->
       <div id="takwim-calendar-container" class="calendar-shell">
         <div class="calendar-card">
           <div class="calendar-header">
@@ -275,6 +770,7 @@
         </aside>
       </div>
 
+      <!-- Master Table View -->
       <div id="takwim-table-container" style="display:none;">
         <div class="table-wrap">
           <table class="charter-table">
@@ -289,6 +785,7 @@
       </div>
     </section>
 
+    <!-- VIEW 2: GRAFIK & HEBAHAN -->
     <section id="view-grafik" class="view-panel">
       <div class="section-head">
         <div>
@@ -300,30 +797,73 @@
       <div id="poster-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:var(--space-lg);"></div>
     </section>
 
+    <!-- VIEW 3: PELAN 2D & 3D SERENTAK (Garisan Penyambung Tanpa Label) -->
     <section id="view-pelan" class="view-panel">
       <div class="section-head">
         <div>
           <p class="section-kicker">Peta Interaktif Kampus Korporat</p>
           <h2>Pelan Sekolah — Paparan 2D &amp; 3D Serentak</h2>
-          <p class="section-sub">Lalukan tetikus (*hover*) pada mana-mana penanda bangunan di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D.</p>
+          <p class="section-sub">Lalukan tetikus (*hover*) pada penanda titik di Pelan 2D untuk memaparkan garisan penyambung lengkung korporat nipis yang menghubungkannya secara terus ke titik lokasi di Pelan 3D. <strong>Tiada kad label popup yang merabutkan paparan.</strong></p>
         </div>
       </div>
+
+      <!-- Line Customization Settings Strip -->
+      <div class="line-settings-strip">
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <i data-lucide="sliders" style="color:var(--tertiary);"></i>
+          <span style="font-family:var(--font-label);font-weight:700;font-size:0.875rem;text-transform:uppercase;">Tetapan Garisan Penyambung 2D-3D:</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--space-xs);">
+            <label style="font-size:0.8rem;font-weight:600;">Warna:</label>
+            <select id="line-color-picker" class="select-ctrl" style="min-height:34px;padding:2px 8px;font-size:0.8rem;" onchange="updateLineStyle()">
+              <option value="#b45309">Emas Korporat (Brass)</option>
+              <option value="#0d9488">Teal Moden</option>
+              <option value="#1e293b">Navy Gelap</option>
+              <option value="#be123c">Crimson Merah</option>
+              <option value="#2563eb">Biru Diraja</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-xs);">
+            <label style="font-size:0.8rem;font-weight:600;">Ketebalan:</label>
+            <select id="line-width-picker" class="select-ctrl" style="min-height:34px;padding:2px 8px;font-size:0.8rem;" onchange="updateLineStyle()">
+              <option value="1.5px">Nipis (1.5px)</option>
+              <option value="2px" selected>Sederhana (2px)</option>
+              <option value="3px">Tebal (3px)</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-xs);">
+            <label style="font-size:0.8rem;font-weight:600;">Gaya:</label>
+            <select id="line-dash-picker" class="select-ctrl" style="min-height:34px;padding:2px 8px;font-size:0.8rem;" onchange="updateLineStyle()">
+              <option value="6 4" selected>Putus-Putus (Dashed)</option>
+              <option value="none">Teguh (Solid)</option>
+              <option value="2 4">Titik-Titik (Dotted)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div class="dual-plan-container" id="dual-plan-stage">
+        <!-- SVG Bezier Curve Connector Overlay -->
         <svg class="connector-svg-overlay" id="connector-svg" viewBox="0 0 1000 625" preserveAspectRatio="none"></svg>
+
+        <!-- 2D Plan Box -->
         <div class="plan-box">
           <div class="plan-box-title">
             <span>Pelan 2D (Ortografik)</span>
-            <span style="font-weight:500;color:var(--on-surface-variant);">Penanda &amp; Label Aktif</span>
+            <span style="font-weight:500;color:var(--on-surface-variant);">Penanda Titik Lokasi</span>
           </div>
           <div class="plan-viewport-single" id="vp-2d">
             <div id="media-2d" style="width:100%;height:100%;"></div>
             <div id="pins-2d" style="position:absolute;inset:0;"></div>
           </div>
         </div>
+
+        <!-- 3D Plan Box -->
         <div class="plan-box">
           <div class="plan-box-title">
             <span>Pelan 3D (Isometrik)</span>
-            <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks)</span>
+            <span style="font-weight:500;color:var(--on-surface-variant);">Visual Struktur Bersih (Tanpa Teks / Card Label)</span>
           </div>
           <div class="plan-viewport-single" id="vp-3d">
             <div id="media-3d" style="width:100%;height:100%;"></div>
@@ -332,6 +872,7 @@
       </div>
     </section>
 
+    <!-- VIEW 4: MOD ADMIN (Tetapan Capaian Awan Sahaja) -->
     <section id="view-admin" class="view-panel">
       <div class="section-head">
         <div>
@@ -346,6 +887,7 @@
         </div>
       </div>
 
+      <!-- Password Login Gate (Verified directly against Google Sheets / Apps Script Backend) -->
       <div id="admin-login-gate" class="admin-login-box">
         <div>
           <p class="section-kicker">Pengesahan Pentadbir Google Sheets</p>
@@ -365,11 +907,13 @@
         </button>
       </div>
 
+      <!-- Unlocked Admin Workspace -->
       <div id="admin-workspace" class="admin-card" style="display:none;max-width:720px;">
         <h3>Tetapan Pautan Gambar &amp; Grafik Awan (Merentas Semua Pelayar)</h3>
         <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">
           Semua gambar dan grafik dimuatkan melalui pautan URL awan (seperti Google Drive / CDN). Tiada fail muat naik tempatan peranti supaya semua pengguna dan pelayar dapat melihat kandungan yang sama!
         </p>
+
         <div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-sm);">
           <div>
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Apps Script Web App Backend</label>
@@ -387,7 +931,9 @@
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Awan Gambar Pelan 3D (Google Drive / Direct Link)</label>
             <input type="url" id="adm-url-3d" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
           </div>
+
           <hr style="border:none;border-top:var(--hairline);margin:var(--space-xs) 0;">
+
           <h4>Tambah / Kemas Kini Poster Grafik Hebahan Awan</h4>
           <div>
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">Tajuk Poster / Hebahan</label>
@@ -416,6 +962,7 @@
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Awan Gambar Poster (Google Drive / Direct Link)</label>
             <input type="url" id="adm-poster-url" class="input-ctrl" placeholder="https://drive.google.com/file/d/...">
           </div>
+
           <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-xs);">
             <button type="button" class="btn btn-primary" onclick="saveAdminPlanUrls()">
               <i data-lucide="save"></i>
@@ -429,22 +976,26 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <script>
-    let GS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyxtEtFgq25RWGHZrR8_IABYg0LCJPlZ8OBwdl_VWp9maSXxWFJD-7DivAk51x9eAhD/exec";
+    /* Google Apps Script Web App URL */
+    let GS_WEB_APP_URL = "";
 
+    /* Universal Direct Image Converter */
     function convertToDirectImageUrl(url) {
       if (!url) return '';
       url = url.trim();
-      const driveMatch = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/);
+      const driveMatch = url.match(/(?:drive\\.google\\.com\\/(?:file\\/d\\/|open\\?id=)|lh3\\.googleusercontent\\.com\\/d\\/)([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       }
       return url;
     }
 
-    const TAKWIM_RAW = [["tk-0101","2027-01-01","J","Cuti","Januari","Mesyuarat Guru Kali Pertama","","","","biasa"],["tk-0102","2027-01-02","S","Cuti","Januari","","","Pendaftaran Pelajar T1–T5; Pengurusan Kelas","","biasa"],["tk-0104","2027-01-04","I","1","Januari","","","Program Selamat Kembali ke Sekolah & Pelancaran Jom ke Sekolah; Orientasi T1","","peristiwa"],["tk-0105","2027-01-05","S","1","Januari","Mesyuarat Pengurusan","","Orientasi Tingkatan 1","Mesyuarat Agung Rumah Sukan (RS)","biasa"],["tk-0106","2027-01-06","R","1","Januari","","Panitia S&M: Mesyuarat Bil. 1/2027 (Takwim, Agihan Tugas, GPMP); Semakan RPT/DSKP; Edaran Buku Teks","Orientasi T4","Latihan Merentas Desa","biasa"],["tk-0107","2027-01-07","K","1","Januari","Mesyuarat Guru / Kurikulum / HEM / Koko","","Mesyuarat Agihan Buku Teks","","biasa"],["tk-0108","2027-01-08","J","1","Januari","","","Gotong Royong Pengurusan Kelas; Penutup Orientasi","","biasa"],["tk-0112","2027-01-12","S","2","Januari","Mesyuarat Pengurusan","","","Latihan Merentas Desa","biasa"],["tk-0113","2027-01-13","R","2","Januari","","Panitia S&M: Penetapan TOV & ETR (T1–T5); Taklimat Aliran STEM A (Murid T4 & Ibu Bapa)","Orientasi Tingkatan 1","Persiapan Merentas Desa","biasa"],["tk-0114","2027-01-14","K","2","Januari","Mesyuarat Guru","","Orientasi Tingkatan 4","Kejohanan Merentas Desa Ke-26","peristiwa"],["tk-0115","2027-01-15","J","2","Januari","","","Penutup Orientasi","","biasa"],["tk-0118","2027-01-18","I","3","Januari","Mesyuarat AJK PIBG","","Amalan Sekolah Penyayang; Pelancaran Program Mentor Mentee","Perhimpunan Koku","biasa"],["tk-0119","2027-01-19","S","3","Januari","Mesyuarat Pengurusan","","Program Bebas Denggi","Latihan Sukantara","biasa"],["tk-0120","2027-01-20","R","3","Januari","","Panitia S&M: Ujian Diagnostik Sains & Matematik T1–T5; Klinik Matematik & Sains Bermula","","Latihan Sukantara","biasa"],["tk-0121","2027-01-21","K","3","Januari","Mesyuarat Guru","PBD: Mesyuarat 1 (Dialog Prestasi UASA 2026)","Perjumpaan Mentor Mentee / 1","","biasa"],["tk-0122","2027-01-22","J","3","Januari","Cuti Hari Thaipusam","","","","cuti"],["tk-0126","2027-01-26","S","4","Januari","Mesyuarat Pengurusan","","","Sukantara","biasa"],["tk-0127","2027-01-27","R","4","Januari","","Panitia S&M: Pencerapan PdPc Kitaran 1 Bermula; Kemas Kini Inventori Makmal & BBM","Program Bebas Denggi & Pelaporan","Sukantara","biasa"],["tk-0128","2027-01-28","K","4","Januari","Mesyuarat Guru","PBD: PLC 1 (Penyediaan RPM)","","","biasa"],["tk-0129","2027-01-29","J","4","Januari","","","Watikah Pelantikan Badan Kepimpinan Sekolah","","peristiwa"],["tk-0130","2027-01-30","S","4","Januari","Team Building SEMEKAR","","","","peristiwa"],["tk-0131","2027-01-31","A","4","Januari","Team Building SEMEKAR","","","","peristiwa"],["tk-0202","2027-02-02","S","5","Februari","Mesyuarat Pengurusan","","","Mesyuarat Agung Sukan Permainan (SP)","biasa"],["tk-0203","2027-02-03","R","5","Februari","","Panitia S&M: Semakan Buku Latihan Kitaran 1; Bengkel Penyelarasan PBD Panitia","Program Bebas Denggi","Mesyuarat Agung Unit Beruniform (UB)","biasa"],["tk-0204","2027-02-04","K","5","Februari","Mesyuarat Guru","PBD: PLC 2 (Merungkai DSKP)","","","biasa"],["tk-0205","2027-02-05","J","5","Februari","Cuti Tambahan KPM Tahun Baru Cina","","","","cuti"],["tk-0206","2027-02-06","S","5","Februari","Cuti Tahun Baru Cina","","","","cuti"],["tk-0209","2027-02-09","S","6","Februari","Cuti Tambahan KPM Sempena Tahun Baru Cina","","","","cuti"],["tk-0215","2027-02-15","I","7","Februari","","","","Perhimpunan Koku","biasa"],["tk-0216","2027-02-16","S","7","Februari","Mesyuarat Pengurusan","","","Mesyuarat Agung Kelab Persatuan (KP)","biasa"],["tk-0217","2027-02-17","R","7","Februari","","","","Perjumpaan UB 02","biasa"],["tk-0218","2027-02-18","K","7","Februari","Mesyuarat Guru","Santapan Bahasa / 1","","","biasa"],["tk-0219","2027-02-19","J","7","Februari","","Panitia S&M: Bengkel Teknik Menjawab Kertas 2 (T5)","Perjumpaan Mentor Mentee / 2","","biasa"],["tk-0223","2027-02-23","S","8","Februari","Mesyuarat Pengurusan","","","Perjumpaan KP 02","biasa"],["tk-0224","2027-02-24","R","8","Februari","","Panitia S&M: Pencerapan PdPc Kitaran 1; PLC Panitia: Perkongsian Amalan Terbaik","Program Bebas Denggi & Pelaporan","Perjumpaan UB 03","biasa"],["tk-0225","2027-02-25","K","8","Februari","Mesyuarat Guru","EW20 / 1","","","biasa"],["tk-0301","2027-03-01","I","9","Mac","","Minggu Sains dan Matematik; Mesyuarat Bidang Bahasa Kali Ke-2","Pelancaran Safe Zone: Menangani Buli & Sahsiah","","peristiwa"],["tk-0302","2027-03-02","S","9","Mac","Mesyuarat Pengurusan","Minggu Sains dan Matematik","Penarafan Pembimbing Rakan Sebaya (PRS)","Perjumpaan KP 03","biasa"],["tk-0303","2027-03-03","R","9","Mac","","Minggu Sains dan Matematik; Panitia S&M: Latih Tubi Topikal T5 (Siri 1); Persediaan Hari Pi; Laporan Pencerapan Kitaran 1","Program SAFE \"Kitakan Sahabat\"","Perjumpaan UB 04","biasa"],["tk-0304","2027-03-04","K","9","Mac","Mesyuarat Guru","Minggu Sains dan Matematik; Santapan Bahasa / 2","","","biasa"],["tk-0305","2027-03-05","J","9","Mac","","Minggu Sains dan Matematik","Kem Badan Kepimpinan Sekolah","","biasa"],["tk-0310","2027-03-10","R","Cuti","Mac","Cuti Hari Raya Puasa","","","","cuti"],["tk-0315","2027-03-15","I","10","Mac","","Pencerapan Kendiri Guru; Panitia S&M: Sambutan Hari Pi (Kuiz, Hafal Digit)","","Perhimpunan Koku","biasa"],["tk-0316","2027-03-16","S","10","Mac","Mesyuarat Pengurusan","","Latihan Pengosongan Bangunan","Latihan Rumah Sukan","biasa"],["tk-0317","2027-03-17","R","10","Mac","","Panitia S&M: PBD Tempoh 1: Kemas Kini Pelaporan","Program Bebas Denggi","Latihan Rumah Sukan","biasa"],["tk-0318","2027-03-18","K","10","Mac","Mesyuarat Guru","EW20 / 2","","","biasa"],["tk-0319","2027-03-19","J","10","Mac","","","Perjumpaan Mentor Mentee / 3","","biasa"],["tk-0322","2027-03-22","I","11","Mac","Mesyuarat AJK PIBG","","","","biasa"],["tk-0323","2027-03-23","S","11","Mac","Hari Keputeraan Sultan Johor","","","","cuti"],["tk-0324","2027-03-24","R","11","Mac","","Panitia S&M: Klinik SPM Sains & Matematik (Siri 1)","","Latihan Rumah Sukan","biasa"],["tk-0325","2027-03-25","K","11","Mac","Mesyuarat Guru","Santapan Bahasa / 3; PBD: PLC 4 (4P-Pementoran & Penyelarasan); UASA: Mesyuarat 1","","Latihan Rumah Sukan","biasa"],["tk-0326","2027-03-26","J","11","Mac","","","Lawatan Jejak Menara Gading (Murid Tingkatan 5) Bersama IPTA","","biasa"],["tk-0330","2027-03-30","S","12","Mac","Mesyuarat Pengurusan","","Saringan Minda Sihat / 1 & Pelaporan","Acara Awal","biasa"],["tk-0331","2027-03-31","R","12","Mac","","Panitia S&M: Ujian Pengesanan 1 (T5); Analisis Ujian; Kemas Kini Headcount","Program Bebas Denggi & Pelaporan","Acara Awal","biasa"],["tk-0401","2027-04-01","K","12","April","Mesyuarat Guru","Pencerapan Guru 1; EW20 / 3; PBD: PLC 5 (4P - Pementoran & Pengesanan)","Saringan Minda Sihat & Pelaporan","","biasa"],["tk-0402","2027-04-02","J","12","April","Mesyuarat Agung PIBG","Pencerapan Guru 1","","","peristiwa"],["tk-0405","2027-04-05","I","13","April","","Pencerapan Guru 1","Psikometrik & Pelaporan","","biasa"],["tk-0406","2027-04-06","S","13","April","Mesyuarat Pengurusan","Pencerapan Guru 1","","Raptai Kejohanan Sukan","biasa"],["tk-0407","2027-04-07","R","13","April","Mesyuarat AJK PIBG","Pencerapan Guru 1","Program Bebas Denggi","Persediaan Kejohanan Sukan","biasa"],["tk-0408","2027-04-08","K","13","April","Mesyuarat Guru","Dialog Prestasi SPM 2026; Santapan Bahasa / 4","Psikometrik & Pelaporan","Kejohanan Sukan","peristiwa"],["tk-0409","2027-04-09","J","13","April","","Panitia S&M: Saringan Olimpiad Matematik & Kuiz Sains Peringkat Sekolah","Perjumpaan Mentor Mentee / 4","","biasa"],["tk-0412","2027-04-12","I","14","April","","Penghantaran Buku Nota/Latihan 1","","","biasa"],["tk-0413","2027-04-13","S","14","April","Mesyuarat Pengurusan","Penghantaran Buku Nota/Latihan 1","","1M1S (SP02)","biasa"],["tk-0414","2027-04-14","R","14","April","","Penghantaran Buku Nota/Latihan 1; Panitia S&M: Program Bimbingan Fizik/Kimia/Add Math","Pengurusan Bencana","Perjumpaan KP 04","biasa"],["tk-0415","2027-04-15","K","14","April","Mesyuarat Guru","","","","biasa"],["tk-0416","2027-04-16","J","14","April","","Penghantaran Buku Nota/Latihan 1","","","biasa"],["tk-0419","2027-04-19","I","15","April","","","Pelancaran Minggu PPDA","Perhimpunan Koku","biasa"],["tk-0420","2027-04-20","S","15","April","Mesyuarat Pengurusan","","","1M1S (SP03)","biasa"],["tk-0421","2027-04-21","R","15","April","","Panitia S&M: Ulangkaji Pra-PPT; Semakan Buku Latihan Kitaran 2","Aktiviti Minggu PPDA","Perjumpaan UB 05","biasa"],["tk-0422","2027-04-22","K","15","April","Mesyuarat Guru","Santapan Bahasa / 5; Panitia S&M: Hari Bumi: Kempen Kitar Semula & E-Kelestarian","","","biasa"],["tk-0423","2027-04-23","J","15","April","","","Penutupan Minggu PPDA & Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 1–5","","biasa"],["tk-0424","2027-04-24","S","15","April","","Perkampungan Bahasa Siri 1","","","peristiwa"],["tk-0425","2027-04-25","A","15","April","","Perkampungan Bahasa Siri 1","","","peristiwa"],["tk-0426","2027-04-26","I","16","April","","Peperiksaan Pertengahan Tahun","","","peperiksaan"],["tk-0427","2027-04-27","S","16","April","","Peperiksaan Pertengahan Tahun","","1M1S (SP04)","peperiksaan"],["tk-0428","2027-04-28","R","16","April","","Peperiksaan Pertengahan Tahun","Program Bebas Denggi & Pelaporan","Perjumpaan KP 05","peperiksaan"],["tk-0429","2027-04-29","K","16","April","Mesyuarat Guru","Peperiksaan Pertengahan Tahun / EW20 / 5","","","peperiksaan"],["tk-0503","2027-05-03","I","17","Mei","","Peperiksaan Pertengahan Tahun; PBD: Penyemakan RPM Bil 01 / Penyemakan Fail 4P Panitia Bil 01","","","peperiksaan"],["tk-0504","2027-05-04","S","17","Mei","","Peperiksaan Pertengahan Tahun","","1M1S (SP05)","peperiksaan"],["tk-0505","2027-05-05","R","17","Mei","","Peperiksaan Pertengahan Tahun","","Perjumpaan UB 06","peperiksaan"],["tk-0506","2027-05-06","K","17","Mei","Mesyuarat Guru","Peperiksaan Pertengahan Tahun; Santapan Bahasa / 6","","","peperiksaan"],["tk-0507","2027-05-07","J","17","Mei","","Peperiksaan Pertengahan Tahun","Perjumpaan Mentor Mentee / 5","","peperiksaan"],["tk-0510","2027-05-10","I","18","Mei","","Peperiksaan Pertengahan Tahun; Mesyuarat Bidang Bahasa Kali Ke-3","","","peperiksaan"],["tk-0511","2027-05-11","S","18","Mei","","Peperiksaan Pertengahan Tahun","","1M1S (SP06)","peperiksaan"],["tk-0512","2027-05-12","R","18","Mei","","Peperiksaan Pertengahan Tahun; Gerak Gempur Bahasa Melayu SPM","","Perjumpaan KP 06","peperiksaan"],["tk-0513","2027-05-13","K","18","Mei","Mesyuarat Guru","Peperiksaan Pertengahan Tahun; EW20 / 6; PBD: Mesyuarat 2; UASA: Mesyuarat 2","","","peperiksaan"],["tk-0514","2027-05-14","J","18","Mei","","Panitia S&M: Mesyuarat Bil. 2/2027 (Analisis PPT, GPMP, Pelan Intervensi)","Pelaporan Denggi","","biasa"],["tk-0517","2027-05-17","I","19","Mei","Cuti Hari Raya Korban","","","","cuti"],["tk-0518","2027-05-18","S","19","Mei","Cuti Tambahan KPM Sempena Hari Raya Korban","","","","cuti"],["tk-0520","2027-05-20","K","19","Mei","Cuti Hari Wesak","","","","cuti"],["tk-0521","2027-05-21","J","19","Mei","Cuti Tambahan KPM Sempena Hari Wesak","","","","cuti"],["tk-0607","2027-06-07","I","20","Jun","Hari Keputeraan YDPA","","","","cuti"],["tk-0608","2027-06-08","S","20","Jun","Mesyuarat Pengurusan","","","1M1S (SP07)","biasa"],["tk-0609","2027-06-09","R","20","Jun","","Gerak Gempur Bahasa Inggeris SPM","","Perjumpaan UB 07","biasa"],["tk-0610","2027-06-10","K","20","Jun","Mesyuarat Guru","Santapan Bahasa / 7","","","biasa"],["tk-0611","2027-06-11","J","20","Jun","","Panitia S&M: Pelan Intervensi Pasca PPT & Kelas Pemulihan","Perjumpaan Mentor Mentee / 6","","biasa"],["tk-0614","2027-06-14","I","21","Jun","","Panitia S&M: Pencerapan PdPc Kitaran 2 Bermula","Saringan Minda Sihat / 2 & Pelaporan","","biasa"],["tk-0615","2027-06-15","S","21","Jun","Mesyuarat Pengurusan","","","1M1S (SP08)","biasa"],["tk-0616","2027-06-16","R","21","Jun","","Pelancaran Bulan Bahasa","Program Bebas Denggi","Perjumpaan KP 07","peristiwa"],["tk-0617","2027-06-17","K","21","Jun","Mesyuarat Guru","EW20 / 7","Saringan Minda Sihat / 2 & Pelaporan","","biasa"],["tk-0618","2027-06-18","J","21","Jun","","Panitia S&M: Gerak Gempur SPM Sains & Matematik (Fasa 1)","Program Kasih LPPKN","","biasa"],["tk-0621","2027-06-21","I","22","Jun","","Pelancaran \"Lead's Star\" SMK Kamarul Ariffin (SPM Batch 10)","","Perhimpunan Koku","peristiwa"],["tk-0622","2027-06-22","S","22","Jun","Mesyuarat Pengurusan","","","1M1S (SP09)","biasa"],["tk-0623","2027-06-23","R","22","Jun","","Panitia S&M: Mesyuarat Jawatankuasa Bulan Sains & Matematik; Agihan Tugas Guru","","Perjumpaan UB 08","biasa"],["tk-0624","2027-06-24","K","22","Jun","Mesyuarat Guru","Santapan Bahasa / 8","","","biasa"],["tk-0625","2027-06-25","J","22","Jun","","","Motivasi Anjakan Paradigma Murid Tingkatan 5","","biasa"],["tk-0629","2027-06-29","S","23","Jun","Mesyuarat Pengurusan","","","1M1S (SP10)","biasa"],["tk-0630","2027-06-30","R","23","Jun","","Panitia S&M: Ujian Pengesanan 2 (T5); Hebahan & Pendaftaran Pertandingan Bulan S&M","Pelaporan Denggi","Perjumpaan KP 08","biasa"],["tk-0701","2027-07-01","K","23","Julai","Mesyuarat Guru","EW20 / 8","","","biasa"],["tk-0702","2027-07-02","J","23","Julai","","","Perjumpaan Mentor Mentee","","biasa"],["tk-0705","2027-07-05","I","24","Julai","","Panitia S&M: Bulan Sains & Matematik (Minggu 1); Pelancaran Bulan S&M (Perhimpunan)","","","peristiwa"],["tk-0706","2027-07-06","S","24","Julai","Mesyuarat Pengurusan","Panitia S&M: Bulan Sains & Matematik (Minggu 1)","Tirai Senja Bersama PDRM","1M1S (SP11)","biasa"],["tk-0707","2027-07-07","R","24","Julai","","Majlis Penutupan Rasmi Bulan Bahasa; Pameran \"STEM di Sekitar Kita\"; Soalan Harian Sains/Matematik","Program Bebas Denggi","Perjumpaan UB 09","biasa"],["tk-0708","2027-07-08","K","24","Julai","Mesyuarat Guru","Santapan Bahasa / 9; PBD: Mesyuarat 3 (Dialog Prestasi Pertengahan Tahun); Bulan S&M (Minggu 1)","","","biasa"],["tk-0709","2027-07-09","J","24","Julai","","Panitia S&M: Bulan Sains & Matematik (Minggu 1)","Perjumpaan Mentor Mentee / 7","","biasa"],["tk-0712","2027-07-12","I","25","Julai","","Minggu Teknik dan Vokasional","","Perhimpunan Koku","peristiwa"],["tk-0713","2027-07-13","S","25","Julai","Mesyuarat Pengurusan","Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)","","1M1S (SP12)","biasa"],["tk-0714","2027-07-14","R","25","Julai","","Minggu Teknik dan Vokasional; Pertandingan Roket Air & Kereta Belon (T1–T3); Sudoku & Kenken; Teka Silang Kata Sains","","Perjumpaan KP 09","biasa"],["tk-0715","2027-07-15","K","25","Julai","Mesyuarat Guru","Minggu Teknik dan Vokasional; EW20 / 9; Bulan S&M (Minggu 2)","","","biasa"],["tk-0716","2027-07-16","J","25","Julai","","Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)","","","biasa"],["tk-0719","2027-07-19","I","26","Julai","","Panitia S&M: Bulan Sains & Matematik (Minggu 3)","","Perhimpunan Koku","biasa"],["tk-0720","2027-07-20","S","26","Julai","Mesyuarat Pengurusan","Panitia S&M: Bulan Sains & Matematik (Minggu 3)","","1M1S (SP13)","biasa"],["tk-0721","2027-07-21","R","26","Julai","","Bengkel STEM/TVET Bersama Kolej Komuniti Segamat","Program Bebas Denggi","Perjumpaan UB 10","biasa"],["tk-0722","2027-07-22","K","26","Julai","Mesyuarat Guru","Santapan Bahasa / 10; Pertandingan Poster/Infografik Sains; Demo \"Eksperimen Ajaib\"","","","biasa"],["tk-0724","2027-07-24","S","26","Julai","","Perkampungan Bahasa Siri 2","","","peristiwa"],["tk-0726","2027-07-26","I","27","Julai","","Panitia S&M: Bulan Sains & Matematik (Minggu 4)","","","biasa"],["tk-0727","2027-07-27","S","27","Julai","Mesyuarat Pengurusan","Panitia S&M: Bulan Sains & Matematik (Minggu 4)","","1M1S (SP14)","biasa"],["tk-0728","2027-07-28","R","27","Julai","","Panitia S&M: Bulan Sains & Matematik (Minggu 4)","Pelaporan Denggi","Perjumpaan KP 10","biasa"],["tk-0729","2027-07-29","K","27","Julai","Mesyuarat Guru","EW20 / 10; Bulan S&M (Minggu 4)","","","biasa"],["tk-0730","2027-07-30","J","27","Julai","","Kuiz S&M Antara Kelas (Akhir); Karnival / Hari Terbuka STEM; Majlis Penutupan & Hadiah","","","peristiwa"],["tk-0802","2027-08-02","I","28","Ogos","","Peperiksaan Percubaan SPM","","","peperiksaan"],["tk-0803","2027-08-03","S","28","Ogos","Mesyuarat Pengurusan","Peperiksaan Percubaan SPM","","1M1S (SP15)","peperiksaan"],["tk-0804","2027-08-04","R","28","Ogos","","Peperiksaan Percubaan SPM","","Perjumpaan UB 11","peperiksaan"],["tk-0805","2027-08-05","K","28","Ogos","Mesyuarat Guru","Peperiksaan Percubaan SPM; Santapan Bahasa / 11","","","peperiksaan"],["tk-0806","2027-08-06","J","28","Ogos","","Peperiksaan Percubaan SPM; Panitia S&M: Mesyuarat Bil. 3/2027 (Laporan Bulan S&M)","Perjumpaan Mentor Mentee / 8","","peperiksaan"],["tk-0809","2027-08-09","I","29","Ogos","","Peperiksaan Percubaan SPM","","","peperiksaan"],["tk-0810","2027-08-10","S","29","Ogos","Mesyuarat Pengurusan","Peperiksaan Percubaan SPM","","1M1S (SP16)","peperiksaan"],["tk-0811","2027-08-11","R","29","Ogos","","Peperiksaan Percubaan SPM","","Perjumpaan KP 11","peperiksaan"],["tk-0812","2027-08-12","K","29","Ogos","Mesyuarat Guru","Peperiksaan Percubaan SPM; EW20 / 11","","","peperiksaan"],["tk-0813","2027-08-13","J","29","Ogos","","Peperiksaan Percubaan SPM; Panitia S&M: Semakan Buku Latihan Kitaran 3; Laporan Pencerapan Kitaran 2","","","peperiksaan"],["tk-0816","2027-08-16","I","30","Ogos","Cuti Gantian Sambutan Maulidurrasul","","","","cuti"],["tk-0817","2027-08-17","S","30","Ogos","Mesyuarat Pengurusan","","","1M1S (SP17)","biasa"],["tk-0818","2027-08-18","R","30","Ogos","","Panitia S&M: Klinik SPM Sains & Matematik (Siri 2)","","Perjumpaan UB 12","biasa"],["tk-0819","2027-08-19","K","30","Ogos","Mesyuarat Guru","Santapan Bahasa / 12","","","biasa"],["tk-0823","2027-08-23","I","31","Ogos","","Bulan Bidang Sains Sosial: Pelancaran Sambutan Bulan Kemerdekaan","","","peristiwa"],["tk-0824","2027-08-24","S","31","Ogos","Mesyuarat Pengurusan","Aktiviti Bulan Sains Sosial","","1M1S (SP18)","biasa"],["tk-0825","2027-08-25","R","31","Ogos","","Aktiviti Bulan Sains Sosial","","Perjumpaan KP 12","biasa"],["tk-0826","2027-08-26","K","31","Ogos","Mesyuarat Guru","EW20 / 12","","","biasa"],["tk-0906","2027-09-06","I","32","September","","Aktiviti Bulan Kemanusiaan","Saringan Minda Sihat / 3 & Pelaporan","","biasa"],["tk-0907","2027-09-07","S","32","September","Mesyuarat Pengurusan","Aktiviti Bulan Kemanusiaan","","1M1S (SP19)","biasa"],["tk-0908","2027-09-08","R","32","September","","Aktiviti Bulan Kemanusiaan","","","biasa"],["tk-0909","2027-09-09","K","32","September","Mesyuarat Guru","Santapan Bahasa / 13 (4P-Pementoran & Pengesanan)","","","biasa"],["tk-0910","2027-09-10","J","32","September","","","Perjumpaan Mentor Mentee / 9","","biasa"],["tk-0914","2027-09-14","S","33","September","Mesyuarat Pengurusan","","Program Bebas Denggi","1M1S (SP20)","biasa"],["tk-0915","2027-09-15","R","33","September","","Penutupan Bulan Kemerdekaan","","","peristiwa"],["tk-0916","2027-09-16","K","33","September","Cuti Hari Malaysia","","","","cuti"],["tk-0920","2027-09-20","I","34","September","","","","Perhimpunan Koku","biasa"],["tk-0921","2027-09-21","S","34","September","Mesyuarat Pengurusan","","","1M1S (SP21)","biasa"],["tk-0923","2027-09-23","K","34","September","Mesyuarat Guru","EW20 / 13","","","biasa"],["tk-0928","2027-09-28","S","35","September","Mesyuarat Pengurusan","","","Raptai Hari Q","biasa"],["tk-0929","2027-09-29","R","35","September","","","Pelaporan Denggi","","biasa"],["tk-0930","2027-09-30","K","35","September","Mesyuarat Guru","Santapan Bahasa / 14","Jamuan Badan Kepimpinan Sekolah","Hari Q","peristiwa"],["tk-1001","2027-10-01","J","35","Oktober","","","Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 6–12","","biasa"],["tk-1004","2027-10-04","I","36","Oktober","","UASA / Peperiksaan Akhir Tahun","","","peperiksaan"],["tk-1005","2027-10-05","S","36","Oktober","Mesyuarat Pengurusan","UASA / Peperiksaan Akhir Tahun","","Hari Sukan Negara (Jom Sihat)","peperiksaan"],["tk-1006","2027-10-06","R","36","Oktober","","UASA / Peperiksaan Akhir Tahun","","","peperiksaan"],["tk-1007","2027-10-07","K","36","Oktober","Mesyuarat Guru","UASA / Peperiksaan Akhir Tahun; EW20 / 14; PBD: Mesyuarat 4 (Penyelarasan TPK UASA)","","","peperiksaan"],["tk-1008","2027-10-08","J","36","Oktober","","UASA / Peperiksaan Akhir Tahun; Panitia S&M: Headcount Akhir & Sasaran GPMP SPM","Perjumpaan Mentor Mentee / 10","","peperiksaan"],["tk-1011","2027-10-11","I","37","Oktober","","UASA / Peperiksaan Akhir Tahun","","","peperiksaan"],["tk-1012","2027-10-12","S","37","Oktober","","UASA / Peperiksaan Akhir Tahun; Pecutan Akhir Bahasa Melayu SPM","","1M1S (SP22)","peperiksaan"],["tk-1013","2027-10-13","R","37","Oktober","","UASA / Peperiksaan Akhir Tahun; Panitia S&M: Kem Kecemerlangan / Gerak Gempur SPM S&M (Fasa 2)","","","peperiksaan"],["tk-1014","2027-10-14","K","37","Oktober","Mesyuarat Guru","UASA / Peperiksaan Akhir Tahun; Santapan Bahasa / 15; PBD: Penyemakan RPM Bil 02 / Fail 4P Panitia","","","peperiksaan"],["tk-1015","2027-10-15","J","37","Oktober","","UASA / Peperiksaan Akhir Tahun","Solat Hajat Perdana dan Restu Ilmu Calon SPM 2027","","peristiwa"],["tk-1018","2027-10-18","I","38","Oktober","","UBBM (SPM)","","Perhimpunan Koku","peperiksaan"],["tk-1019","2027-10-19","S","38","Oktober","Mesyuarat Pengurusan","UBBM (SPM); Pecutan Akhir Bahasa Inggeris SPM","","1M1S (SP23)","peperiksaan"],["tk-1020","2027-10-20","R","38","Oktober","","UBBM (SPM); Panitia S&M: Klinik SPM Sains & Matematik (Terakhir); Penyelarasan Soalan & Skema","","","peperiksaan"],["tk-1021","2027-10-21","K","38","Oktober","Mesyuarat Guru","UBBM (SPM); EW20 / 15 (Penyelarasan Skor UASA)","","","peperiksaan"],["tk-1026","2027-10-26","S","39","Oktober","Mesyuarat Pengurusan","","Pelaporan Denggi","1M1S (SP24)","biasa"],["tk-1027","2027-10-27","R","39","Oktober","Cuti Tambahan KPM Sempena Hari Deepavali","","","","cuti"],["tk-1028","2027-10-28","K","39","Oktober","Cuti Hari Deepavali","","","","cuti"],["tk-1029","2027-10-29","J","39","Oktober","Cuti Tambahan KPM Sempena Hari Deepavali","","","","cuti"],["tk-1101","2027-11-01","I","40","November","","Peperiksaan SPM; Mesyuarat Bidang Bahasa Kali Ke-4","Saringan Minda Sihat / 4 & Pelaporan","","peperiksaan"],["tk-1102","2027-11-02","S","40","November","Mesyuarat Pengurusan","Peperiksaan SPM","","1M1S (SP25)","peperiksaan"],["tk-1103","2027-11-03","R","40","November","","Peperiksaan SPM","","","peperiksaan"],["tk-1104","2027-11-04","K","40","November","Mesyuarat Guru","Peperiksaan SPM","","","peperiksaan"],["tk-1105","2027-11-05","J","40","November","","","Pemulangan Buku Teks Menengah Rendah","","biasa"],["tk-1108","2027-11-08","I","41","November","","Peperiksaan SPM","","","peperiksaan"],["tk-1109","2027-11-09","S","41","November","Mesyuarat Pengurusan","Peperiksaan SPM","Kem TITAN","","peperiksaan"],["tk-1110","2027-11-10","R","41","November","","Peperiksaan SPM","Kem TITAN","","peperiksaan"],["tk-1111","2027-11-11","K","41","November","Mesyuarat Guru","Peperiksaan SPM","","","peperiksaan"],["tk-1112","2027-11-12","J","41","November","","","Pemulangan Buku Teks Menengah Atas","","biasa"],["tk-1113","2027-11-13","S","41","November","Hari Keluarga SEMEKAR","","","","peristiwa"],["tk-1114","2027-11-14","A","41","November","Hari Keluarga SEMEKAR","","","","peristiwa"],["tk-1115","2027-11-15","I","42","November","","Peperiksaan SPM","Outreach Murid T1","Perhimpunan Koku","peperiksaan"],["tk-1116","2027-11-16","S","42","November","Mesyuarat Pengurusan","Peperiksaan SPM","Outreach Murid T1","1M1S (SP26)","peperiksaan"],["tk-1117","2027-11-17","R","42","November","","Peperiksaan SPM","","","peperiksaan"],["tk-1118","2027-11-18","K","42","November","Mesyuarat Guru","Peperiksaan SPM","","","peperiksaan"],["tk-1119","2027-11-19","J","42","November","","Panitia S&M: Mesyuarat Bil. 4/2027 (Post-Mortem, Perancangan 2028)","","","biasa"],["tk-1123","2027-11-23","S","43","November","Mesyuarat Pengurusan","","","1M1S (SP27)","biasa"],["tk-1124","2027-11-24","R","43","November","","Panitia S&M: Pertandingan STEM Pasca Peperiksaan; Hari Kecemerlangan Panitia","Pemulangan Buku Teks","","biasa"],["tk-1130","2027-11-30","S","44","November","Mesyuarat Pengurusan","","","1M1S (SP28)","biasa"],["tk-1201","2027-12-01","R","44","Disember","","Panitia S&M: Inventori Makmal & Stok; Lengkapkan Fail Panitia & Laporan Tahunan","","","biasa"],["tk-1202","2027-12-02","K","44","Disember","Mesyuarat Guru","","","","biasa"]];
+    /* COMPLETE TAKWIM 2027 DATA (JAN - DIS 2027 FROM TAKWIM.PDF) */
+    const TAKWIM_RAW = """ + takwim_js_str + """;
     const DEFAULT_TAKWIM = TAKWIM_RAW.map(r => ({
       id: r[0], tarikh: r[1], hari: r[2], minggu: r[3], bulan: r[4],
       pengurusan: r[5], kurikulum: r[6], hem: r[7], kokurikulum: r[8], jenis: r[9]
@@ -482,7 +1033,7 @@
 
     let currentMainTab = 'takwim';
     let currentTakwimView = 'calendar';
-    let currentCalendarMonth = 0;
+    let currentCalendarMonth = 0; // Jan
     let selectedCalendarDate = '2027-01-04';
     let activeHoverId = null;
     let isAdminAuthenticated = false;
@@ -515,6 +1066,18 @@
         <rect x="36" y="220" width="220" height="34" fill="#ffffff" rx="4"/>
         <text x="48" y="242" font-family="sans-serif" font-size="12" font-weight="700" fill="${bg}">${escDate}</text>
       </svg>`;
+    }
+
+    function updateLineStyle() {
+      const col = document.getElementById('line-color-picker').value;
+      const wid = document.getElementById('line-width-picker').value;
+      const dash = document.getElementById('line-dash-picker').value;
+
+      document.documentElement.style.setProperty('--line-color', col);
+      document.documentElement.style.setProperty('--line-width', wid);
+      document.documentElement.style.setProperty('--line-dash', dash === 'none' ? 'none' : dash);
+
+      renderConnectorLine();
     }
 
     function renderHeader() {
@@ -805,7 +1368,7 @@
       }).join('');
     }
 
-    /* DUAL PLAN STAGE & BEZIER CONNECTOR */
+    /* DUAL PLAN STAGE & BEZIER CONNECTOR (NO PLAN LABELS/POPUPS) */
     function renderDualStage() {
       const m2d = document.getElementById('media-2d');
       const m3d = document.getElementById('media-3d');
@@ -837,7 +1400,7 @@
 
     function clearConnector() {
       activeHoverId = null;
-      renderDualStage();
+      renderConnectorLine();
     }
 
     function renderConnectorLine() {
@@ -947,13 +1510,14 @@
       alert('Poster grafik awan berjaya diterbitkan!');
     }
 
-    /* AUTOMATIC CLOUD FETCH ON STARTUP (PULLS LOGO, PLANS, POSTERS ON PAGE REFRESH) */
+    /* AUTOMATIC CLOUD FETCH ON STARTUP (PULLS TAKWIM, LOGO, PLANS, POSTERS ON PAGE REFRESH) */
     async function loadCloudDataOnStartup() {
       if (!GS_WEB_APP_URL) return;
       try {
         const resp = await fetch(GS_WEB_APP_URL);
         const data = await resp.json();
         if (data.status === 'ok') {
+          if (data.takwim && data.takwim.length > 0) appData.takwim = data.takwim;
           if (data.tetapan) {
             if (data.tetapan.logo_url) appData.logoUrl = data.tetapan.logo_url;
             if (data.tetapan.plan2d_url) appData.plan2dUrl = data.tetapan.plan2d_url;
