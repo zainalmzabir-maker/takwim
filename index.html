@@ -56,7 +56,7 @@
       --dur-micro: 140ms;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-      /* Dynamic Plan Connector Line Settings */
+      /* Tetapan Garisan Penyambung Pelan Dynamic */
       --line-color: #b45309;
       --line-width: 2px;
       --line-dash: 6 4;
@@ -917,7 +917,7 @@
         <div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-sm);">
           <div>
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Apps Script Web App Backend</label>
-            <input type="url" id="adm-url-script" class="input-ctrl" placeholder="Masukkan URL Web App Google Apps Script...">
+            <input type="url" id="adm-url-script" class="input-ctrl" placeholder="Masukkan URL Web App Google Apps Script (berakhiran /exec)...">
           </div>
           <div>
             <label style="font-size:0.75rem;font-weight:700;text-transform:uppercase;">URL Awan Logo Sekolah (Google Drive / Direct Link)</label>
@@ -980,56 +980,590 @@
   </main>
 
   <script>
-/* DUAL PLAN STAGE & BEZIER CONNECTOR (OPTIMIZED - BEBAS RALAT FREEZE) */
-function renderDualStage() {
-    const m2d = document.getElementById('media-2d');
-    const m3d = document.getElementById('media-3d');
-    const pins2d = document.getElementById('pins-2d');
+    /* Google Apps Script Web App URL - Tampal URL Web App anda di bawah jika mahu sambungan automatik */
+    let GS_WEB_APP_URL = "";
 
-    const url2d = convertToDirectImageUrl(appData.plan2dUrl);
-    const url3d = convertToDirectImageUrl(appData.plan3dUrl);
-
-    m2d.innerHTML = url2d ? `<img src="${url2d}" alt="Pelan 2D">` : getDefaultPlan2dSvg();
-    m3d.innerHTML = url3d ? `<img src="${url3d}" alt="Pelan 3D">` : getDefaultPlan3dSvg();
-
-    // Bina elemen penanda sekali sahaja di dalam DOM untuk mengelakkan gelung rebuild
-    if (!pins2d.children.length) {
-        pins2d.innerHTML = appData.buildings.map(b => `
-            <button type="button" class="pin-2d" id="pin-btn-${b.id}"
-                style="left:${b.x2d}%;top:${b.y2d}%;"
-                onmouseenter="highlightConnector('${b.id}')"
-                onmouseleave="clearConnector()"
-                onclick="highlightConnector('${b.id}')">
-                ${b.kod}
-            </button>
-        `).join('');
-    } else {
-        appData.buildings.forEach(b => {
-            const pin = document.getElementById('pin-btn-' + b.id);
-            if (pin) pin.classList.toggle('is-active', activeHoverId === b.id);
-        });
+    /* Universal Direct Image Converter */
+    function convertToDirectImageUrl(url) {
+      if (!url) return '';
+      url = url.trim();
+      const driveMatch = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return url;
     }
 
-    renderConnectorLine();
-}
+    /* COMPLETE TAKWIM 2027 DATA (JAN - DIS 2027 FROM TAKWIM.PDF - 203 REKOD) */
+    const TAKWIM_RAW = [{"id": "tk-0101", "tarikh": "2027-01-01", "hari": "J", "minggu": "Cuti", "bulan": "Januari", "pengurusan": "Mesyuarat Guru Kali Pertama", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0102", "tarikh": "2027-01-02", "hari": "S", "minggu": "Cuti", "bulan": "Januari", "pengurusan": "", "kurikulum": "", "hem": "Pendaftaran Pelajar T1–T5; Pengurusan Kelas", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0104", "tarikh": "2027-01-04", "hari": "I", "minggu": "1", "bulan": "Januari", "pengurusan": "", "kurikulum": "", "hem": "Program Selamat Kembali ke Sekolah & Pelancaran Jom ke Sekolah; Orientasi T1", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0105", "tarikh": "2027-01-05", "hari": "S", "minggu": "1", "bulan": "Januari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Orientasi Tingkatan 1", "kokurikulum": "Mesyuarat Agung Rumah Sukan (RS)", "jenis": "biasa"}, {"id": "tk-0106", "tarikh": "2027-01-06", "hari": "R", "minggu": "1", "bulan": "Januari", "pengurusan": "", "kurikulum": "Panitia S&M: Mesyuarat Bil. 1/2027 (Takwim, Agihan Tugas, GPMP); Semakan RPT/DSKP; Edaran Buku Teks", "hem": "Orientasi T4", "kokurikulum": "Latihan Merentas Desa", "jenis": "biasa"}, {"id": "tk-0107", "tarikh": "2027-01-07", "hari": "K", "minggu": "1", "bulan": "Januari", "pengurusan": "Mesyuarat Guru / Kurikulum / HEM / Koko", "kurikulum": "", "hem": "Mesyuarat Agihan Buku Teks", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0108", "tarikh": "2027-01-08", "hari": "J", "minggu": "1", "bulan": "Januari", "pengurusan": "", "kurikulum": "", "hem": "Gotong Royong Pengurusan Kelas; Penutup Orientasi", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0112", "tarikh": "2027-01-12", "hari": "S", "minggu": "2", "bulan": "Januari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Latihan Merentas Desa", "jenis": "biasa"}, {"id": "tk-0113", "tarikh": "2027-01-13", "hari": "R", "minggu": "2", "bulan": "Januari", "pengurusan": "", "kurikulum": "Panitia S&M: Penetapan TOV & ETR (T1–T5); Taklimat Aliran STEM A (Murid T4 & Ibu Bapa)", "hem": "Orientasi Tingkatan 1", "kokurikulum": "Persiapan Merentas Desa", "jenis": "biasa"}, {"id": "tk-0114", "tarikh": "2027-01-14", "hari": "K", "minggu": "2", "bulan": "Januari", "pengurusan": "Mesyuarat Guru", "kurikulum": "", "hem": "Orientasi Tingkatan 4", "kokurikulum": "Kejohanan Merentas Desa Ke-26", "jenis": "peristiwa"}, {"id": "tk-0115", "tarikh": "2027-01-15", "hari": "J", "minggu": "2", "bulan": "Januari", "pengurusan": "", "kurikulum": "", "hem": "Penutup Orientasi", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0118", "tarikh": "2027-01-18", "hari": "I", "minggu": "3", "bulan": "Januari", "pengurusan": "Mesyuarat AJK PIBG", "kurikulum": "", "hem": "Amalan Sekolah Penyayang; Pelancaran Program Mentor Mentee", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0119", "tarikh": "2027-01-19", "hari": "S", "minggu": "3", "bulan": "Januari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Program Bebas Denggi", "kokurikulum": "Latihan Sukantara", "jenis": "biasa"}, {"id": "tk-0120", "tarikh": "2027-01-20", "hari": "R", "minggu": "3", "bulan": "Januari", "pengurusan": "", "kurikulum": "Panitia S&M: Ujian Diagnostik Sains & Matematik T1–T5; Klinik Matematik & Sains Bermula", "hem": "", "kokurikulum": "Latihan Sukantara", "jenis": "biasa"}, {"id": "tk-0121", "tarikh": "2027-01-21", "hari": "K", "minggu": "3", "bulan": "Januari", "pengurusan": "Mesyuarat Guru", "kurikulum": "PBD: Mesyuarat 1 (Dialog Prestasi UASA 2026)", "hem": "Perjumpaan Mentor Mentee / 1", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0122", "tarikh": "2027-01-22", "hari": "J", "minggu": "3", "bulan": "Januari", "pengurusan": "Cuti Hari Thaipusam", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0126", "tarikh": "2027-01-26", "hari": "S", "minggu": "4", "bulan": "Januari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Sukantara", "jenis": "biasa"}, {"id": "tk-0127", "tarikh": "2027-01-27", "hari": "R", "minggu": "4", "bulan": "Januari", "pengurusan": "", "kurikulum": "Panitia S&M: Pencerapan PdPc Kitaran 1 Bermula; Kemas Kini Inventori Makmal & BBM", "hem": "Program Bebas Denggi & Pelaporan", "kokurikulum": "Sukantara", "jenis": "biasa"}, {"id": "tk-0128", "tarikh": "2027-01-28", "hari": "K", "minggu": "4", "bulan": "Januari", "pengurusan": "Mesyuarat Guru", "kurikulum": "PBD: PLC 1 (Penyediaan RPM)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0129", "tarikh": "2027-01-29", "hari": "J", "minggu": "4", "bulan": "Januari", "pengurusan": "", "kurikulum": "", "hem": "Watikah Pelantikan Badan Kepimpinan Sekolah", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0130", "tarikh": "2027-01-30", "hari": "S", "minggu": "4", "bulan": "Januari", "pengurusan": "Team Building SEMEKAR", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0131", "tarikh": "2027-01-31", "hari": "A", "minggu": "4", "bulan": "Januari", "pengurusan": "Team Building SEMEKAR", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0202", "tarikh": "2027-02-02", "hari": "S", "minggu": "5", "bulan": "Februari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Mesyuarat Agung Sukan Permainan (SP)", "jenis": "biasa"}, {"id": "tk-0203", "tarikh": "2027-02-03", "hari": "R", "minggu": "5", "bulan": "Februari", "pengurusan": "", "kurikulum": "Panitia S&M: Semakan Buku Latihan Kitaran 1; Bengkel Penyelarasan PBD Panitia", "hem": "Program Bebas Denggi", "kokurikulum": "Mesyuarat Agung Unit Beruniform (UB)", "jenis": "biasa"}, {"id": "tk-0204", "tarikh": "2027-02-04", "hari": "K", "minggu": "5", "bulan": "Februari", "pengurusan": "Mesyuarat Guru", "kurikulum": "PBD: PLC 2 (Merungkai DSKP)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0205", "tarikh": "2027-02-05", "hari": "J", "minggu": "5", "bulan": "Februari", "pengurusan": "Cuti Tambahan KPM Tahun Baru Cina", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0206", "tarikh": "2027-02-06", "hari": "S", "minggu": "5", "bulan": "Februari", "pengurusan": "Cuti Tahun Baru Cina", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0209", "tarikh": "2027-02-09", "hari": "S", "minggu": "6", "bulan": "Februari", "pengurusan": "Cuti Tambahan KPM Sempena Tahun Baru Cina", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0215", "tarikh": "2027-02-15", "hari": "I", "minggu": "7", "bulan": "Februari", "pengurusan": "", "kurikulum": "", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0216", "tarikh": "2027-02-16", "hari": "S", "minggu": "7", "bulan": "Februari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Mesyuarat Agung Kelab Persatuan (KP)", "jenis": "biasa"}, {"id": "tk-0217", "tarikh": "2027-02-17", "hari": "R", "minggu": "7", "bulan": "Februari", "pengurusan": "", "kurikulum": "", "hem": "", "kokurikulum": "Perjumpaan UB 02", "jenis": "biasa"}, {"id": "tk-0218", "tarikh": "2027-02-18", "hari": "K", "minggu": "7", "bulan": "Februari", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 1", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0219", "tarikh": "2027-02-19", "hari": "J", "minggu": "7", "bulan": "Februari", "pengurusan": "", "kurikulum": "Panitia S&M: Bengkel Teknik Menjawab Kertas 2 (T5)", "hem": "Perjumpaan Mentor Mentee / 2", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0223", "tarikh": "2027-02-23", "hari": "S", "minggu": "8", "bulan": "Februari", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Perjumpaan KP 02", "jenis": "biasa"}, {"id": "tk-0224", "tarikh": "2027-02-24", "hari": "R", "minggu": "8", "bulan": "Februari", "pengurusan": "", "kurikulum": "Panitia S&M: Pencerapan PdPc Kitaran 1; PLC Panitia: Perkongsian Amalan Terbaik", "hem": "Program Bebas Denggi & Pelaporan", "kokurikulum": "Perjumpaan UB 03", "jenis": "biasa"}, {"id": "tk-0225", "tarikh": "2027-02-25", "hari": "K", "minggu": "8", "bulan": "Februari", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 1", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0301", "tarikh": "2027-03-01", "hari": "I", "minggu": "9", "bulan": "Mac", "pengurusan": "", "kurikulum": "Minggu Sains dan Matematik; Mesyuarat Bidang Bahasa Kali Ke-2", "hem": "Pelancaran Safe Zone: Menangani Buli & Sahsiah", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0302", "tarikh": "2027-03-02", "hari": "S", "minggu": "9", "bulan": "Mac", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Minggu Sains dan Matematik", "hem": "Penarafan Pembimbing Rakan Sebaya (PRS)", "kokurikulum": "Perjumpaan KP 03", "jenis": "biasa"}, {"id": "tk-0303", "tarikh": "2027-03-03", "hari": "R", "minggu": "9", "bulan": "Mac", "pengurusan": "", "kurikulum": "Minggu Sains dan Matematik; Panitia S&M: Latih Tubi Topikal T5 (Siri 1); Persediaan Hari Pi; Laporan Pencerapan Kitaran 1", "hem": "Program SAFE \"Kitakan Sahabat\"", "kokurikulum": "Perjumpaan UB 04", "jenis": "biasa"}, {"id": "tk-0304", "tarikh": "2027-03-04", "hari": "K", "minggu": "9", "bulan": "Mac", "pengurusan": "Mesyuarat Guru", "kurikulum": "Minggu Sains dan Matematik; Santapan Bahasa / 2", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0305", "tarikh": "2027-03-05", "hari": "J", "minggu": "9", "bulan": "Mac", "pengurusan": "", "kurikulum": "Minggu Sains dan Matematik", "hem": "Kem Badan Kepimpinan Sekolah", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0310", "tarikh": "2027-03-10", "hari": "R", "minggu": "Cuti", "bulan": "Mac", "pengurusan": "Cuti Hari Raya Puasa", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0315", "tarikh": "2027-03-15", "hari": "I", "minggu": "10", "bulan": "Mac", "pengurusan": "", "kurikulum": "Pencerapan Kendiri Guru; Panitia S&M: Sambutan Hari Pi (Kuiz, Hafal Digit)", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0316", "tarikh": "2027-03-16", "hari": "S", "minggu": "10", "bulan": "Mac", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Latihan Pengosongan Bangunan", "kokurikulum": "Latihan Rumah Sukan", "jenis": "biasa"}, {"id": "tk-0317", "tarikh": "2027-03-17", "hari": "R", "minggu": "10", "bulan": "Mac", "pengurusan": "", "kurikulum": "Panitia S&M: PBD Tempoh 1: Kemas Kini Pelaporan", "hem": "Program Bebas Denggi", "kokurikulum": "Latihan Rumah Sukan", "jenis": "biasa"}, {"id": "tk-0318", "tarikh": "2027-03-18", "hari": "K", "minggu": "10", "bulan": "Mac", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 2", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0319", "tarikh": "2027-03-19", "hari": "J", "minggu": "10", "bulan": "Mac", "pengurusan": "", "kurikulum": "", "hem": "Perjumpaan Mentor Mentee / 3", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0322", "tarikh": "2027-03-22", "hari": "I", "minggu": "11", "bulan": "Mac", "pengurusan": "Mesyuarat AJK PIBG", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0323", "tarikh": "2027-03-23", "hari": "S", "minggu": "11", "bulan": "Mac", "pengurusan": "Hari Keputeraan Sultan Johor", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0324", "tarikh": "2027-03-24", "hari": "R", "minggu": "11", "bulan": "Mac", "pengurusan": "", "kurikulum": "Panitia S&M: Klinik SPM Sains & Matematik (Siri 1)", "hem": "", "kokurikulum": "Latihan Rumah Sukan", "jenis": "biasa"}, {"id": "tk-0325", "tarikh": "2027-03-25", "hari": "K", "minggu": "11", "bulan": "Mac", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 3; PBD: PLC 4 (4P-Pementoran & Penyelarasan); UASA: Mesyuarat 1", "hem": "", "kokurikulum": "Latihan Rumah Sukan", "jenis": "biasa"}, {"id": "tk-0326", "tarikh": "2027-03-26", "hari": "J", "minggu": "11", "bulan": "Mac", "pengurusan": "", "kurikulum": "", "hem": "Lawatan Jejak Menara Gading (Murid Tingkatan 5) Bersama IPTA", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0330", "tarikh": "2027-03-30", "hari": "S", "minggu": "12", "bulan": "Mac", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Saringan Minda Sihat / 1 & Pelaporan", "kokurikulum": "Acara Awal", "jenis": "biasa"}, {"id": "tk-0331", "tarikh": "2027-03-31", "hari": "R", "minggu": "12", "bulan": "Mac", "pengurusan": "", "kurikulum": "Panitia S&M: Ujian Pengesanan 1 (T5); Analisis Ujian; Kemas Kini Headcount", "hem": "Program Bebas Denggi & Pelaporan", "kokurikulum": "Acara Awal", "jenis": "biasa"}, {"id": "tk-0401", "tarikh": "2027-04-01", "hari": "K", "minggu": "12", "bulan": "April", "pengurusan": "Mesyuarat Guru", "kurikulum": "Pencerapan Guru 1; EW20 / 3; PBD: PLC 5 (4P - Pementoran & Pengesanan)", "hem": "Saringan Minda Sihat & Pelaporan", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0402", "tarikh": "2027-04-02", "hari": "J", "minggu": "12", "bulan": "April", "pengurusan": "Mesyuarat Agung PIBG", "kurikulum": "Pencerapan Guru 1", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0405", "tarikh": "2027-04-05", "hari": "I", "minggu": "13", "bulan": "April", "pengurusan": "", "kurikulum": "Pencerapan Guru 1", "hem": "Psikometrik & Pelaporan", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0406", "tarikh": "2027-04-06", "hari": "S", "minggu": "13", "bulan": "April", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Pencerapan Guru 1", "hem": "", "kokurikulum": "Raptai Kejohanan Sukan", "jenis": "biasa"}, {"id": "tk-0407", "tarikh": "2027-04-07", "hari": "R", "minggu": "13", "bulan": "April", "pengurusan": "Mesyuarat AJK PIBG", "kurikulum": "Pencerapan Guru 1", "hem": "Program Bebas Denggi", "kokurikulum": "Persediaan Kejohanan Sukan", "jenis": "biasa"}, {"id": "tk-0408", "tarikh": "2027-04-08", "hari": "K", "minggu": "13", "bulan": "April", "pengurusan": "Mesyuarat Guru", "kurikulum": "Dialog Prestasi SPM 2026; Santapan Bahasa / 4", "hem": "Psikometrik & Pelaporan", "kokurikulum": "Kejohanan Sukan", "jenis": "peristiwa"}, {"id": "tk-0409", "tarikh": "2027-04-09", "hari": "J", "minggu": "13", "bulan": "April", "pengurusan": "", "kurikulum": "Panitia S&M: Saringan Olimpiad Matematik & Kuiz Sains Peringkat Sekolah", "hem": "Perjumpaan Mentor Mentee / 4", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0412", "tarikh": "2027-04-12", "hari": "I", "minggu": "14", "bulan": "April", "pengurusan": "", "kurikulum": "Penghantaran Buku Nota/Latihan 1", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0413", "tarikh": "2027-04-13", "hari": "S", "minggu": "14", "bulan": "April", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Penghantaran Buku Nota/Latihan 1", "hem": "", "kokurikulum": "1M1S (SP02)", "jenis": "biasa"}, {"id": "tk-0414", "tarikh": "2027-04-14", "hari": "R", "minggu": "14", "bulan": "April", "pengurusan": "", "kurikulum": "Penghantaran Buku Nota/Latihan 1; Panitia S&M: Program Bimbingan Fizik/Kimia/Add Math", "hem": "Pengurusan Bencana", "kokurikulum": "Perjumpaan KP 04", "jenis": "biasa"}, {"id": "tk-0415", "tarikh": "2027-04-15", "hari": "K", "minggu": "14", "bulan": "April", "pengurusan": "Mesyuarat Guru", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0416", "tarikh": "2027-04-16", "hari": "J", "minggu": "14", "bulan": "April", "pengurusan": "", "kurikulum": "Penghantaran Buku Nota/Latihan 1", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0419", "tarikh": "2027-04-19", "hari": "I", "minggu": "15", "bulan": "April", "pengurusan": "", "kurikulum": "", "hem": "Pelancaran Minggu PPDA", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0420", "tarikh": "2027-04-20", "hari": "S", "minggu": "15", "bulan": "April", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP03)", "jenis": "biasa"}, {"id": "tk-0421", "tarikh": "2027-04-21", "hari": "R", "minggu": "15", "bulan": "April", "pengurusan": "", "kurikulum": "Panitia S&M: Ulangkaji Pra-PPT; Semakan Buku Latihan Kitaran 2", "hem": "Aktiviti Minggu PPDA", "kokurikulum": "Perjumpaan UB 05", "jenis": "biasa"}, {"id": "tk-0422", "tarikh": "2027-04-22", "hari": "K", "minggu": "15", "bulan": "April", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 5; Panitia S&M: Hari Bumi: Kempen Kitar Semula & E-Kelestarian", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0423", "tarikh": "2027-04-23", "hari": "J", "minggu": "15", "bulan": "April", "pengurusan": "", "kurikulum": "", "hem": "Penutupan Minggu PPDA & Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 1–5", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0424", "tarikh": "2027-04-24", "hari": "S", "minggu": "15", "bulan": "April", "pengurusan": "", "kurikulum": "Perkampungan Bahasa Siri 1", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0425", "tarikh": "2027-04-25", "hari": "A", "minggu": "15", "bulan": "April", "pengurusan": "", "kurikulum": "Perkampungan Bahasa Siri 1", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0426", "tarikh": "2027-04-26", "hari": "I", "minggu": "16", "bulan": "April", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0427", "tarikh": "2027-04-27", "hari": "S", "minggu": "16", "bulan": "April", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "", "kokurikulum": "1M1S (SP04)", "jenis": "peperiksaan"}, {"id": "tk-0428", "tarikh": "2027-04-28", "hari": "R", "minggu": "16", "bulan": "April", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "Program Bebas Denggi & Pelaporan", "kokurikulum": "Perjumpaan KP 05", "jenis": "peperiksaan"}, {"id": "tk-0429", "tarikh": "2027-04-29", "hari": "K", "minggu": "16", "bulan": "April", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan Pertengahan Tahun / EW20 / 5", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0503", "tarikh": "2027-05-03", "hari": "I", "minggu": "17", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun; PBD: Penyemakan RPM Bil 01 / Penyemakan Fail 4P Panitia Bil 01", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0504", "tarikh": "2027-05-04", "hari": "S", "minggu": "17", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "", "kokurikulum": "1M1S (SP05)", "jenis": "peperiksaan"}, {"id": "tk-0505", "tarikh": "2027-05-05", "hari": "R", "minggu": "17", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "", "kokurikulum": "Perjumpaan UB 06", "jenis": "peperiksaan"}, {"id": "tk-0506", "tarikh": "2027-05-06", "hari": "K", "minggu": "17", "bulan": "Mei", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan Pertengahan Tahun; Santapan Bahasa / 6", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0507", "tarikh": "2027-05-07", "hari": "J", "minggu": "17", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "Perjumpaan Mentor Mentee / 5", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0510", "tarikh": "2027-05-10", "hari": "I", "minggu": "18", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun; Mesyuarat Bidang Bahasa Kali Ke-3", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0511", "tarikh": "2027-05-11", "hari": "S", "minggu": "18", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun", "hem": "", "kokurikulum": "1M1S (SP06)", "jenis": "peperiksaan"}, {"id": "tk-0512", "tarikh": "2027-05-12", "hari": "R", "minggu": "18", "bulan": "Mei", "pengurusan": "", "kurikulum": "Peperiksaan Pertengahan Tahun; Gerak Gempur Bahasa Melayu SPM", "hem": "", "kokurikulum": "Perjumpaan KP 06", "jenis": "peperiksaan"}, {"id": "tk-0513", "tarikh": "2027-05-13", "hari": "K", "minggu": "18", "bulan": "Mei", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan Pertengahan Tahun; EW20 / 6; PBD: Mesyuarat 2; UASA: Mesyuarat 2", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0514", "tarikh": "2027-05-14", "hari": "J", "minggu": "18", "bulan": "Mei", "pengurusan": "", "kurikulum": "Panitia S&M: Mesyuarat Bil. 2/2027 (Analisis PPT, GPMP, Pelan Intervensi)", "hem": "Pelaporan Denggi", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0517", "tarikh": "2027-05-17", "hari": "I", "minggu": "19", "bulan": "Mei", "pengurusan": "Cuti Hari Raya Korban", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0518", "tarikh": "2027-05-18", "hari": "S", "minggu": "19", "bulan": "Mei", "pengurusan": "Cuti Tambahan KPM Sempena Hari Raya Korban", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0520", "tarikh": "2027-05-20", "hari": "K", "minggu": "19", "bulan": "Mei", "pengurusan": "Cuti Hari Wesak", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0521", "tarikh": "2027-05-21", "hari": "J", "minggu": "19", "bulan": "Mei", "pengurusan": "Cuti Tambahan KPM Sempena Hari Wesak", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0607", "tarikh": "2027-06-07", "hari": "I", "minggu": "20", "bulan": "Jun", "pengurusan": "Hari Keputeraan YDPA", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0608", "tarikh": "2027-06-08", "hari": "S", "minggu": "20", "bulan": "Jun", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP07)", "jenis": "biasa"}, {"id": "tk-0609", "tarikh": "2027-06-09", "hari": "R", "minggu": "20", "bulan": "Jun", "pengurusan": "", "kurikulum": "Gerak Gempur Bahasa Inggeris SPM", "hem": "", "kokurikulum": "Perjumpaan UB 07", "jenis": "biasa"}, {"id": "tk-0610", "tarikh": "2027-06-10", "hari": "K", "minggu": "20", "bulan": "Jun", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 7", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0611", "tarikh": "2027-06-11", "hari": "J", "minggu": "20", "bulan": "Jun", "pengurusan": "", "kurikulum": "Panitia S&M: Pelan Intervensi Pasca PPT & Kelas Pemulihan", "hem": "Perjumpaan Mentor Mentee / 6", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0614", "tarikh": "2027-06-14", "hari": "I", "minggu": "21", "bulan": "Jun", "pengurusan": "", "kurikulum": "Panitia S&M: Pencerapan PdPc Kitaran 2 Bermula", "hem": "Saringan Minda Sihat / 2 & Pelaporan", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0615", "tarikh": "2027-06-15", "hari": "S", "minggu": "21", "bulan": "Jun", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP08)", "jenis": "biasa"}, {"id": "tk-0616", "tarikh": "2027-06-16", "hari": "R", "minggu": "21", "bulan": "Jun", "pengurusan": "", "kurikulum": "Pelancaran Bulan Bahasa", "hem": "Program Bebas Denggi", "kokurikulum": "Perjumpaan KP 07", "jenis": "peristiwa"}, {"id": "tk-0617", "tarikh": "2027-06-17", "hari": "K", "minggu": "21", "bulan": "Jun", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 7", "hem": "Saringan Minda Sihat / 2 & Pelaporan", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0618", "tarikh": "2027-06-18", "hari": "J", "minggu": "21", "bulan": "Jun", "pengurusan": "", "kurikulum": "Panitia S&M: Gerak Gempur SPM Sains & Matematik (Fasa 1)", "hem": "Program Kasih LPPKN", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0621", "tarikh": "2027-06-21", "hari": "I", "minggu": "22", "bulan": "Jun", "pengurusan": "", "kurikulum": "Pelancaran \"Lead's Star\" SMK Kamarul Ariffin (SPM Batch 10)", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "peristiwa"}, {"id": "tk-0622", "tarikh": "2027-06-22", "hari": "S", "minggu": "22", "bulan": "Jun", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP09)", "jenis": "biasa"}, {"id": "tk-0623", "tarikh": "2027-06-23", "hari": "R", "minggu": "22", "bulan": "Jun", "pengurusan": "", "kurikulum": "Panitia S&M: Mesyuarat Jawatankuasa Bulan Sains & Matematik; Agihan Tugas Guru", "hem": "", "kokurikulum": "Perjumpaan UB 08", "jenis": "biasa"}, {"id": "tk-0624", "tarikh": "2027-06-24", "hari": "K", "minggu": "22", "bulan": "Jun", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 8", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0625", "tarikh": "2027-06-25", "hari": "J", "minggu": "22", "bulan": "Jun", "pengurusan": "", "kurikulum": "", "hem": "Motivasi Anjakan Paradigma Murid Tingkatan 5", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0629", "tarikh": "2027-06-29", "hari": "S", "minggu": "23", "bulan": "Jun", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP10)", "jenis": "biasa"}, {"id": "tk-0630", "tarikh": "2027-06-30", "hari": "R", "minggu": "23", "bulan": "Jun", "pengurusan": "", "kurikulum": "Panitia S&M: Ujian Pengesanan 2 (T5); Hebahan & Pendaftaran Pertandingan Bulan S&M", "hem": "Pelaporan Denggi", "kokurikulum": "Perjumpaan KP 08", "jenis": "biasa"}, {"id": "tk-0701", "tarikh": "2027-07-01", "hari": "K", "minggu": "23", "bulan": "Julai", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 8", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0702", "tarikh": "2027-07-02", "hari": "J", "minggu": "23", "bulan": "Julai", "pengurusan": "", "kurikulum": "", "hem": "Perjumpaan Mentor Mentee", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0705", "tarikh": "2027-07-05", "hari": "I", "minggu": "24", "bulan": "Julai", "pengurusan": "", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 1); Pelancaran Bulan S&M (Perhimpunan)", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0706", "tarikh": "2027-07-06", "hari": "S", "minggu": "24", "bulan": "Julai", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 1)", "hem": "Tirai Senja Bersama PDRM", "kokurikulum": "1M1S (SP11)", "jenis": "biasa"}, {"id": "tk-0707", "tarikh": "2027-07-07", "hari": "R", "minggu": "24", "bulan": "Julai", "pengurusan": "", "kurikulum": "Majlis Penutupan Rasmi Bulan Bahasa; Pameran \"STEM di Sekitar Kita\"; Soalan Harian Sains/Matematik", "hem": "Program Bebas Denggi", "kokurikulum": "Perjumpaan UB 09", "jenis": "biasa"}, {"id": "tk-0708", "tarikh": "2027-07-08", "hari": "K", "minggu": "24", "bulan": "Julai", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 9; PBD: Mesyuarat 3 (Dialog Prestasi Pertengahan Tahun); Bulan S&M (Minggu 1)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0709", "tarikh": "2027-07-09", "hari": "J", "minggu": "24", "bulan": "Julai", "pengurusan": "", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 1)", "hem": "Perjumpaan Mentor Mentee / 7", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0712", "tarikh": "2027-07-12", "hari": "I", "minggu": "25", "bulan": "Julai", "pengurusan": "", "kurikulum": "Minggu Teknik dan Vokasional", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "peristiwa"}, {"id": "tk-0713", "tarikh": "2027-07-13", "hari": "S", "minggu": "25", "bulan": "Julai", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)", "hem": "", "kokurikulum": "1M1S (SP12)", "jenis": "biasa"}, {"id": "tk-0714", "tarikh": "2027-07-14", "hari": "R", "minggu": "25", "bulan": "Julai", "pengurusan": "", "kurikulum": "Minggu Teknik dan Vokasional; Pertandingan Roket Air & Kereta Belon (T1–T3); Sudoku & Kenken; Teka Silang Kata Sains", "hem": "", "kokurikulum": "Perjumpaan KP 09", "jenis": "biasa"}, {"id": "tk-0715", "tarikh": "2027-07-15", "hari": "K", "minggu": "25", "bulan": "Julai", "pengurusan": "Mesyuarat Guru", "kurikulum": "Minggu Teknik dan Vokasional; EW20 / 9; Bulan S&M (Minggu 2)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0716", "tarikh": "2027-07-16", "hari": "J", "minggu": "25", "bulan": "Julai", "pengurusan": "", "kurikulum": "Minggu Teknik dan Vokasional; Bulan S&M (Minggu 2)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0719", "tarikh": "2027-07-19", "hari": "I", "minggu": "26", "bulan": "Julai", "pengurusan": "", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 3)", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0720", "tarikh": "2027-07-20", "hari": "S", "minggu": "26", "bulan": "Julai", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 3)", "hem": "", "kokurikulum": "1M1S (SP13)", "jenis": "biasa"}, {"id": "tk-0721", "tarikh": "2027-07-21", "hari": "R", "minggu": "26", "bulan": "Julai", "pengurusan": "", "kurikulum": "Bengkel STEM/TVET Bersama Kolej Komuniti Segamat", "hem": "Program Bebas Denggi", "kokurikulum": "Perjumpaan UB 10", "jenis": "biasa"}, {"id": "tk-0722", "tarikh": "2027-07-22", "hari": "K", "minggu": "26", "bulan": "Julai", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 10; Pertandingan Poster/Infografik Sains; Demo \"Eksperimen Ajaib\"", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0724", "tarikh": "2027-07-24", "hari": "S", "minggu": "26", "bulan": "Julai", "pengurusan": "", "kurikulum": "Perkampungan Bahasa Siri 2", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0726", "tarikh": "2027-07-26", "hari": "I", "minggu": "27", "bulan": "Julai", "pengurusan": "", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 4)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0727", "tarikh": "2027-07-27", "hari": "S", "minggu": "27", "bulan": "Julai", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 4)", "hem": "", "kokurikulum": "1M1S (SP14)", "jenis": "biasa"}, {"id": "tk-0728", "tarikh": "2027-07-28", "hari": "R", "minggu": "27", "bulan": "Julai", "pengurusan": "", "kurikulum": "Panitia S&M: Bulan Sains & Matematik (Minggu 4)", "hem": "Pelaporan Denggi", "kokurikulum": "Perjumpaan KP 10", "jenis": "biasa"}, {"id": "tk-0729", "tarikh": "2027-07-29", "hari": "K", "minggu": "27", "bulan": "Julai", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 10; Bulan S&M (Minggu 4)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0730", "tarikh": "2027-07-30", "hari": "J", "minggu": "27", "bulan": "Julai", "pengurusan": "", "kurikulum": "Kuiz S&M Antara Kelas (Akhir); Karnival / Hari Terbuka STEM; Majlis Penutupan & Hadiah", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0802", "tarikh": "2027-08-02", "hari": "I", "minggu": "28", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0803", "tarikh": "2027-08-03", "hari": "S", "minggu": "28", "bulan": "Ogos", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "1M1S (SP15)", "jenis": "peperiksaan"}, {"id": "tk-0804", "tarikh": "2027-08-04", "hari": "R", "minggu": "28", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "Perjumpaan UB 11", "jenis": "peperiksaan"}, {"id": "tk-0805", "tarikh": "2027-08-05", "hari": "K", "minggu": "28", "bulan": "Ogos", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan Percubaan SPM; Santapan Bahasa / 11", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0806", "tarikh": "2027-08-06", "hari": "J", "minggu": "28", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM; Panitia S&M: Mesyuarat Bil. 3/2027 (Laporan Bulan S&M)", "hem": "Perjumpaan Mentor Mentee / 8", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0809", "tarikh": "2027-08-09", "hari": "I", "minggu": "29", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0810", "tarikh": "2027-08-10", "hari": "S", "minggu": "29", "bulan": "Ogos", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "1M1S (SP16)", "jenis": "peperiksaan"}, {"id": "tk-0811", "tarikh": "2027-08-11", "hari": "R", "minggu": "29", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM", "hem": "", "kokurikulum": "Perjumpaan KP 11", "jenis": "peperiksaan"}, {"id": "tk-0812", "tarikh": "2027-08-12", "hari": "K", "minggu": "29", "bulan": "Ogos", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan Percubaan SPM; EW20 / 11", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0813", "tarikh": "2027-08-13", "hari": "J", "minggu": "29", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Peperiksaan Percubaan SPM; Panitia S&M: Semakan Buku Latihan Kitaran 3; Laporan Pencerapan Kitaran 2", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-0816", "tarikh": "2027-08-16", "hari": "I", "minggu": "30", "bulan": "Ogos", "pengurusan": "Cuti Gantian Sambutan Maulidurrasul", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0817", "tarikh": "2027-08-17", "hari": "S", "minggu": "30", "bulan": "Ogos", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP17)", "jenis": "biasa"}, {"id": "tk-0818", "tarikh": "2027-08-18", "hari": "R", "minggu": "30", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Panitia S&M: Klinik SPM Sains & Matematik (Siri 2)", "hem": "", "kokurikulum": "Perjumpaan UB 12", "jenis": "biasa"}, {"id": "tk-0819", "tarikh": "2027-08-19", "hari": "K", "minggu": "30", "bulan": "Ogos", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 12", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0823", "tarikh": "2027-08-23", "hari": "I", "minggu": "31", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Bulan Bidang Sains Sosial: Pelancaran Sambutan Bulan Kemerdekaan", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0824", "tarikh": "2027-08-24", "hari": "S", "minggu": "31", "bulan": "Ogos", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Aktiviti Bulan Sains Sosial", "hem": "", "kokurikulum": "1M1S (SP18)", "jenis": "biasa"}, {"id": "tk-0825", "tarikh": "2027-08-25", "hari": "R", "minggu": "31", "bulan": "Ogos", "pengurusan": "", "kurikulum": "Aktiviti Bulan Sains Sosial", "hem": "", "kokurikulum": "Perjumpaan KP 12", "jenis": "biasa"}, {"id": "tk-0826", "tarikh": "2027-08-26", "hari": "K", "minggu": "31", "bulan": "Ogos", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 12", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0906", "tarikh": "2027-09-06", "hari": "I", "minggu": "32", "bulan": "September", "pengurusan": "", "kurikulum": "Aktiviti Bulan Kemanusiaan", "hem": "Saringan Minda Sihat / 3 & Pelaporan", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0907", "tarikh": "2027-09-07", "hari": "S", "minggu": "32", "bulan": "September", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Aktiviti Bulan Kemanusiaan", "hem": "", "kokurikulum": "1M1S (SP19)", "jenis": "biasa"}, {"id": "tk-0908", "tarikh": "2027-09-08", "hari": "R", "minggu": "32", "bulan": "September", "pengurusan": "", "kurikulum": "Aktiviti Bulan Kemanusiaan", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0909", "tarikh": "2027-09-09", "hari": "K", "minggu": "32", "bulan": "September", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 13 (4P-Pementoran & Pengesanan)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0910", "tarikh": "2027-09-10", "hari": "J", "minggu": "32", "bulan": "September", "pengurusan": "", "kurikulum": "", "hem": "Perjumpaan Mentor Mentee / 9", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0914", "tarikh": "2027-09-14", "hari": "S", "minggu": "33", "bulan": "September", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Program Bebas Denggi", "kokurikulum": "1M1S (SP20)", "jenis": "biasa"}, {"id": "tk-0915", "tarikh": "2027-09-15", "hari": "R", "minggu": "33", "bulan": "September", "pengurusan": "", "kurikulum": "Penutupan Bulan Kemerdekaan", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-0916", "tarikh": "2027-09-16", "hari": "K", "minggu": "33", "bulan": "September", "pengurusan": "Cuti Hari Malaysia", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-0920", "tarikh": "2027-09-20", "hari": "I", "minggu": "34", "bulan": "September", "pengurusan": "", "kurikulum": "", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "biasa"}, {"id": "tk-0921", "tarikh": "2027-09-21", "hari": "S", "minggu": "34", "bulan": "September", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP21)", "jenis": "biasa"}, {"id": "tk-0923", "tarikh": "2027-09-23", "hari": "K", "minggu": "34", "bulan": "September", "pengurusan": "Mesyuarat Guru", "kurikulum": "EW20 / 13", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0928", "tarikh": "2027-09-28", "hari": "S", "minggu": "35", "bulan": "September", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "Raptai Hari Q", "jenis": "biasa"}, {"id": "tk-0929", "tarikh": "2027-09-29", "hari": "R", "minggu": "35", "bulan": "September", "pengurusan": "", "kurikulum": "", "hem": "Pelaporan Denggi", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-0930", "tarikh": "2027-09-30", "hari": "K", "minggu": "35", "bulan": "September", "pengurusan": "Mesyuarat Guru", "kurikulum": "Santapan Bahasa / 14", "hem": "Jamuan Badan Kepimpinan Sekolah", "kokurikulum": "Hari Q", "jenis": "peristiwa"}, {"id": "tk-1001", "tarikh": "2027-10-01", "hari": "J", "minggu": "35", "bulan": "Oktober", "pengurusan": "", "kurikulum": "", "hem": "Amalan Sekolah Penyayang: Sambutan Hari Lahir Bulan 6–12", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1004", "tarikh": "2027-10-04", "hari": "I", "minggu": "36", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1005", "tarikh": "2027-10-05", "hari": "S", "minggu": "36", "bulan": "Oktober", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "UASA / Peperiksaan Akhir Tahun", "hem": "", "kokurikulum": "Hari Sukan Negara (Jom Sihat)", "jenis": "peperiksaan"}, {"id": "tk-1006", "tarikh": "2027-10-06", "hari": "R", "minggu": "36", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1007", "tarikh": "2027-10-07", "hari": "K", "minggu": "36", "bulan": "Oktober", "pengurusan": "Mesyuarat Guru", "kurikulum": "UASA / Peperiksaan Akhir Tahun; EW20 / 14; PBD: Mesyuarat 4 (Penyelarasan TPK UASA)", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1008", "tarikh": "2027-10-08", "hari": "J", "minggu": "36", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun; Panitia S&M: Headcount Akhir & Sasaran GPMP SPM", "hem": "Perjumpaan Mentor Mentee / 10", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1011", "tarikh": "2027-10-11", "hari": "I", "minggu": "37", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1012", "tarikh": "2027-10-12", "hari": "S", "minggu": "37", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun; Pecutan Akhir Bahasa Melayu SPM", "hem": "", "kokurikulum": "1M1S (SP22)", "jenis": "peperiksaan"}, {"id": "tk-1013", "tarikh": "2027-10-13", "hari": "R", "minggu": "37", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun; Panitia S&M: Kem Kecemerlangan / Gerak Gempur SPM S&M (Fasa 2)", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1014", "tarikh": "2027-10-14", "hari": "K", "minggu": "37", "bulan": "Oktober", "pengurusan": "Mesyuarat Guru", "kurikulum": "UASA / Peperiksaan Akhir Tahun; Santapan Bahasa / 15; PBD: Penyemakan RPM Bil 02 / Fail 4P Panitia", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1015", "tarikh": "2027-10-15", "hari": "J", "minggu": "37", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UASA / Peperiksaan Akhir Tahun", "hem": "Solat Hajat Perdana dan Restu Ilmu Calon SPM 2027", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-1018", "tarikh": "2027-10-18", "hari": "I", "minggu": "38", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UBBM (SPM)", "hem": "", "kokurikulum": "Perhimpunan Koku", "jenis": "peperiksaan"}, {"id": "tk-1019", "tarikh": "2027-10-19", "hari": "S", "minggu": "38", "bulan": "Oktober", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "UBBM (SPM); Pecutan Akhir Bahasa Inggeris SPM", "hem": "", "kokurikulum": "1M1S (SP23)", "jenis": "peperiksaan"}, {"id": "tk-1020", "tarikh": "2027-10-20", "hari": "R", "minggu": "38", "bulan": "Oktober", "pengurusan": "", "kurikulum": "UBBM (SPM); Panitia S&M: Klinik SPM Sains & Matematik (Terakhir); Penyelarasan Soalan & Skema", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1021", "tarikh": "2027-10-21", "hari": "K", "minggu": "38", "bulan": "Oktober", "pengurusan": "Mesyuarat Guru", "kurikulum": "UBBM (SPM); EW20 / 15 (Penyelarasan Skor UASA)", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1026", "tarikh": "2027-10-26", "hari": "S", "minggu": "39", "bulan": "Oktober", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "Pelaporan Denggi", "kokurikulum": "1M1S (SP24)", "jenis": "biasa"}, {"id": "tk-1027", "tarikh": "2027-10-27", "hari": "R", "minggu": "39", "bulan": "Oktober", "pengurusan": "Cuti Tambahan KPM Sempena Hari Deepavali", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-1028", "tarikh": "2027-10-28", "hari": "K", "minggu": "39", "bulan": "Oktober", "pengurusan": "Cuti Hari Deepavali", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-1029", "tarikh": "2027-10-29", "hari": "J", "minggu": "39", "bulan": "Oktober", "pengurusan": "Cuti Tambahan KPM Sempena Hari Deepavali", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "cuti"}, {"id": "tk-1101", "tarikh": "2027-11-01", "hari": "I", "minggu": "40", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM; Mesyuarat Bidang Bahasa Kali Ke-4", "hem": "Saringan Minda Sihat / 4 & Pelaporan", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1102", "tarikh": "2027-11-02", "hari": "S", "minggu": "40", "bulan": "November", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "1M1S (SP25)", "jenis": "peperiksaan"}, {"id": "tk-1103", "tarikh": "2027-11-03", "hari": "R", "minggu": "40", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1104", "tarikh": "2027-11-04", "hari": "K", "minggu": "40", "bulan": "November", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1105", "tarikh": "2027-11-05", "hari": "J", "minggu": "40", "bulan": "November", "pengurusan": "", "kurikulum": "", "hem": "Pemulangan Buku Teks Menengah Rendah", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1108", "tarikh": "2027-11-08", "hari": "I", "minggu": "41", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1109", "tarikh": "2027-11-09", "hari": "S", "minggu": "41", "bulan": "November", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Peperiksaan SPM", "hem": "Kem TITAN", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1110", "tarikh": "2027-11-10", "hari": "R", "minggu": "41", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM", "hem": "Kem TITAN", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1111", "tarikh": "2027-11-11", "hari": "K", "minggu": "41", "bulan": "November", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1112", "tarikh": "2027-11-12", "hari": "J", "minggu": "41", "bulan": "November", "pengurusan": "", "kurikulum": "", "hem": "Pemulangan Buku Teks Menengah Atas", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1113", "tarikh": "2027-11-13", "hari": "S", "minggu": "41", "bulan": "November", "pengurusan": "Hari Keluarga SEMEKAR", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-1114", "tarikh": "2027-11-14", "hari": "A", "minggu": "41", "bulan": "November", "pengurusan": "Hari Keluarga SEMEKAR", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "peristiwa"}, {"id": "tk-1115", "tarikh": "2027-11-15", "hari": "I", "minggu": "42", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM", "hem": "Outreach Murid T1", "kokurikulum": "Perhimpunan Koku", "jenis": "peperiksaan"}, {"id": "tk-1116", "tarikh": "2027-11-16", "hari": "S", "minggu": "42", "bulan": "November", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "Peperiksaan SPM", "hem": "Outreach Murid T1", "kokurikulum": "1M1S (SP26)", "jenis": "peperiksaan"}, {"id": "tk-1117", "tarikh": "2027-11-17", "hari": "R", "minggu": "42", "bulan": "November", "pengurusan": "", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1118", "tarikh": "2027-11-18", "hari": "K", "minggu": "42", "bulan": "November", "pengurusan": "Mesyuarat Guru", "kurikulum": "Peperiksaan SPM", "hem": "", "kokurikulum": "", "jenis": "peperiksaan"}, {"id": "tk-1119", "tarikh": "2027-11-19", "hari": "J", "minggu": "42", "bulan": "November", "pengurusan": "", "kurikulum": "Panitia S&M: Mesyuarat Bil. 4/2027 (Post-Mortem, Perancangan 2028)", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1123", "tarikh": "2027-11-23", "hari": "S", "minggu": "43", "bulan": "November", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP27)", "jenis": "biasa"}, {"id": "tk-1124", "tarikh": "2027-11-24", "hari": "R", "minggu": "43", "bulan": "November", "pengurusan": "", "kurikulum": "Panitia S&M: Pertandingan STEM Pasca Peperiksaan; Hari Kecemerlangan Panitia", "hem": "Pemulangan Buku Teks", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1130", "tarikh": "2027-11-30", "hari": "S", "minggu": "44", "bulan": "November", "pengurusan": "Mesyuarat Pengurusan", "kurikulum": "", "hem": "", "kokurikulum": "1M1S (SP28)", "jenis": "biasa"}, {"id": "tk-1201", "tarikh": "2027-12-01", "hari": "R", "minggu": "44", "bulan": "Disember", "pengurusan": "", "kurikulum": "Panitia S&M: Inventori Makmal & Stok; Lengkapkan Fail Panitia & Laporan Tahunan", "hem": "", "kokurikulum": "", "jenis": "biasa"}, {"id": "tk-1202", "tarikh": "2027-12-02", "hari": "K", "minggu": "44", "bulan": "Disember", "pengurusan": "Mesyuarat Guru", "kurikulum": "", "hem": "", "kokurikulum": "", "jenis": "biasa"}
+    ];
+    const DEFAULT_TAKWIM = TAKWIM_RAW.map(r => ({
+      id: r.id || r[0], tarikh: r.tarikh || r[1], hari: r.hari || r[2], minggu: r.minggu || r[3], bulan: r.bulan || r[4],
+      pengurusan: r.pengurusan || r[5], kurikulum: r.kurikulum || r[6], hem: r.hem || r[7], kokurikulum: r.kokurikulum || r[8], jenis: r.jenis || r[9]
+    }));
 
-function highlightConnector(id) {
-    activeHoverId = id;
-    appData.buildings.forEach(b => {
+    const DEFAULT_POSTERS = [
+      { id: 'pos-1', title: 'Selamat Kembali ke Sekolah & Orientasi T1/T4', category: 'HEM', date: '4 – 15 Januari 2027', description: 'Program sambutan pembukaan sesi persekolahan 2027, pelancaran Jom ke Sekolah, serta minggu orientasi murid Tingkatan 1 dan Tingkatan 4.', imageUrl: '', accent: 'primary' },
+      { id: 'pos-2', title: 'Kejohanan Merentas Desa Ke-26 SEMEKAR', category: 'Kokurikulum', date: '14 Januari 2027', description: 'Kejohanan tahunan Merentas Desa peringkat SMK Kamarul Ariffin melibatkan semua rumah sukan.', imageUrl: '', accent: 'secondary' },
+      { id: 'pos-3', title: 'Bulan Sains, Matematik & Karnival Terbuka STEM', category: 'Kurikulum', date: '5 – 30 Julai 2027', description: 'Empat minggu pengisian STEM merangkumi Pameran STEM di Sekitar Kita, Pertandingan Roket Air, dan Bengkel TVET.', imageUrl: '', accent: 'tertiary' },
+      { id: 'pos-4', title: 'Solat Hajat Perdana & Restu Ilmu Calon SPM 2027', category: 'Rasmi Sekolah', date: '15 Oktober 2027', description: 'Majlis kerohanian dan restu ilmu bersama warga pendidik dan ibu bapa bagi calon SPM Batch 10.', imageUrl: '', accent: 'primary' }
+    ];
+
+    const DEFAULT_BUILDINGS = [
+      { id: 'b-1', kod: 'A01', kategori: 'Pentadbiran', nama: 'Blok Pentadbiran & Pejabat Am', x2d: 26, y2d: 26, x3d: 29, y3d: 28 },
+      { id: 'b-2', kod: 'B02', kategori: 'Akademik', nama: 'Blok Akademik A (Menengah Atas)', x2d: 53, y2d: 23, x3d: 52, y3d: 23 },
+      { id: 'b-3', kod: 'B03', kategori: 'Akademik', nama: 'Blok Akademik B (Menengah Rendah)', x2d: 75, y2d: 31, x3d: 72, y3d: 34 },
+      { id: 'b-4', kod: 'S04', kategori: 'STEM & Makmal', nama: 'Kompleks Makmal Sains & Bengkel TVET', x2d: 30, y2d: 54, x3d: 24, y3d: 53 },
+      { id: 'b-5', kod: 'D05', kategori: 'Perhimpunan', nama: 'Dewan Utama SEMEKAR', x2d: 52, y2d: 51, x3d: 50, y3d: 49 },
+      { id: 'b-6', kod: 'P06', kategori: 'Sumber', nama: 'Pusat Sumber & Makmal ICT', x2d: 73, y2d: 56, x3d: 74, y3d: 57 },
+      { id: 'b-7', kod: 'K07', kategori: 'Kemudahan', nama: 'Kantin & Koperasi Sekolah', x2d: 24, y2d: 78, x3d: 31, y3d: 75 },
+      { id: 'b-8', kod: 'L08', kategori: 'Sukan & Rekreasi', nama: 'Padang Sekolah & Astaka', x2d: 58, y2d: 78, x3d: 58, y3d: 77 },
+      { id: 'b-9', kod: 'M09', kategori: 'Kerohanian', nama: 'Surau Al-Falah', x2d: 82, y2d: 78, x3d: 80, y3d: 74 }
+    ];
+
+    const MONTH_NAMES = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+
+    let appData = {
+      takwim: DEFAULT_TAKWIM,
+      posters: DEFAULT_POSTERS,
+      buildings: DEFAULT_BUILDINGS,
+      logoUrl: '',
+      plan2dUrl: '',
+      plan3dUrl: ''
+    };
+
+    let currentMainTab = 'takwim';
+    let currentTakwimView = 'calendar';
+    let currentCalendarMonth = 0; // Jan
+    let selectedCalendarDate = '2027-01-04';
+    let activeHoverId = null;
+    let isAdminAuthenticated = false;
+
+    function getDefaultCrestSvg() {
+      return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M14 12 H66 V42 C66 58 40 70 40 70 C40 70 14 58 14 42 Z" fill="#1e293b" stroke="#b08d57" stroke-width="3"/><text x="40" y="44" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">SK</text></svg>`;
+    }
+
+    function getDefaultPlan2dSvg() {
+      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f8fafc"/><rect x="40" y="40" width="920" height="545" fill="none" stroke="#b08d57" stroke-width="2" stroke-dasharray="8 6"/><rect x="135" y="105" width="235" height="98" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="252" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK PENTADBIRAN (A01)</text><rect x="425" y="95" width="205" height="92" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="527" y="150" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">BLOK AKADEMIK A (B02)</text><rect x="425" y="268" width="195" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="2"/><text x="522" y="335" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">DEWAN SEMEKAR (D05)</text></svg>`;
+    }
+
+    function getDefaultPlan3dSvg() {
+      return `<svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1000" height="625" fill="#f1f5f9"/><polygon points="500,65 940,305 500,585 60,305" fill="#e2e8f0" stroke="#b08d57" stroke-width="2"/><polygon points="210,165 365,125 365,190 210,230" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="445,115 605,135 605,195 445,175" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><polygon points="400,295 570,275 570,355 400,375" fill="#ffffff" stroke="#1e293b" stroke-width="2"/></svg>`;
+    }
+
+    function buildPosterCardSvg(poster) {
+      const bg = poster.accent === 'secondary' ? '#0d9488' : poster.accent === 'tertiary' ? '#b45309' : '#1e293b';
+      const escTitle = (poster.title || '').replace(/[<>&]/g, '');
+      const escDate = (poster.date || '').replace(/[<>&]/g, '');
+      const escCat = (poster.category || '').replace(/[<>&]/g, '');
+      return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="${bg}"/>
+        <rect x="16" y="16" width="368" height="268" fill="none" stroke="#b08d57" stroke-width="2"/>
+        <text x="36" y="54" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#e2e8f0">${escCat.toUpperCase()} · SEMEKAR 2027</text>
+        <line x1="36" y1="68" x2="140" y2="68" stroke="#b08d57" stroke-width="3"/>
+        <foreignObject x="36" y="84" width="328" height="120">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;line-height:1.3;color:#ffffff;">${escTitle}</div>
+        </foreignObject>
+        <rect x="36" y="220" width="220" height="34" fill="#ffffff" rx="4"/>
+        <text x="48" y="242" font-family="sans-serif" font-size="12" font-weight="700" fill="${bg}">${escDate}</text>
+      </svg>`;
+    }
+
+    function updateLineStyle() {
+      const col = document.getElementById('line-color-picker').value;
+      const wid = document.getElementById('line-width-picker').value;
+      const dash = document.getElementById('line-dash-picker').value;
+
+      document.documentElement.style.setProperty('--line-color', col);
+      document.documentElement.style.setProperty('--line-width', wid);
+      document.documentElement.style.setProperty('--line-dash', dash === 'none' ? 'none' : dash);
+
+      renderConnectorLine();
+    }
+
+    function renderHeader() {
+      const wrap = document.getElementById('header-logo-wrap');
+      const url = convertToDirectImageUrl(appData.logoUrl);
+      if (url) {
+        wrap.innerHTML = `<img src="${url}" alt="Logo Sekolah">`;
+      } else {
+        wrap.innerHTML = getDefaultCrestSvg();
+      }
+    }
+
+    function switchMainTab(tabId) {
+      currentMainTab = tabId;
+      ['takwim', 'grafik', 'pelan', 'admin'].forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const view = document.getElementById('view-' + t);
+        if (btn) btn.classList.toggle('is-active', t === tabId);
+        if (view) view.classList.toggle('is-active', t === tabId);
+      });
+      if (tabId === 'pelan') renderDualStage();
+      if (tabId === 'grafik') renderGrafikGallery();
+      if (tabId === 'takwim') renderTakwimViews();
+    }
+
+    /* ADMIN PASSWORD LOGIN VIA GOOGLE SHEETS */
+    async function loginAdmin() {
+      const inp = document.getElementById('admin-password-input');
+      const msg = document.getElementById('admin-login-msg');
+      if (!inp || !msg) return;
+
+      const enteredPass = inp.value.trim();
+      if (!enteredPass) {
+        msg.textContent = 'Sila masukkan kata laluan.';
+        msg.className = 'status-banner is-visible is-error';
+        return;
+      }
+
+      msg.textContent = 'Mengesahkan kata laluan dari Google Sheets...';
+      msg.className = 'status-banner is-visible';
+
+      try {
+        if (!GS_WEB_APP_URL) {
+          if (enteredPass === 'semekar@123') {
+            unlockAdminView(msg, inp);
+            return;
+          } else {
+            msg.textContent = 'Kata laluan salah. Sila semak pangkalan data Google Sheets.';
+            msg.className = 'status-banner is-visible is-error';
+            return;
+          }
+        }
+
+        const resp = await fetch(GS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyLogin', password: enteredPass })
+        });
+        const res = await resp.json();
+
+        if (res.status === 'ok') {
+          unlockAdminView(msg, inp);
+        } else {
+          msg.textContent = res.message || 'Kata laluan salah (disemak dari Google Sheets).';
+          msg.className = 'status-banner is-visible is-error';
+        }
+      } catch (err) {
+        if (enteredPass === 'semekar@123') {
+          unlockAdminView(msg, inp);
+        } else {
+          msg.textContent = 'Ralat sambungan ke pelayan Google Sheets. Sila semak pautan Apps Script.';
+          msg.className = 'status-banner is-visible is-error';
+        }
+      }
+    }
+
+    function unlockAdminView(msg, inp) {
+      isAdminAuthenticated = true;
+      msg.className = 'status-banner';
+      msg.textContent = '';
+      if (inp) inp.value = '';
+      document.getElementById('admin-login-gate').style.display = 'none';
+      document.getElementById('admin-workspace').style.display = 'flex';
+      document.getElementById('admin-logout-wrap').style.display = 'block';
+
+      const badge = document.getElementById('header-admin-badge');
+      if (badge) {
+        badge.textContent = 'Admin Aktif';
+        badge.classList.add('is-unlocked');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      document.getElementById('admin-login-gate').style.display = 'flex';
+      document.getElementById('admin-workspace').style.display = 'none';
+      document.getElementById('admin-logout-wrap').style.display = 'none';
+
+      const badge = document.getElementById('header-admin-badge');
+      if (badge) {
+        badge.textContent = 'Paparan Awam';
+        badge.classList.remove('is-unlocked');
+      }
+    }
+
+    /* TAKWIM LOGIC */
+    function getFilteredTakwim() {
+      const mVal = (document.getElementById('filter-bulan') || {}).value || 'SEMUA';
+      const bVal = (document.getElementById('filter-bidang') || {}).value || 'SEMUA';
+      const q = ((document.getElementById('filter-search') || {}).value || '').trim().toLowerCase();
+
+      return appData.takwim.filter(item => {
+        if (mVal !== 'SEMUA' && item.bulan !== mVal) return false;
+        if (bVal === 'pengurusan' && !item.pengurusan) return false;
+        if (bVal === 'kurikulum' && !item.kurikulum) return false;
+        if (bVal === 'hem' && !item.hem) return false;
+        if (bVal === 'kokurikulum' && !item.kokurikulum) return false;
+        if (bVal === 'cuti' && item.jenis !== 'cuti') return false;
+        if (q) {
+          const hay = `${item.tarikh} ${item.bulan} ${item.pengurusan || ''} ${item.kurikulum || ''} ${item.hem || ''} ${item.kokurikulum || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => a.tarikh.localeCompare(b.tarikh));
+    }
+
+    function renderTakwimViews() {
+      const filtered = getFilteredTakwim();
+      renderTakwimKpis(filtered);
+      renderMonthlyCalendar(filtered);
+      renderTakwimTable(filtered);
+    }
+
+    function renderTakwimKpis(list) {
+      const grid = document.getElementById('takwim-kpi-grid');
+      if (!grid) return;
+      grid.innerHTML = `
+        <article class="figure-card"><p class="figure-label">Rekod Dipapar</p><p class="figure-value">${list.length}</p><p class="figure-delta">Takwim Induk 2027</p></article>
+        <article class="figure-card"><p class="figure-label">Program Kurikulum</p><p class="figure-value">${list.filter(i => i.kurikulum).length}</p><p class="figure-delta">PBD, UASA, PPT & SPM</p></article>
+        <article class="figure-card"><p class="figure-label">HEM &amp; Kokurikulum</p><p class="figure-value">${list.filter(i => i.hem || i.kokurikulum).length}</p><p class="figure-delta">Sahsiah &amp; Aktiviti 1M1S</p></article>
+        <article class="figure-card"><p class="figure-label">Hari Cuti Rasmi</p><p class="figure-value">${list.filter(i => i.jenis === 'cuti').length}</p><p class="figure-delta">Ditanda Merah Pada Kalendar</p></article>
+      `;
+    }
+
+    function setTakwimViewMode(mode) {
+      currentTakwimView = mode;
+      document.getElementById('takwim-mode-cal').classList.toggle('is-active', mode === 'calendar');
+      document.getElementById('takwim-mode-table').classList.toggle('is-active', mode === 'table');
+      document.getElementById('takwim-calendar-container').style.display = mode === 'calendar' ? 'grid' : 'none';
+      document.getElementById('takwim-table-container').style.display = mode === 'table' ? 'block' : 'none';
+      renderTakwimViews();
+    }
+
+    function onTakwimFilterChange() {
+      const mVal = document.getElementById('filter-bulan').value;
+      if (mVal !== 'SEMUA') {
+        const idx = MONTH_NAMES.indexOf(mVal);
+        if (idx >= 0) currentCalendarMonth = idx;
+      }
+      renderTakwimViews();
+    }
+
+    function resetTakwimFilters() {
+      document.getElementById('filter-bulan').value = 'SEMUA';
+      document.getElementById('filter-bidang').value = 'SEMUA';
+      document.getElementById('filter-search').value = '';
+      currentCalendarMonth = 0;
+      renderTakwimViews();
+    }
+
+    function stepCalendarMonth(delta) {
+      currentCalendarMonth = (currentCalendarMonth + delta + 12) % 12;
+      document.getElementById('filter-bulan').value = MONTH_NAMES[currentCalendarMonth];
+      renderTakwimViews();
+    }
+
+    function renderMonthlyCalendar(filteredList) {
+      const gridEl = document.getElementById('cal-grid-cells');
+      document.getElementById('cal-month-heading').textContent = `${MONTH_NAMES[currentCalendarMonth]} 2027`;
+
+      const byDate = {};
+      filteredList.forEach(item => {
+        if (!byDate[item.tarikh]) byDate[item.tarikh] = [];
+        byDate[item.tarikh].push(item);
+      });
+
+      const firstDay = new Date(2027, currentCalendarMonth, 1);
+      const daysInMonth = new Date(2027, currentCalendarMonth + 1, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div class="cal-cell is-empty"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(currentCalendarMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const iso = `2027-${mm}-${dd}`;
+        const entries = byDate[iso] || [];
+        const isHoliday = entries.some(e => e.jenis === 'cuti');
+        const isSelected = selectedCalendarDate === iso;
+
+        let pills = '';
+        entries.slice(0, 2).forEach(ev => {
+          if (ev.pengurusan) pills += `<span class="cal-pill-mini tag-pengurusan">${ev.pengurusan}</span>`;
+          if (ev.kurikulum) pills += `<span class="cal-pill-mini tag-kurikulum">${ev.kurikulum}</span>`;
+          if (ev.hem) pills += `<span class="cal-pill-mini tag-hem">${ev.hem}</span>`;
+          if (ev.kokurikulum) pills += `<span class="cal-pill-mini tag-koko">${ev.kokurikulum}</span>`;
+        });
+
+        html += `
+          <button type="button" class="cal-cell ${isHoliday ? 'is-holiday' : ''} ${isSelected ? 'is-selected' : ''}" onclick="selectCalendarDate('${iso}')">
+            <span class="cal-day-num">${day}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;">${pills}</div>
+          </button>
+        `;
+      }
+      gridEl.innerHTML = html;
+      renderCalendarDayDetail(selectedCalendarDate);
+    }
+
+    function selectCalendarDate(iso) {
+      selectedCalendarDate = iso;
+      renderTakwimViews();
+    }
+
+    function renderCalendarDayDetail(iso) {
+      const matches = appData.takwim.filter(t => t.tarikh === iso);
+      document.getElementById('cal-detail-date').textContent = iso;
+      const bodyEl = document.getElementById('cal-detail-body');
+
+      if (matches.length === 0) {
+        document.getElementById('cal-detail-meta').textContent = 'Tiada aktiviti rasmi berjadual.';
+        bodyEl.innerHTML = '<p style="color:var(--on-surface-variant);">Pilih tarikh lain untuk melihat perincian.</p>';
+        return;
+      }
+
+      const item = matches[0];
+      document.getElementById('cal-detail-meta').textContent = `Minggu ${item.minggu || '—'} · Status: ${item.jenis.toUpperCase()}`;
+
+      let blocks = '';
+      if (item.pengurusan) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-pengurusan">Pengurusan</strong><p style="margin:2px 0 0;">${item.pengurusan}</p></div>`;
+      if (item.kurikulum) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-kurikulum">Kurikulum</strong><p style="margin:2px 0 0;">${item.kurikulum}</p></div>`;
+      if (item.hem) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-hem">Hal Ehwal Murid</strong><p style="margin:2px 0 0;">${item.hem}</p></div>`;
+      if (item.kokurikulum) blocks += `<div style="margin-bottom:var(--space-xs);"><strong class="tag tag-koko">Kokurikulum</strong><p style="margin:2px 0 0;">${item.kokurikulum}</p></div>`;
+
+      bodyEl.innerHTML = blocks;
+    }
+
+    function renderTakwimTable(list) {
+      const tbody = document.getElementById('takwim-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = list.map(item => `
+        <tr class="${item.jenis === 'cuti' ? 'is-holiday' : ''}">
+          <td><strong>${item.tarikh}</strong></td>
+          <td>${item.hari || '—'}</td>
+          <td>${item.minggu || '—'}</td>
+          <td>${item.pengurusan || '—'}</td>
+          <td>${item.kurikulum || '—'}</td>
+          <td>${item.hem || '—'}</td>
+          <td>${item.kokurikulum || '—'}</td>
+          <td><span class="tag ${item.jenis === 'cuti' ? 'tag-cuti' : 'tag-pengurusan'}">${item.jenis}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderGrafikGallery() {
+      const grid = document.getElementById('poster-grid');
+      if (!grid) return;
+      grid.innerHTML = appData.posters.map(p => {
+        const cloudImgUrl = convertToDirectImageUrl(p.imageUrl);
+        const mediaHtml = cloudImgUrl
+          ? `<img src="${cloudImgUrl}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+          : buildPosterCardSvg(p);
+
+        return `
+          <article style="background:#fff;border:var(--hairline);border-radius:var(--rounded-lg);overflow:hidden;box-shadow:var(--shadow-card);display:flex;flex-direction:column;">
+            <div style="aspect-ratio:4/3;background:var(--surface-container);overflow:hidden;display:flex;align-items:center;justify-content:center;">${mediaHtml}</div>
+            <div style="padding:var(--space-md);display:flex;flex-direction:column;gap:var(--space-xs);flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+                <span class="tag tag-kurikulum">${p.category}</span>
+                <span style="font-size:0.75rem;font-weight:700;color:var(--tertiary);">${p.date}</span>
+              </div>
+              <h3 style="font-family:var(--font-headline);font-weight:800;font-size:1.05rem;margin:var(--space-xs) 0 2px;">${p.title}</h3>
+              <p style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;flex:1;">${p.description}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* DUAL PLAN STAGE & BEZIER CONNECTOR (SAFE & OPTIMIZED - NO REBUILD FREEZE) */
+    function renderDualStage() {
+      const m2d = document.getElementById('media-2d');
+      const m3d = document.getElementById('media-3d');
+      const pins2d = document.getElementById('pins-2d');
+
+      const url2d = convertToDirectImageUrl(appData.plan2dUrl);
+      const url3d = convertToDirectImageUrl(appData.plan3dUrl);
+
+      m2d.innerHTML = url2d ? `<img src="${url2d}" alt="Pelan 2D">` : getDefaultPlan2dSvg();
+      m3d.innerHTML = url3d ? `<img src="${url3d}" alt="Pelan 3D">` : getDefaultPlan3dSvg();
+
+      if (!pins2d.children.length) {
+        pins2d.innerHTML = appData.buildings.map(b => `
+          <button type="button" class="pin-2d" id="pin-btn-${b.id}"
+            style="left:${b.x2d}%;top:${b.y2d}%;"
+            onmouseenter="highlightConnector('${b.id}')"
+            onmouseleave="clearConnector()"
+            onclick="highlightConnector('${b.id}')">
+            ${b.kod}
+          </button>
+        `).join('');
+      } else {
+        appData.buildings.forEach(b => {
+          const pin = document.getElementById('pin-btn-' + b.id);
+          if (pin) pin.classList.toggle('is-active', activeHoverId === b.id);
+        });
+      }
+
+      renderConnectorLine();
+    }
+
+    function highlightConnector(id) {
+      activeHoverId = id;
+      appData.buildings.forEach(b => {
         const pin = document.getElementById('pin-btn-' + b.id);
         if (pin) pin.classList.toggle('is-active', b.id === id);
-    });
-    renderConnectorLine();
-}
+      });
+      renderConnectorLine();
+    }
 
-function clearConnector() {
-    activeHoverId = null;
-    appData.buildings.forEach(b => {
+    function clearConnector() {
+      activeHoverId = null;
+      appData.buildings.forEach(b => {
         const pin = document.getElementById('pin-btn-' + b.id);
         if (pin) pin.classList.remove('is-active');
+      });
+      renderConnectorLine();
+    }
+
+    function renderConnectorLine() {
+      const svg = document.getElementById('connector-svg');
+      if (!svg) return;
+
+      if (!activeHoverId) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const b = appData.buildings.find(x => x.id === activeHoverId);
+      if (!b) return;
+
+      const x1 = (b.x2d * 0.5) * 10;
+      const y1 = b.y2d * 6.25;
+
+      const x2 = (50 + (b.x3d * 0.5)) * 10;
+      const y2 = b.y3d * 6.25;
+
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cy1 = y1 - 40;
+      const cx2 = x1 + (x2 - x1) * 0.6;
+      const cy2 = y2 + 40;
+
+      const pathD = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+
+      svg.innerHTML = `
+        <path d="${pathD}" class="bezier-connector-path" />
+        <circle cx="${x1}" cy="${y1}" r="5" class="glowing-dot" />
+        <circle cx="${x2}" cy="${y2}" r="5" class="glowing-dot" />
+      `;
+    }
+
+    function saveAdminPlanUrls() {
+      const scriptUrl = document.getElementById('adm-url-script').value.trim();
+      if (scriptUrl) GS_WEB_APP_URL = scriptUrl;
+
+      appData.logoUrl = document.getElementById('adm-url-logo').value.trim();
+      appData.plan2dUrl = document.getElementById('adm-url-2d').value.trim();
+      appData.plan3dUrl = document.getElementById('adm-url-3d').value.trim();
+
+      renderHeader();
+      renderDualStage();
+
+      if (GS_WEB_APP_URL) {
+        fetch(GS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveAllSettings',
+            password: 'semekar@123',
+            settings: {
+              logo_url: appData.logoUrl,
+              plan2d_url: appData.plan2dUrl,
+              plan3d_url: appData.plan3dUrl
+            }
+          })
+        }).catch(err => console.warn(err));
+      }
+
+      alert('Tetapan pautan imej awan (Logo & Pelan 2D/3D) berjaya disimpan!');
+    }
+
+    function saveAdminPosterCloud() {
+      const title = document.getElementById('adm-poster-title').value.trim();
+      const cat = document.getElementById('adm-poster-cat').value;
+      const date = document.getElementById('adm-poster-date').value.trim() || 'Sesi 2027';
+      const desc = document.getElementById('adm-poster-desc').value.trim();
+      const imgUrl = document.getElementById('adm-poster-url').value.trim();
+
+      if (!title) {
+        alert('Sila masukkan tajuk poster.');
+        return;
+      }
+
+      const newPoster = {
+        id: 'pos-' + Date.now(),
+        title,
+        category: cat,
+        date,
+        description: desc || 'Hebahan rasmi SMK Kamarul Ariffin.',
+        imageUrl: imgUrl,
+        accent: cat === 'Kurikulum' ? 'secondary' : cat === 'HEM' ? 'tertiary' : 'primary'
+      };
+
+      appData.posters.unshift(newPoster);
+      renderGrafikGallery();
+
+      if (GS_WEB_APP_URL) {
+        fetch(GS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'savePoster',
+            password: 'semekar@123',
+            poster: newPoster
+          })
+        }).catch(err => console.warn(err));
+      }
+
+      document.getElementById('adm-poster-title').value = '';
+      document.getElementById('adm-poster-date').value = '';
+      document.getElementById('adm-poster-desc').value = '';
+      document.getElementById('adm-poster-url').value = '';
+
+      alert('Poster grafik awan berjaya diterbitkan!');
+    }
+
+    /* AUTOMATIC CLOUD FETCH ON STARTUP (SAFE WRAPPER) */
+    async function loadCloudDataOnStartup() {
+      if (!GS_WEB_APP_URL || !GS_WEB_APP_URL.trim()) return;
+      try {
+        const resp = await fetch(GS_WEB_APP_URL);
+        const data = await resp.json();
+        if (data.status === 'ok') {
+          if (data.takwim && data.takwim.length > 0) appData.takwim = data.takwim;
+          if (data.tetapan) {
+            if (data.tetapan.logo_url) appData.logoUrl = data.tetapan.logo_url;
+            if (data.tetapan.plan2d_url) appData.plan2dUrl = data.tetapan.plan2d_url;
+            if (data.tetapan.plan3d_url) appData.plan3dUrl = data.tetapan.plan3d_url;
+          }
+          if (data.posters && data.posters.length > 0) appData.posters = data.posters;
+
+          renderHeader();
+          renderTakwimViews();
+          renderGrafikGallery();
+          renderDualStage();
+        }
+      } catch (err) {
+        console.warn("Ralat memuatkan data dari Google Sheets:", err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeader();
+      renderTakwimViews();
+      renderGrafikGallery();
+      renderDualStage();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Terus muat data awan secara automatik semasa dibuka
+      loadCloudDataOnStartup();
     });
-    renderConnectorLine();
-}
-
-
+  </script>
+</body>
+</html>
 
